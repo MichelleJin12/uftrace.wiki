@@ -32,7 +32,7 @@ int main(int argc, char *argv[])
 $ gcc -pg -o fib fib.c
 ```
 
-Now run the `uftrace record` with the 'fib' program.  As I said you can set the depth filter for uftrace record to reduce the data size.  Also it'd be better to record arguments of the fib function, please see [Tutorial:Arguments] for details.
+Now run the `uftrace record` with the 'fib' program.  As I said you can set the depth filter for uftrace record to reduce the data size.  Also it'd be better to record arguments of the fib function, please see [Tutorial: Arguments](https://github.com/namhyung/uftrace/wiki/Tutorial:-Arguments) for details.
 
 ```
 $ uftrace record -A fib@arg1 fib 10
@@ -79,7 +79,7 @@ $ uftrace report -D3
 As you can see, the number of calls is changed to 3.
 
 ## Function filter
-Next type of filter works for name of function.  If you want to focus on a (set of) function, pass the name or a pattern with function filter.  There're two types of function filter - inclusive and exclusive.  For exaplanation, let's consider another example below:
+Next type of filter works for name of function.  If you want to focus on a (set of) function, pass the name or a pattern with function filter.  There're two types of function filter - inclusive and exclusive.  For explanation, let's consider another example below:
 
 ```
 $ cat hello.cpp
@@ -139,7 +139,7 @@ $ uftrace replay -N main
    2.665 us [26181] | std::ios_base::Init::~Init();
 ```
 
-Note that you can use regular expressions (regex) to specify functions you want.  The uftrace detects any special character used for regex in the option argument, then try to match function name using the pattern.  For example, following example shows functions in the 'std' namespace (or functions name started with 'std').
+Note that you can use regular expressions (regex) to specify functions you want.  The uftrace detects any special character used for regex in the option argument, then try to match function name using the pattern.  Otherwise, it should match to full function name.  For example, following example shows functions in the 'std' namespace (or functions name started with 'std').
 
 ```
 $ uftrace replay -F ^std
@@ -154,7 +154,7 @@ The `^` character is a special character used by regex, and it matches to the st
 
 
 ## Time filter
-Sometimes it might be hard to identify specific functions or depth to filter.  Or you just want to exclude noise from uninterested functions.  The time filter can be handy for this case since it can omit function whose execution time is less than a given value.
+Sometimes it might be hard to identify specific functions or depth to filter.  Or you just want to exclude noise from uninterested functions.  The time filter can be handy for this case since it can omit functions whose execution time is less than a given value.
 
 Here is a new example:
 ```
@@ -184,7 +184,7 @@ int main(void)
 $ gcc -pg -o usleep usleep.c
 ```
 
-The foo function does many things and say you really don't want to see all the details.  Maybe what you want to know is what makes it run so slow.  If you have some standard regarding to the execution time, you can set a time filter to find out where it goes slow.  Let's assume that you want to find functions run more than 1 milli-second.  Then you can use following command line to do it:
+The 'foo' function does many things and say you really don't want to see all the details.  Maybe what you want to know is what makes it run so slow.  If you have some standard regarding to the execution time, you can set a time filter to find out where it goes slow.  Let's assume that you want to find functions run more than 1 milli-second.  Then you can use following command line to do it:
 
 ```
 $ uftrace -t 1ms usleep
@@ -195,6 +195,9 @@ $ uftrace -t 1ms usleep
    1.102 ms [26536] |   } /* foo */
    1.103 ms [26536] | } /* main */
 ```
+
+You need to give time unit properly - allowed ones are "ns", "us", "ms", "s", "m" and "h" for nano-, micro-, milli-, seconds, minutes and hours respectively.
+
 
 ## Advanced usage
 The above filters can be used at the same time.  For example, following command is to trace Node.js JavaScript engine focusing on the initialization phase.  It shows maximum depth of 3 in the 'node::Init' function excluding small functions run less than 10 micro-seconds.
