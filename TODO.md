@@ -1,11 +1,11 @@
-## 1. nested library tracing (#141)
+## 1. nested library tracing
 * We can see meaningful enough library functions without user functions.
 * We don't miss some important library calls.
 * We can remove the restriction of recompiling with `-pg` or `-finstrument-functions`.
-* (almost done by @namhyung)
+* almost done: [#141](https://github.com/namhyung/uftrace/issues/141)
 
-## 2. (python) script enhancement (#144)
-* arguments / retval support for python
+## 2. (python) script enhancement
+* arguments / retval support for python [#144](https://github.com/namhyung/uftrace/issues/144)
 * option handling in python script (in order to make a given script self-contained)
 * drawing various charts using `matplotlib`.<br>
 \- drawing malloc and free to see memory allocation graph<br>
