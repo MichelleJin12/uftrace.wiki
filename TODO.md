@@ -1,10 +1,10 @@
-## 1. nested library tracing
+## 1. nested library tracing (#141)
 * We can see meaningful enough library functions without user functions.
 * We don't miss some important library calls.
 * We can remove the restriction of recompiling with `-pg` or `-finstrument-functions`.
-* (almost done by @namhyung )
+* (almost done by @namhyung)
 
-## 2. (python) script enhancement
+## 2. (python) script enhancement (#144)
 * arguments / retval support for python
 * option handling in python script (in order to make a given script self-contained)
 * drawing various charts using `matplotlib`.<br>
