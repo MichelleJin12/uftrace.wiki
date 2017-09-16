@@ -46,3 +46,4 @@ For more information, please refer [INSTALL.md](https://github.com/namhyung/uftr
 * [uftrace dump](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-dump.md) - show and convert raw result
 * [uftrace recv](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-recv.md) - save result through network
 * [uftrace graph](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-graph.md) - show function call graph
+* [uftrace script](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-script.md) - run a script for recorded function trace
