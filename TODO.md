@@ -11,7 +11,7 @@
 * script filter (e.g. <symbol>@script=<file> ) or in-script filter
 * merged: [66d5e54](https://github.com/namhyung/uftrace/commit/66d5e54)
 
-## 2-2. (python) script enhancement
+## 2-2. remaining (python) script enhancement
 * drawing various charts using `matplotlib`.<br>
 \- drawing malloc and free to see memory allocation graph<br>
 \- drawing RSS charts by using read trigger<br>
