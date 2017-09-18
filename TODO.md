@@ -1,18 +1,22 @@
-## 1. nested library tracing
+## 1. nested library tracing (done)
 * We can see meaningful enough library functions without user functions.
 * We don't miss some important library calls.
 * We can remove the restriction of recompiling with `-pg` or `-finstrument-functions`.
-* almost done: [#141](https://github.com/namhyung/uftrace/issues/141)
+* done: [#141](https://github.com/namhyung/uftrace/issues/141)
+* merged: c618ccc
 
-## 2. (python) script enhancement
+## 2. (python) script enhancement (done)
 * arguments / retval support for python [#144](https://github.com/namhyung/uftrace/issues/144)
 * option handling in python script (in order to make a given script self-contained)
+* script filter (e.g. <symbol>@script=<file> ) or in-script filter
+* merged: 66d5e54
+
+## 2-2. (python) script enhancement
 * drawing various charts using `matplotlib`.<br>
 \- drawing malloc and free to see memory allocation graph<br>
 \- drawing RSS charts by using read trigger<br>
 \- many others...
 * event handing in (python) script
-* script filter (e.g. <symbol>@script=<file> ) or in-script filter
 * collecting useful scripts<br>
 \- such as tools in https://github.com/brendangregg/perf-tools
 
@@ -22,6 +26,7 @@
 * We can support some functions at the beginning and incrementally add one by one.
 * As a first step, we can simply provide an option file that contains a list of `-A` and `-R` options for specific functions.
 * We can also provide library's return value checker. (such as if `malloc` returns NULL in some cases)
+* almost done [#158](https://github.com/namhyung/uftrace/pull/158)
 
 ## 4. make filtering more convenient
 * currently regex and glob matching is used in a mix
