@@ -3,13 +3,13 @@
 * We don't miss some important library calls.
 * We can remove the restriction of recompiling with `-pg` or `-finstrument-functions`.
 * done: [#141](https://github.com/namhyung/uftrace/issues/141)
-* merged: c618ccc
+* merged: [c618ccc](https://github.com/namhyung/uftrace/commit/c618ccc)
 
 ## 2. (python) script enhancement (done)
 * arguments / retval support for python [#144](https://github.com/namhyung/uftrace/issues/144)
 * option handling in python script (in order to make a given script self-contained)
 * script filter (e.g. <symbol>@script=<file> ) or in-script filter
-* merged: 66d5e54
+* merged: [66d5e54](https://github.com/namhyung/uftrace/commit/66d5e54)
 
 ## 2-2. (python) script enhancement
 * drawing various charts using `matplotlib`.<br>
