@@ -81,7 +81,7 @@
 
 ## 14. other language support
 * Rust or Go ?
-* Python - `$ python -m trace --trace --timing ./runtest.py 161` with python interpreter itself.
+* Python - `$ python -mtrace --trace --timing ./runtest.py 161` with python interpreter itself.
 * JavaScript (need to modify engine itself)
 
 ## etc.
