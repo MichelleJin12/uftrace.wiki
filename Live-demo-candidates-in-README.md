@@ -238,7 +238,7 @@ int main()
 ```
 3.2. compile with -O2
 ```
-g++ -pg -O2 containers.cpp
+g++ -pg -O2 containers2.cpp
 ```
 3.3. record and replay
 ```
