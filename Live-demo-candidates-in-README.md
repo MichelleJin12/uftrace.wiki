@@ -212,7 +212,7 @@ $ uftrace graph
             :  | 
    0.317 us :  +-(1) operator delete
 ```
-3.4. report
+3.5. report
 ```
 $ uftrace report
   Total time   Self time       Calls  Function
