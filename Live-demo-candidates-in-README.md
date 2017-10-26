@@ -200,20 +200,7 @@ $ uftrace replay -D 3
   16.347 us [176266] |   } /* bench_vector_push_back */
   16.754 us [176266] | } /* main */
 ```
-3.4. report
-```
-$ uftrace report
-  Total time   Self time       Calls  Function
-  ==========  ==========  ==========  ====================================
-   16.754 us    0.407 us           1  main
-   16.347 us    1.423 us           1  bench_vector_push_back
-    8.220 us    2.507 us           2  std::vector::_M_insert_aux
-    7.716 us    5.271 us           5  std::__cxx11::basic_string::_M_construct
-    2.804 us    2.804 us           2  operator delete
-    2.445 us    2.445 us           5  memcpy
-    1.897 us    1.897 us           2  operator new
-```
-3.5. graph
+3.4. graph
 ```
 $ uftrace graph
 # Function Call Graph for 'main' (session: 5c9d9ba645bc91ba)
@@ -236,6 +223,19 @@ $ uftrace graph
    2.487 us :  |  +-(1) operator delete
             :  | 
    0.317 us :  +-(1) operator delete
+```
+3.4. report
+```
+$ uftrace report
+  Total time   Self time       Calls  Function
+  ==========  ==========  ==========  ====================================
+   16.754 us    0.407 us           1  main
+   16.347 us    1.423 us           1  bench_vector_push_back
+    8.220 us    2.507 us           2  std::vector::_M_insert_aux
+    7.716 us    5.271 us           5  std::__cxx11::basic_string::_M_construct
+    2.804 us    2.804 us           2  operator delete
+    2.445 us    2.445 us           5  memcpy
+    1.897 us    1.897 us           2  operator new
 ```
 3.6. dump
 ```
