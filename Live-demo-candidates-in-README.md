@@ -241,6 +241,8 @@ g++ -pg -O2 containers2.cpp
 ```
 3.3. record and replay
 ```
+$ uftrace record -F main a.out
+$ uftrace replay
 # DURATION    TID     FUNCTION
             [113838] | main() {
             [113838] |   bench_vector_push_back() {
@@ -325,39 +327,6 @@ calling functions
    0.193 us :     +-(1) operator new
             :     |
    1.350 us :     +-(1) std::__detail::_List_node_base::_M_hook
-
-$ uftrace graph std::__cxx11::basic_string::_M_construct
-#
-# function graph for 'std::__cxx11::basic_string::_M_construct' (session: a4016e70192f5080)
-#
-
-backtrace
-=====================================
- backtrace #0: hit 2, time   0.924 us
-   [0] main (0x400cc9)
-   [1] bench_list_push_back (0x40110e)
-   [2] std::__cxx11::basic_string::_M_construct (0x401032)
-
- backtrace #1: hit 2, time   1.027 us
-   [0] main (0x400cc9)
-   [1] bench_deque_push_back (0x4012ee)
-   [2] std::__cxx11::basic_string::_M_construct (0x401032)
-
- backtrace #2: hit 1, time   0.580 us
-   [0] main (0x400cc9)
-   [1] bench_vector_push_back (0x4011fe)
-   [2] std::vector::_M_insert_aux (0x401626)
-   [3] std::__cxx11::basic_string::_M_construct (0x401032)
-
- backtrace #3: hit 1, time   3.507 us
-   [0] main (0x400cc9)
-   [1] bench_vector_push_back (0x4011fe)
-   [2] std::__cxx11::basic_string::_M_construct (0x401032)
-
-calling functions
-=====================================
-   6.038 us : (6) std::__cxx11::basic_string::_M_construct
-   2.502 us : (6) memcpy
 ```
 3.6. dump
 ```
