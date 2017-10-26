@@ -132,41 +132,6 @@ Hello World!
   17.241 us [113554] |   } /* fflush */
   43.144 us [113554] | } /* main */
 
-$ uftrace -K 2 a.out
-Hello World!
-# DURATION    TID     FUNCTION
-   1.003 us [113623] | __monstartup();
-   0.757 us [113623] | __cxa_atexit();
-            [113623] | main() {
-            [113623] |   printf() {
-            [113623] |     sys_newfstat() {
-   1.756 us [113623] |       vfs_fstat();
-   0.916 us [113623] |       cp_new_stat();
-   4.424 us [113623] |     } /* sys_newfstat */
-            [113623] |     __do_page_fault() {
-   1.164 us [113623] |       down_read_trylock();
-   0.453 us [113623] |       _cond_resched();
-            [113623] |       find_vma() {
-   1.747 us [113623] |         smp_irq_work_interrupt();
-   5.750 us [113623] |       } /* find_vma */
-   9.874 us [113623] |       handle_mm_fault();
-   0.463 us [113623] |       up_read();
-  21.207 us [113623] |     } /* __do_page_fault */
-  32.550 us [113623] |   } /* printf */
-            [113623] |   fflush() {
-            [113623] |     sys_write() {
-            [113623] |       smp_irq_work_interrupt() {
-   1.003 us [113623] |         irq_enter();
-   0.597 us [113623] |         __wake_up();
-   0.593 us [113623] |         irq_exit();
-   5.164 us [113623] |       } /* smp_irq_work_interrupt */
-   0.624 us [113623] |       __fdget_pos();
-  11.260 us [113623] |       vfs_write();
-   1.226 us [113623] |       smp_irq_work_interrupt();
-  24.743 us [113623] |     } /* sys_write */
-  27.550 us [113623] |   } /* fflush */
-  61.410 us [113623] | } /* main */
-
 ```
 3. containers
 ```
