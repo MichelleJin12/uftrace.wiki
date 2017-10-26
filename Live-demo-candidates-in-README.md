@@ -1,7 +1,6 @@
 This page is to write up the live demo candidates that can be shown in README.md at the beginning to help people to easily understand `uftrace` tool.
 
 1. basic usage
-1.1. show the source code (fibonacci.c)
 ```
 $ ls
 containers.cpp  fibonacci.c  hello.c
@@ -28,11 +27,11 @@ int main(int argc, char *argv[])
   return 0;
 }
 ```
-1.2. compile
+1.1. compile
 ```
 $ gcc -pg fibonacci.c
 ```
-1.3. run
+1.2. run
 ```
 $ uftrace a.out
 # DURATION    TID     FUNCTION
@@ -77,27 +76,6 @@ $ uftrace -A fib@arg1 -R fib@retval a.out
    1.170 us [113369] |     } = 2; /* fib */
    9.397 us [113369] |   } = 5; /* fib */
    9.997 us [113369] | } /* main */
-
-```
-2.1. time-filter
-```
-$ uftrace -t 1us -A fib@arg1 -R fib@retval a.out 7
-# DURATION    TID     FUNCTION
-   1.417 us [113961] | __monstartup();
-            [113961] | main() {
-   1.110 us [113961] |   atoi();
-            [113961] |   fib(7) {
-            [113961] |     fib(6) {
-            [113961] |       fib(5) {
-   4.830 us [113961] |         fib(4) = 3;
-   6.896 us [113961] |       } = 5; /* fib */
-   1.470 us [113961] |       fib(4) = 3;
-   9.273 us [113961] |     } = 8; /* fib */
-            [113961] |     fib(5) {
-   1.300 us [113961] |       fib(4) = 3;
-   2.774 us [113961] |     } = 5; /* fib */
-  13.943 us [113961] |   } = 13; /* fib */
-  16.227 us [113961] | } /* main */
 
 ```
 2.2. string argument type
