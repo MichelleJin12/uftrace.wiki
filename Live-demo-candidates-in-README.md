@@ -187,18 +187,6 @@ $ uftrace replay
    0.317 us [176266] |     operator delete();
   16.347 us [176266] |   } /* bench_vector_push_back */
   16.754 us [176266] | } /* main */
-
-$ uftrace replay -D 3
-# DURATION    TID     FUNCTION
-            [176266] | main() {
-            [176266] |   bench_vector_push_back() {
-   5.977 us [176266] |     std::__cxx11::basic_string::_M_construct();
-   3.420 us [176266] |     std::vector::_M_insert_aux();
-   0.410 us [176266] |     std::__cxx11::basic_string::_M_construct();
-   4.800 us [176266] |     std::vector::_M_insert_aux();
-   0.317 us [176266] |     operator delete();
-  16.347 us [176266] |   } /* bench_vector_push_back */
-  16.754 us [176266] | } /* main */
 ```
 3.4. graph
 ```
