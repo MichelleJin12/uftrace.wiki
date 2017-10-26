@@ -206,135 +206,114 @@ g++ -pg -O2 containers2.cpp
 ```
 3.3. record and replay
 ```
-$ uftrace record -F main a.out
+$ uftrace record a.out
+
 $ uftrace replay
 # DURATION    TID     FUNCTION
-            [113838] | main() {
-            [113838] |   bench_vector_push_back() {
-            [113838] |     std::__cxx11::basic_string::_M_construct() {
-   1.860 us [113838] |       memcpy();
-   3.507 us [113838] |     } /* std::__cxx11::basic_string::_M_construct */
-            [113838] |     std::vector::_M_insert_aux() {
-   0.310 us [113838] |       operator new();
-            [113838] |       std::__cxx11::basic_string::_M_construct() {
-   0.187 us [113838] |         memcpy();
-   0.580 us [113838] |       } /* std::__cxx11::basic_string::_M_construct */
-   1.956 us [113838] |     } /* std::vector::_M_insert_aux */
-   6.520 us [113838] |   } /* bench_vector_push_back */
-            [113838] |   bench_deque_push_back() {
-            [113838] |     std::__cxx11::basic_string::_M_construct() {
-   0.114 us [113838] |       memcpy();
-   0.573 us [113838] |     } /* std::__cxx11::basic_string::_M_construct */
-            [113838] |     std::__cxx11::basic_string::_M_construct() {
-   0.114 us [113838] |       memcpy();
-   0.454 us [113838] |     } /* std::__cxx11::basic_string::_M_construct */
-   1.567 us [113838] |   } /* bench_deque_push_back */
-            [113838] |   bench_list_push_back() {
-            [113838] |     std::__cxx11::basic_string::_M_construct() {
-   0.114 us [113838] |       memcpy();
-   0.470 us [113838] |     } /* std::__cxx11::basic_string::_M_construct */
-   0.193 us [113838] |     operator new();
-            [113838] |     std::__cxx11::basic_string::_M_construct() {
-   0.113 us [113838] |       memcpy();
-   0.454 us [113838] |     } /* std::__cxx11::basic_string::_M_construct */
-   1.350 us [113838] |     std::__detail::_List_node_base::_M_hook();
-   3.664 us [113838] |   } /* bench_list_push_back */
-  13.013 us [113838] | } /* main */
-
+            [175379] | _GLOBAL__sub_I__Z3vecB5cxx11() {
+ 156.762 us [175379] |   std::ios_base::Init::Init();
+   0.310 us [175379] |   __cxa_atexit();
+   0.107 us [175379] |   __cxa_atexit();
+ 163.033 us [175379] | } /* _GLOBAL__sub_I__Z3vecB5cxx11 */
+            [175379] | main() {
+            [175379] |   bench_vector_push_back() {
+            [175379] |     std::__cxx11::basic_string::_M_construct() {
+   1.680 us [175379] |       memcpy();
+   2.580 us [175379] |     } /* std::__cxx11::basic_string::_M_construct */
+            [175379] |     std::vector::_M_insert_aux() {
+   1.460 us [175379] |       operator new();
+            [175379] |       std::__cxx11::basic_string::_M_construct() {
+   0.180 us [175379] |         memcpy();
+   0.560 us [175379] |       } /* std::__cxx11::basic_string::_M_construct */
+   3.014 us [175379] |     } /* std::vector::_M_insert_aux */
+   6.130 us [175379] |   } /* bench_vector_push_back */
+   6.444 us [175379] | } /* main */
+            [175379] | std::vector::~vector() {
+   2.760 us [175379] |   operator delete();
+   3.257 us [175379] | } /* std::vector::~vector */
+  12.777 us [175379] | std::ios_base::Init::~Init();
 ```
 3.4. report
 ```
 $ uftrace report
   Total time   Self time       Calls  Function
   ==========  ==========  ==========  ====================================
-   13.013 us    1.262 us           1  main
-    6.520 us    1.057 us           1  bench_vector_push_back
-    6.038 us    3.536 us           6  std::__cxx11::basic_string::_M_construct
-    3.664 us    1.197 us           1  bench_list_push_back
-    2.502 us    2.502 us           6  memcpy
-    1.956 us    1.066 us           1  std::vector::_M_insert_aux
-    1.567 us    0.540 us           1  bench_deque_push_back
-    1.350 us    1.350 us           1  std::__detail::_List_node_base::_M_hook
-    0.503 us    0.503 us           2  operator new
+  163.033 us    5.854 us           1  _GLOBAL__sub_I__Z3vecB5cxx11
+  156.762 us  156.762 us           1  std::ios_base::Init::Init
+   12.777 us   12.777 us           1  std::ios_base::Init::~Init
+    6.444 us    0.314 us           1  main
+    6.130 us    0.536 us           1  bench_vector_push_back
+    3.257 us    0.497 us           1  std::vector::~vector
+    3.140 us    1.280 us           2  std::__cxx11::basic_string::_M_construct
+    3.014 us    0.994 us           1  std::vector::_M_insert_aux
+    2.760 us    2.760 us           1  operator delete
+    1.860 us    1.860 us           2  memcpy
+    1.460 us    1.460 us           1  operator new
+    0.417 us    0.417 us           2  __cxa_atexit
 ```
 3.5. graph
 ```
-#
-# function graph for 'main' (session: a4016e70192f5080)
-#
+$ uftrace graph
+# Function Call Graph for 'main' (session: 288b94c6aa5da4fe)
+=============== BACKTRACE ===============
+ backtrace #0: hit 1, time   6.444 us
+   [0] main (0x400b99)
 
-backtrace
-=====================================
- backtrace #0: hit 1, time  13.013 us
-   [0] main (0x400cc9)
-
-calling functions
-=====================================
-  13.013 us : (1) main
-   6.520 us :  +-(1) bench_vector_push_back
-   3.507 us :  |  +-(1) std::__cxx11::basic_string::_M_construct
-   1.860 us :  |  | (1) memcpy
-            :  |  |
-   1.956 us :  |  +-(1) std::vector::_M_insert_aux
-   0.310 us :  |     +-(1) operator new
-            :  |     |
-   0.580 us :  |     +-(1) std::__cxx11::basic_string::_M_construct
-   0.187 us :  |       (1) memcpy
-            :  |
-   1.567 us :  +-(1) bench_deque_push_back
-   1.027 us :  | (2) std::__cxx11::basic_string::_M_construct
-   0.228 us :  | (2) memcpy
-            :  |
-   3.664 us :  +-(1) bench_list_push_back
-   0.924 us :     +-(2) std::__cxx11::basic_string::_M_construct
-   0.227 us :     | (2) memcpy
-            :     |
-   0.193 us :     +-(1) operator new
-            :     |
-   1.350 us :     +-(1) std::__detail::_List_node_base::_M_hook
+========== FUNCTION CALL GRAPH ==========
+   6.444 us : (1) main
+   6.130 us : (1) bench_vector_push_back
+   2.580 us :  +-(1) std::__cxx11::basic_string::_M_construct
+   1.680 us :  | (1) memcpy
+            :  | 
+   3.014 us :  +-(1) std::vector::_M_insert_aux
+   1.460 us :     +-(1) operator new
+            :     | 
+   0.560 us :     +-(1) std::__cxx11::basic_string::_M_construct
+   0.180 us :       (1) memcpy
 ```
 3.6. dump
 ```
 $ uftrace dump --chrome
 {"traceEvents":[
-{"ts":5064193607042.368,"ph":"B","pid":113838,"name":"main"},
-{"ts":5064193607043.018,"ph":"B","pid":113838,"name":"bench_vector_push_back"},
-{"ts":5064193607043.331,"ph":"B","pid":113838,"name":"std::__cxx11::basic_string::_M_construct"}
-{"ts":5064193607043.691,"ph":"B","pid":113838,"name":"memcpy"},
-{"ts":5064193607045.551,"ph":"E","pid":113838,"name":"memcpy"},
-{"ts":5064193607046.838,"ph":"E","pid":113838,"name":"std::__cxx11::basic_string::_M_construct"}
+{"ts":5136678066882.806,"ph":"B","pid":175379,"name":"_GLOBAL__sub_I__Z3vecB5cxx11"},
+{"ts":5136678066883.300,"ph":"B","pid":175379,"name":"std::ios_base::Init::Init"},
+{"ts":5136678067040.062,"ph":"E","pid":175379,"name":"std::ios_base::Init::Init"},
+{"ts":5136678067044.869,"ph":"B","pid":175379,"name":"__cxa_atexit"},
+{"ts":5136678067045.179,"ph":"E","pid":175379,"name":"__cxa_atexit"},
+{"ts":5136678067045.492,"ph":"B","pid":175379,"name":"__cxa_atexit"},
+{"ts":5136678067045.599,"ph":"E","pid":175379,"name":"__cxa_atexit"},
+{"ts":5136678067045.839,"ph":"E","pid":175379,"name":"_GLOBAL__sub_I__Z3vecB5cxx11"},
+{"ts":5136678067046.415,"ph":"B","pid":175379,"name":"main"},
+{"ts":5136678067046.575,"ph":"B","pid":175379,"name":"bench_vector_push_back"},
     ...
 
 $ uftrace dump --flame-graph
+std::ios_base::Init::~Init 1
+std::vector::~vector 1
+std::vector::~vector;operator delete 1
 main 1
-main;bench_list_push_back 1
-main;bench_list_push_back;std::__detail::_List_node_base::_M_hook 1
-main;bench_list_push_back;operator new 1
-main;bench_list_push_back;std::__cxx11::basic_string::_M_construct 2
-main;bench_list_push_back;std::__cxx11::basic_string::_M_construct;memcpy 2
-main;bench_deque_push_back 1
-main;bench_deque_push_back;std::__cxx11::basic_string::_M_construct 2
-main;bench_deque_push_back;std::__cxx11::basic_string::_M_construct;memcpy 2
 main;bench_vector_push_back 1
 main;bench_vector_push_back;std::vector::_M_insert_aux 1
-main;bench_vector_push_back;std::vector::_M_insert_aux;std::__cxx11::basic_string::_M_construct
-main;bench_vector_push_back;std::vector::_M_insert_aux;std::__cxx11::basic_string::_M_construct;
+main;bench_vector_push_back;std::vector::_M_insert_aux;std::__cxx11::basic_string::_M_construct 1
+main;bench_vector_push_back;std::vector::_M_insert_aux;std::__cxx11::basic_string::_M_construct;memcpy 1
 main;bench_vector_push_back;std::vector::_M_insert_aux;operator new 1
 main;bench_vector_push_back;std::__cxx11::basic_string::_M_construct 1
 main;bench_vector_push_back;std::__cxx11::basic_string::_M_construct;memcpy 1
+_GLOBAL__sub_I__Z3vecB5cxx11 1
+_GLOBAL__sub_I__Z3vecB5cxx11;__cxa_atexit 2
+_GLOBAL__sub_I__Z3vecB5cxx11;std::ios_base::Init::Init 1
 ```
 3.7. info
 ```
-$ uftrace info
 # system information
 # ==================
-# program version     : uftrace v0.8.1-4-g6cb80
-# recorded on         : Thu Oct 26 01:52:14 2017
-# cmdline             : uftrace record -F main a.out
+# program version     : uftrace v0.8.1-17-g7820
+# recorded on         : Thu Oct 26 22:00:19 2017
+# cmdline             : uftrace record a.out 
 # cpu info            : Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz
 # number of cpus      : 40 / 40 (online / possible)
-# memory info         : 5.5 / 62.7 GB (free / total)
-# system load         : 1.00 / 1.03 / 1.00 (1 / 5 / 15 min)
+# memory info         : 0.6 / 62.7 GB (free / total)
+# system load         : 1.00 / 1.07 / 1.13 (1 / 5 / 15 min)
 # kernel version      : Linux 4.4.0-92-generic
 # hostname            : intel20
 # distro              : "Ubuntu 16.04.3 LTS"
@@ -342,15 +321,14 @@ $ uftrace info
 # process information
 # ===================
 # number of tasks     : 1
-# task list           : 113838
+# task list           : 175379
 # exe image           : /home/honggyu/uftrace/a.out
-# build id            : 6726a4826b522c4fec461f5227d00c31af2dcbe8
+# build id            : 0d20761b7f55a32e58dc8aa50337f0285be848eb
 # exit status         : exited with code: 0
-# elapsed time        : 0.026891434 sec
-# cpu time            : 0.000 / 0.024 sec (sys / user)
+# elapsed time        : 0.003680066 sec
+# cpu time            : 0.000 / 0.000 sec (sys / user)
 # context switch      : 1 / 1 (voluntary / involuntary)
-# max rss             : 4652 KB
-# page fault          : 0 / 435 (major / minor)
+# max rss             : 3960 KB
+# page fault          : 0 / 212 (major / minor)
 # disk iops           : 0 / 16 (read / write)
-
 ```
