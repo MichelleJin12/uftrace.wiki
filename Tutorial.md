@@ -1,4 +1,4 @@
-#basic usage
+# Basic usage
 The uftrace tool consists of several subcommands.  We'll see how to use them with simple examples in this document. Note that this document is still work in progress and based on behavior of the latest version of uftrace.
 
 ## Getting started
