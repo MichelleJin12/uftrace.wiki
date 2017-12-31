@@ -258,56 +258,52 @@ Note that the `live` subcommand also has a `--report` option to show this style 
 Sometimes you might want to focus on a single function, like how it was called (backtrace) and what functions it calls (children).  The `graph` command shows you such information.  For example, let's see function call graph of the "foo":
 
     $ uftrace graph foo
-    #
-    # function graph for 'foo' (session: beb2ed6a788e3fc6)
-    #
-    
-    backtrace
-    ================================
-     backtrace #0: hit 1, time   1.264 us
-       [0] main (0x40073b)
-       [1] foo (0x40071c)
-    
-     backtrace #1: hit 1, time   1.819 us
-       [0] foo (0x40071c)
-    
-    calling functions
-    ================================
-       3.083 us : (2) foo
-       0.475 us : (2) bar
+    # Function Call Graph for 'foo' (session: 45427d15c74df0b8)
+    =============== BACKTRACE ===============
+     backtrace #0: hit 1, time   1.270 us
+       [0] foo (0x400833)
+
+     backtrace #1: hit 1, time   0.713 us
+       [0] main (0x40084b)
+       [1] foo (0x400833)
+
+    ========== FUNCTION CALL GRAPH ==========
+    # TOTAL TIME   FUNCTION
+        1.983 us : (2) foo
+        0.344 us : (2) bar
 
 It first shows the backtrace of "foo", one is from "main" and the other is called directly (from the new thread).  Also it shows that the "foo" is called twice and then it also calls "bar" twice.  Below is a graph of "main" function:
 
     $ uftrace graph
-    #
-    # function graph for 'main' (session: beb2ed6a788e3fc6)
-    #
-    
-    backtrace
-    ================================
-     backtrace #0: hit 1, time 278.739 us
-       [0] main (0x40073b)
-    
-    calling functions
-    ================================
-     278.739 us : (1) main
-       1.264 us :  +-(1) foo
-       0.234 us :  | (1) bar
-                :  | 
-      68.900 us :  +-(1) pthread_create
-                :  | 
-     204.783 us :  +-(1) pthread_join
+    # Function Call Graph for 'foobar' (session: 45427d15c74df0b8)
+    ========== FUNCTION CALL GRAPH ==========
+    # TOTAL TIME   FUNCTION
+      280.574 us : (1) foobar
+        1.100 us :  +-(1) __monstartup
+                 :  |
+        1.204 us :  +-(1) __cxa_atexit
+                 :  |
+      277.000 us :  +-(1) main
+        0.713 us :  |  +-(1) foo
+        0.157 us :  |  | (1) bar
+                 :  |  |
+      134.616 us :  |  +-(1) pthread_create
+                 :  |  |
+      140.232 us :  |  +-(1) pthread_join
+                 :  |
+        1.270 us :  +-(1) foo
+        0.187 us :    (1) bar
 
-As you can see, if you omit the command line argument (function name), it'll show "main" function by default.  It has a single backtrace and called 3 functions - "foo", "pthread_create" and "pthread_join".  The "bar" was called from "foo" (which is called from "main" of course) in this case.  As it only focuses on the "main", "foo" (and "bar") called from the different thread wasn't shown here.
+As you can see, if you omit the command line argument (function name), it'll show full graph mode by default.  It has no backtrace and shows function call graph.  The function "foo" and "bar" were shown twice, once is from "main" function and the other is from a new thread shown its parent as the process name "foobar".  In both cases, the "bar" was called from "foo".
 
 Finally, uftrace can show various information about the system or the program during the execution which might helpful for developers.  The output of `info` subcommand will look like following:
 
     $ uftrace info
     # system information
     # ==================
-    # program version     : uftrace v0.6
-    # recorded on         : Tue Sep 20 17:10:18 2016
-    # cmdline             : uftrace record foobar 
+    # program version     : uftrace v0.8.2-70-g587e
+    # recorded on         : Sun Dec 31 11:02:10 2017
+    # cmdline             : uftrace record foobar
     # cpu info            : Intel(R) Core(TM) i7-2640M CPU @ 2.80GHz
     # number of cpus      : 4 / 4 (online / possible)
     # memory info         : 7.8 / 15.5 GB (free / total)
@@ -319,10 +315,11 @@ Finally, uftrace can show various information about the system or the program du
     # process information
     # ===================
     # number of tasks     : 2
-    # task list           : 22073, 22071
+    # task list           : 22073(foobar), 22071(foobar)
     # exe image           : /home/namhyung/tmp/foobar
-    # build id            : 889a0105318f2c41aa5e9380fb480d2cc4f362b4
+    # build id            : 5c748f191162cee663c15a424e3ea979a9a04b6d
     # exit status         : exited with code: 0
+    # elapsed time        : 0.005073929 sec
     # cpu time            : 0.003 / 0.000 sec (sys / user)
     # context switch      : 2 / 1 (voluntary / involuntary)
     # max rss             : 3172 KB
