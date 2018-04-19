@@ -144,3 +144,14 @@ The data file contains actual trace data (record) for each task so the task id (
 The type is one of 'ENTRY', 'EXIT', 'EVENT' or 'LOST'.  The 'ENTRY' and 'EXIT' types are for function tracing and 'EVENT' type is reserved for event tracing like kernel-level tracepoint or user-level SDT.  The 1-bit marker is whether this record has additional data (like argument or return value).  The 3-bit magic is for data integrity and it should have a value of 5 (or `0b101`). The 10-bit depth shows the function call depth (or level).  And finally 48-bit address is to identify function (symbol); it's ok as most 64-bit systems only use 48-bit address space for now.
 
 You can see the definition of the data record as `struct uftrace_record` in `uftrace.h` file.
+```c
+/* reduced version of mcount_ret_stack */
+struct uftrace_record {
+  uint64_t time;
+  uint64_t type:   2;
+  uint64_t more:   1;
+  uint64_t magic:  3;
+  uint64_t depth:  10;
+  uint64_t addr:   48; /* child ip or uftrace_event_id */
+};
+```
