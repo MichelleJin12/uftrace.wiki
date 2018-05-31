@@ -14,14 +14,14 @@
 * compiler support free tracing without recompilation.
 * It requires to decode each instruction and emulate.
 
-## 4. call graph diff
+## 4. integration of externally recorded uftrace data
+* We can record uftrace data from other programs such as JITed trace from V8.
+* We need a way to integrate this kind of record into uftrace data format.
+
+## 5. call graph diff
 * We can record twice and compare the summary using `report --diff` as of now.
 * We can also compare the call graph diff to identify the specific difference in details.
 * We may provide another GUI output for showing the diff efficiently.
-
-## 5. integration of externally recorded uftrace data
-* We can record uftrace data from other programs such as JITed trace from V8.
-* We need a way to integrate this kind of record into uftrace data format.
 
 ## 6. remaining (python) script enhancement
 * drawing various charts using `matplotlib`.<br>
@@ -75,14 +75,14 @@
 
 # Completed Items
 
-## 1. nested library tracing (done)
+## 1. nested library tracing
 * We can see meaningful enough library functions without user functions.
 * We don't miss some important library calls.
 * We can remove the restriction of recompiling with `-pg` or `-finstrument-functions`.
 * done: [#141](https://github.com/namhyung/uftrace/issues/141)
 * merged: [c618ccc](https://github.com/namhyung/uftrace/commit/c618ccc)
 
-## 2. (python) script enhancement (done)
+## 2. (python) script enhancement
 * arguments / retval support for python [#144](https://github.com/namhyung/uftrace/issues/144)
 * option handling in python script (in order to make a given script self-contained)
 * script filter (e.g. <symbol>@script=<file> ) or in-script filter
@@ -94,7 +94,7 @@
 * We can support some functions at the beginning and incrementally add one by one.
 * As a first step, we can simply provide an option file that contains a list of `-A` and `-R` options for specific functions.
 * We can also provide library's return value checker. (such as if `malloc` returns NULL in some cases)
-* almost done [#158](https://github.com/namhyung/uftrace/pull/158)
+* done: [#158](https://github.com/namhyung/uftrace/pull/158)
 
 ## 4. make filtering more convenient
 * currently regex and glob matching is used in a mix
