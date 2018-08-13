@@ -9,6 +9,8 @@
 * maybe (ncurses-based) TUI can be added
 * I have no idea about GUI (but welcome contribution!!!)
 * TUI merged: [#326](https://github.com/namhyung/uftrace/issues/326)
+* field customization (runtime) : report and graph
+* report field sorting
 
 ## 3. full dynamic tracing
 * compiler support free tracing without recompilation.
