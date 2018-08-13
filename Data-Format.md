@@ -6,10 +6,13 @@ The uftrace data is saved under a directory (`uftrace.data` by default) and it c
 * task.txt : task and session information
 * sid-<SESSION_ID>.map : memory mapping for a session
 * \<PROGRAM\>.sym : (function) symbol address and name
+* \<PROGRAM\>.dbg : debug information for each function (only if debug info is available)
 * \<TID\>.dat : trace data for each task of given \<TID\>
 * kernel_header : kernel ftrace header info (only if kernel tracing was used)
 * kallsyms : kernel symbol information (ditto)
 * kernel-cpuX.dat : per-cpu kernel tracing data (ditto)
+* perf-cpuX.dat : per-cpu perf event data (only if perf event is supported)
+* events.txt : user event definition (only if user-event is used)
 
 The actual trace data is saved in the .dat file.  It needs to resolve the addresses (in .dat file) to a symbol which was saved in the .sym file.  But the .sym file only has the relative offsets so it also needs to find a base address from a (per-session) .map file.  The task.txt file provides information that which (session) map should be used to resolve an address of a task at a given timestamp.
 
@@ -55,7 +58,7 @@ $ uftrace info
 
 For example, you can check the metadata like below.
 ```
-$ hexdump -C uftrace.data/info |head -3
+$ hexdump -C uftrace.data/info | head -3
 00000000  46 74 72 61 63 65 21 00  04 00 00 00 28 00 01 02  |Ftrace!.....(...|
 00000010  63 00 00 00 00 00 00 00  fd 03 00 00 00 00 00 00  |c...............|
 00000020  00 04 00 00 00 00 00 00  65 78 65 6e 61 6d 65 3a  |........exename:|
@@ -155,3 +158,34 @@ struct uftrace_record {
   uint64_t addr:   48; /* child ip or uftrace_event_id */
 };
 ```
+
+# The debug info (.dbg) file
+This file contains additional (DWARf) debug information related to functions.  As of now, it's only recorded if uftrace is built with libdw and target program is built with `-g` option.  This includes function arguments, return value and source location.  Also enum definition is saved if it's used in arguments or return values.  The actual contents look like below:
+
+```
+$ cat uftrace.data/enum.dbg
+E: enum bar {E_FOO=-1,E_BAR,E_BAZ,E_XXX}
+F: 11d9 uft::foo
+L: 13 /home/namhyung/tmp/uftrace/enum.cpp
+A: @arg1/e:bar
+R: @retval/e:bar
+F: 1224 main
+...
+```
+
+The line started with `E:` is an enum definition.  The `F:` line defines a function with an (in-file) offset and its symbol name.  Lines below the `F:` (and up-to next `F:`) describe the function.  The `L:` line is for source code location - line number and file name.  The line started with `A:` and `R:` defines function arguments and return value respectively.
+
+# perf event data files
+The `perf-cpuX.dat` files are used for perf event data using `perf_event_open` system call.  But it doesn't actually open real perf events but just use a dummy event to collect task-related context info like `PERF_RECORD_FORK`, `PERF_RECORD_EXIT`, `PERF_RECORD_COMM` and `PERF_RECORD_SWITCH` (if supported).  Please refer the man page of perf event syscall.
+
+# kernel trace files
+The `kernel_header`, `kallsyms` and `kernel-cpuX.dat` files are used for kernel function/event tracing by libtraceevent.
+
+# (user) event file (events.txt)
+This file contains userspace event information which is defined dynamically.  Currently only USDT events use this and the format might change later (for argument support).
+
+```
+$ cat events.txt
+EVENT: 1000000 uftrace:test
+```
+The number identifies the event (in the data file) and uftrace will use the symbol (in the form of "provider:event") for that event.
