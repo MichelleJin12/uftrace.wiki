@@ -21,9 +21,8 @@ uftrace is a tool to trace and analyze execution of a program written in C/C++. 
 In the above example, uftrace ran the hello program (it printed "Hello world") and showed the execution replay with duration and tid.  As you can see, the uftrace replay output resembles the original source code.  In addition, uftrace provides useful commands and features to analyze behavior of your program.
 
 ## Quick install
-The uftrace depends on libelf from elfutils (plus a couple of optional libraries).  On debian-based systems, you can install uftrace and the required packages with below command:
+The uftrace has some optional dependencies but it can be built without any of them.  If you have git installed, below command will download and build it from the source:
 
-    $ sudo apt-get install build-essential git libelf-dev
     $ git clone https://github.com/namhyung/uftrace.git
     $ cd uftrace
     $ make
