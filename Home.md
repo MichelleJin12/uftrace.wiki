@@ -35,6 +35,7 @@ For more information, please refer [INSTALL.md](https://github.com/namhyung/uftr
 * [Tutorial in this wiki](Tutorial)
 * [CppCon 2016 lighting talk](https://github.com/CppCon/CppCon2016/blob/master/Lightning%20Talks%20and%20Lunch%20Sessions/uftrace%20-%20A%20function%20graph%20tracer%20C%20C%2B%2B%20userspace%20programs/uftrace%20-%20A%20function%20graph%20tracer%20C%20C%2B%2B%20userspace%20programs%20-%20Namhyung%20Kim%20and%20Honggyu%20Kim%20-%20CppCon%202016.pdf) - presented by Honggyu Kim, thanks a lot!
 * [Tracing Summit 2016 presentation](http://tracingsummit.org/w/images/3/3d/Uftrace_-_TracingSummit_2016.pdf)
+* [Open Source Summit 2017 tutorial](https://schd.ws/hosted_files/osseu17/52/Good_bye_printf_hands_on_tutorial_uftrace_function_graph_tracer_C_C%2B%2B.pdf) - presented by Taeung Song, thank you so much!
 
 ## Man pages
 * [uftrace](https://github.com/namhyung/uftrace/blob/master/doc/uftrace.md) - uftrace overview
@@ -47,3 +48,4 @@ For more information, please refer [INSTALL.md](https://github.com/namhyung/uftr
 * [uftrace recv](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-recv.md) - save result through network
 * [uftrace graph](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-graph.md) - show function call graph
 * [uftrace script](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-script.md) - run a script for recorded function trace
+* [uftrace tui](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-tui.md) - interactive Text-base User Interface
