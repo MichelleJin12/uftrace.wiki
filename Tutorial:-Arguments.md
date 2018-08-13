@@ -1,7 +1,7 @@
 # Display function arguments
 The uftrace supports function arguments and return value to be recorded and displayed (during replay).  Note that binaries compiled with `-finstrument-functions` cannot access to arguments and return value (yet?).
 
-If you are using uftrace v0.9 (or later) and the target program is built with (DWARF) debug info, specifying arguments and return value is much simpler - you just name the function (or a pattern to match).  Then uftrace will search the debug info and setup the arguments and return value for you automatically.  If not, you have to do it manually like this document describes.
+If you are using uftrace v0.9 (or later) and the target program is built with (DWARF) debug info, specifying arguments and return value is much simpler - you just name the function (or a pattern to match) with `-A` and `-R` option.  Then uftrace will search the debug info and setup the arguments and return value for you automatically.  If not, you have to do it manually like this document describes.
 
 The `-a`/`--auto-args` option records all known function's argument and return value automatically.  So if DWARF info is available it saves all the information of the function traced.  Otherwise some well-known functions in stadard C library will be recorded.  But this also increases the tracing overhead so please use with care.
 
