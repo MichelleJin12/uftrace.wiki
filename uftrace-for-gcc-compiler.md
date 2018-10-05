@@ -14,9 +14,12 @@ $ cd ..
 **3. Configuration**
 ```
 $ mkdir gcc-8.2.0-build && gcc-8.2.0-build
-$ ../gcc-8.2.0/configure --prefix=`realpath ../sysroot.pg` --enable-languages=c,c++ \
-    --disable-multilib --disable-bootstrap \
-    CFLAGS="-pg -g -fno-omit-frame-pointer" CXXFLAGS="-pg -g -fno-omit-frame-pointer"
+$ ../gcc-8.2.0/configure --prefix=`realpath ../sysroot.pg` \
+                         --enable-languages=c,c++ \
+                         --disable-multilib \
+                         --disable-bootstrap \
+                         CFLAGS="-pg -g -fno-omit-frame-pointer" \
+                         CXXFLAGS="-pg -g -fno-omit-frame-pointer"
 ```
 
 **4. Compilation and install**
