@@ -35,10 +35,6 @@
 * I would like to make it as the following steps<br>
 \- `uftrace record` -> `uftrace chrome` -> it shows a URL link -> goto the link in any other remote machine.
 * It requires integrating chrome trace viewer inside uftrace repo.
-* It also requires to write a simple node script to provide a web link.<br>
-\- The following node program can simply host html trace file on browser<br>
-\- https://stackoverflow.com/a/8427954/921491<br>
-\- `$ python -m SimpleHTTPServer 8080`
 * It's mainly to make it simple to use for general users.
 
 ## 8. handling daemon programs
