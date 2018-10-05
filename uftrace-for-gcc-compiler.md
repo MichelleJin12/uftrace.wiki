@@ -104,4 +104,4 @@ task: 18041
 - chrome: https://uftrace.github.io/dump/gcc.html
 - flame-graph: https://uftrace.github.io/dump/gcc.svg
 
-![gcc.svg](https://uftrace.github.io/dump/gcc.svg)
+[![gcc.svg](https://uftrace.github.io/dump/gcc.svg)](https://uftrace.github.io/dump/gcc.svg)
