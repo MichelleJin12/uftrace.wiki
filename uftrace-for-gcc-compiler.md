@@ -13,7 +13,7 @@ $ cd ..
 
 **3. Configuration**
 ```
-$ mkdir gcc-8.2.0-build && gcc-8.2.0-build
+$ mkdir gcc-8.2.0-build && cd gcc-8.2.0-build
 $ ../gcc-8.2.0/configure --prefix=`realpath ../sysroot.pg` \
                          --enable-languages=c,c++ \
                          --disable-multilib \
