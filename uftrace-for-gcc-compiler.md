@@ -1,6 +1,6 @@
 **1. Download gcc-8.2.0 and uncompress**
 ```
-$ https://ftp.gnu.org/gnu/gcc/gcc-8.2.0/gcc-8.2.0.tar.gz
+$ wget https://ftp.gnu.org/gnu/gcc/gcc-8.2.0/gcc-8.2.0.tar.gz
 $ tar xfz gcc-8.2.0.tar.gz
 ```
 
