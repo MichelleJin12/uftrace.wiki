@@ -49,7 +49,7 @@ Hello, node!
  433.133 ms [ 95530] | main();
 ```
 
-Let's try it with depth 3.
+Let's try it again with depth 3.
 ```
 $ uftrace -F main -D 3 --no-event ./node -e 'console.log("Hello, node!")'
 Hello, node!
