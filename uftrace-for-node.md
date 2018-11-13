@@ -140,7 +140,21 @@ $ uftrace replay -t 300ms --no-event
  717.793 ms [ 95713] | } /* main */
 ```
 
-**6. Visualized trace output of node**
+**6. Tracing with Pre-Recorded uftrace.data**
+```
+$ wget https://github.com/honggyukim/uftrace.data/raw/master/node/uftrace.data.node.tar.gz
+$ tar xfz uftrace.data.node.tar.gz
+$ cd uftrace.data.node
+$ uftrace replay
+```
+```
+$ wget https://github.com/honggyukim/uftrace.data/raw/master/node/uftrace.data.node.args.tar.gz
+$ tar xfz uftrace.data.node.args.tar.gz
+$ cd uftrace.data.node.args
+$ uftrace replay
+```
+
+**7. Visualized trace output of node**
 - chrome: https://uftrace.github.io/dump/node-marked.html
 - flame-graph: https://uftrace.github.io/dump/node-marked.svg
 
