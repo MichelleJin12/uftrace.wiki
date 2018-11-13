@@ -21,6 +21,7 @@ $ nm node | grep mcount
 $ ./node
 Profiling timer expired
 
+# It works fine with uftrace --nop.
 $ uftrace --nop ./node -e 'console.log("Hello, node!")'
 Hello, node!
 ```
