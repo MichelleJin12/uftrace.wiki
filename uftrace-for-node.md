@@ -151,7 +151,15 @@ $ uftrace replay
 $ wget https://github.com/honggyukim/uftrace.data/raw/master/node/uftrace.data.node.args.tar.gz
 $ tar xfz uftrace.data.node.args.tar.gz
 $ cd uftrace.data.node.args
+
+# replay the recorded trace data
 $ uftrace replay
+
+# replay the recorded trace data hiding functions that spent less than 1 milli-seconds
+$ uftrace replay -t 1ms
+
+# launch terminal-user-interface (time-filter also works fine with tui)
+$ uftrace tui -t 1ms
 ```
 
 **7. Visualized trace output of node**
