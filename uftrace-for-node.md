@@ -140,7 +140,7 @@ $ uftrace replay -t 300ms --no-event
  717.793 ms [ 95713] | } /* main */
 ```
 
-**6. Visualized trace output of gcc**
+**6. Visualized trace output of node**
 - chrome: https://uftrace.github.io/dump/node-marked.html
 - flame-graph: https://uftrace.github.io/dump/node-marked.svg
 
