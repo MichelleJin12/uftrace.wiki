@@ -163,7 +163,7 @@ $ wget https://github.com/honggyukim/uftrace.data/raw/master/node/uftrace.data.n
 $ tar xfz uftrace.data.node.args.tar.gz
 $ cd uftrace.data.node.args
 
-# replay the recorded trace data
+# replay the recorded trace data, also shows function arguments and return values
 $ uftrace replay
 
 # replay the recorded trace data hiding functions that spent less than 1 milli-seconds
