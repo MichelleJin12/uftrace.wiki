@@ -17,7 +17,7 @@ $ nm node | grep mcount
 
 **3. Test the generated node image**
 ```
-# Pure node doesn't work but it works with uftrace --nop
+# Pure node doesn't work but it's the problem of glibc, so ignore it.
 $ ./node
 Profiling timer expired
 
