@@ -142,6 +142,7 @@ $ uftrace replay -t 300ms --no-event
 
 **6. Tracing with Pre-Recorded uftrace.data**
 ```bash
+# Download the trace data
 $ wget https://github.com/honggyukim/uftrace.data/raw/master/node/uftrace.data.node.tar.gz
 $ tar xfz uftrace.data.node.tar.gz
 $ cd uftrace.data.node
@@ -159,6 +160,7 @@ $ uftrace report
 $ uftrace graph
 ```
 ```bash
+# Download the trace data
 $ wget https://github.com/honggyukim/uftrace.data/raw/master/node/uftrace.data.node.args.tar.gz
 $ tar xfz uftrace.data.node.args.tar.gz
 $ cd uftrace.data.node.args
