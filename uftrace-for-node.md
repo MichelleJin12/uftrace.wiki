@@ -158,7 +158,7 @@ $ uftrace replay
 # replay the recorded trace data hiding functions that spent less than 1 milli-seconds
 $ uftrace replay -t 1ms
 
-# launch terminal-user-interface (time-filter also works fine with tui)
+# launch Terminal-User-Interface (time-filter also works fine with tui)
 $ uftrace tui -t 1ms
 ```
 
