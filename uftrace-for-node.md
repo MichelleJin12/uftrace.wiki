@@ -7,7 +7,7 @@ $ git log --oneline
 8e3c5b5 test: fix flaky test-vm-timeout-escape-queuemicrotask
 ```
 
-**2. Build**
+**2. Build node with -pg flag enabled**
 ```
 $ ./configure --enable-pg
 $ make -j8
