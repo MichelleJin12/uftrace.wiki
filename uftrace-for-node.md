@@ -158,7 +158,7 @@ $ uftrace replay
 # replay the recorded trace data hiding functions that spent less than 1 milli-seconds
 $ uftrace replay -t 1ms
 
-# replay only caller functions that invokes "malloc"
+# replay only the call path that invokes "malloc"
 $ uftrace replay -C malloc
 
 # launch Terminal-User-Interface (time-filter also works fine with tui)
