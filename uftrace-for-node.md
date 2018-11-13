@@ -145,7 +145,15 @@ $ uftrace replay -t 300ms --no-event
 $ wget https://github.com/honggyukim/uftrace.data/raw/master/node/uftrace.data.node.tar.gz
 $ tar xfz uftrace.data.node.tar.gz
 $ cd uftrace.data.node
+
+# Print recorded function trace
 $ uftrace replay
+
+# Print statistics and summary for trace data
+$ uftrace report
+
+# Show function call graph
+$ uftrace graph
 ```
 ```
 $ wget https://github.com/honggyukim/uftrace.data/raw/master/node/uftrace.data.node.args.tar.gz
