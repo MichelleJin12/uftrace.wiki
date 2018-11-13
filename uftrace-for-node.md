@@ -100,7 +100,46 @@ Hello, node!
  178.668 ms [ 95597] | } /* main */
 ```
 
-**5. Visualized trace output of gcc**
+**5. Trace node with more advanced options**
+```
+$ uftrace record ./node -e 'console.log("Hello, node!")'
+$ uftrace replay -t 300ms --no-event
+# DURATION     TID     FUNCTION
+            [ 95713] | main() {
+            [ 95713] |   node::Start() {
+            [ 95724] | node::WorkerThreadsTaskRunner::DelayedTaskScheduler::Start::$_0::_FUN() {
+            [ 95724] |   uv_run() {
+            [ 95724] |     uv__io_poll() {
+            [ 95725] | node::_GLOBAL__N_1::PlatformWorkerThread() {
+            [ 95726] | node::_GLOBAL__N_1::PlatformWorkerThread() {
+            [ 95727] | node::_GLOBAL__N_1::PlatformWorkerThread() {
+            [ 95728] | node::_GLOBAL__N_1::PlatformWorkerThread() {
+            [ 95713] |     node::Start() {
+            [ 95713] |       node::LoadEnvironment() {
+            [ 95713] |         v8::Function::Call() {
+            [ 95713] |           v8::internal::Execution::Call() {
+            [ 95727] |   uv_cond_wait() {
+            [ 95725] |   uv_cond_wait() {
+            [ 95726] |   uv_cond_wait() {
+ 350.930 ms [ 95727] |   } /* uv_cond_wait */
+ 381.967 ms [ 95725] |   } /* uv_cond_wait */
+ 651.528 ms [ 95713] |           } /* v8::internal::Execution::Call */
+ 651.531 ms [ 95713] |         } /* v8::Function::Call */
+ 681.150 ms [ 95713] |       } /* node::LoadEnvironment */
+ 693.072 ms [ 95713] |     } /* node::Start */
+ 305.525 ms [ 95726] |   } /* uv_cond_wait */
+ 716.258 ms [ 95726] | } /* node::_GLOBAL__N_1::PlatformWorkerThread */
+ 716.556 ms [ 95724] |     } /* uv__io_poll */
+ 716.577 ms [ 95724] |   } /* uv_run */
+ 713.749 ms [ 95728] | } /* node::_GLOBAL__N_1::PlatformWorkerThread */
+ 716.706 ms [ 95724] | } /* node::WorkerThreadsTaskRunner::DelayedTaskScheduler::Start::$_0::_FUN */
+ 713.948 ms [ 95727] | } /* node::_GLOBAL__N_1::PlatformWorkerThread */
+ 716.488 ms [ 95725] | } /* node::_GLOBAL__N_1::PlatformWorkerThread */
+ 717.792 ms [ 95713] |   } /* node::Start */
+ 717.793 ms [ 95713] | } /* main */
+```
+
+**6. Visualized trace output of gcc**
 - chrome: https://uftrace.github.io/dump/node-marked.html
 - flame-graph: https://uftrace.github.io/dump/node-marked.svg
 
