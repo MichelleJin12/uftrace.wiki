@@ -102,7 +102,7 @@ Hello, node!
 
 **5. Trace node with more advanced options**
 ```
-$ uftrace record ./node -e 'console.log("Hello, node!")'
+$ uftrace record -a ./node -e 'console.log("Hello, node!")'
 
 $ uftrace replay -t 300ms --no-event
 # DURATION     TID     FUNCTION
