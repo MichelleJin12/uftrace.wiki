@@ -1,7 +1,6 @@
 # uftrace-test
 
-There are various test cases in uftrace, and the script `uftrace/tests/runtest.py` helps test these test cases easily. You can test multiple test cases at once.You can apply different options for one test case (e.g., simultaneously applying optimization steps 1, 2 and 3). Through the `-v` option, you can check how the test command of build compound and 
-`-f` option is to give a compiler sealing plaque. The `-O` option also allows the optimization phase to be adjusted. These functions make it easier and more convenient to test, and in addition to the test case created, the user can create a test case and perform the test.
+There are various test cases in uftrace, and the script `uftrace/tests/runtest.py` helps test these test cases easily. You can test multiple test cases at once. You can apply different options for one test case (e.g., simultaneously applying optimization steps 1, 2 and 3). Through the `-v` option, you can check how the test command of build compound and `-f` option is to give a compiler sealing plaque. The `-O` option also allows the optimization phase to be adjusted. These functions make it easier and more convenient to test, and in addition to the test case created, the user can create a test case and perform the test.
 
 ## How to add test case
 
