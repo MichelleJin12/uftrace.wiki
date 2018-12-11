@@ -13,7 +13,7 @@ If you do not have the test code you want, you can write the test code and condu
 
 - Example To add the desired test case:
 
-**first > create s-[TEST CASE NAME].c / s-[TEST CASE NAME].cpp (In your preferred language)**
+**1. create s-[TEST CASE NAME].c or s-[TEST CASE NAME].cpp (In your preferred language)**
 
 ```
 $ cat s-USER_TEST.c 
@@ -33,7 +33,7 @@ void TEST(void){
 }
 ```
 
-**second > Apply the default gcc and uftrace options in runtest.py to get the following results:**
+**2. Apply the default gcc and uftrace options in runtest.py to get the following results:**
 
 ```
 $ gcc -o t-USER_TEST -fno-inline -fno-builtin -fno-ipa-cp -fno-omit-frame-pointer -D_FORTIFY_SOURCE=0  -finstrument-functions -Os  s-USER_TEST.c
@@ -50,7 +50,7 @@ USER_TEST_CODE
  152.396 us [  6053] | } /
 ```
 
-**Third > create t[TEST CASE NUMBER]_[TEST CASE NAME].py and paste second result**
+**3. create t[TEST CASE NUMBER]_[TEST CASE NAME].py and paste second result**
 
 ```
 #!/usr/bin/env python
@@ -72,7 +72,7 @@ class TestCase(TestBase):
 
 ```
 
-**Finally, you can get the following results:**
+**4. you can get the following results:**
 
 ````
 $ ./runtest.py 212 -v -O1
