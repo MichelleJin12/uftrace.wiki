@@ -52,7 +52,8 @@
 * dl-library linked or not?
 
 ## 11. other language support
-* Rust or Go ?
+* Rust : [#594](https://github.com/namhyung/uftrace/issues/594), [rust-lang/rust#57220](https://github.com/rust-lang/rust/pull/57220)
+* Go : [#557](https://github.com/namhyung/uftrace/issues/557)
 * Python (interpreter + script) : [#436](https://github.com/namhyung/uftrace/issues/436)
 * JavaScript (need to modify engine itself)
 
