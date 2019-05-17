@@ -44,45 +44,77 @@ The uftrace needs to collect trace data in order to analyze the program executio
 Note that you should give uftrace options before the (path of) your program.  The uftrace stops processing command line options when it sees a non-option argument and passes the rest to the program as is.
 
 As you already know, you can give the program name on the command line.
-
-    $ uftrace record pwd
-    uftrace: /home/namhyung/project/uftrace/cmd-record.c:1307:check_binary
-     ERROR: Can't find 'mcount' symbol in the '/usr/bin/pwd'.
-            It seems not to be compiled with -pg or -finstrument-functions flag
-            which generates traceable code.  Please check your binary file.
-
+```
+$ uftrace record pwd
+uftrace: /home/honggyu/work/uftrace/cmds/record.c:1618:check_binary
+ ERROR: Can't find 'mcount' symbol in the '/bin/pwd'.
+        It seems not to be compiled with -pg or -finstrument-functions flag
+        which generates traceable code.  Please check your binary file.
+```
 It shows the error message and exits.  This is because the program (pwd) was not built with the compiler instrumentation so there's nothing uftrace can trace.  However you might remember that it can also trace library functions.  If you want to trace calls to library functions even though the program itself was not built to be traced, you can use `--force` option:
-
-    $ uftrace record --force pwd
-    /home/namhyung/project/uftrace
-
+```
+$ uftrace record --force pwd
+/home/honggyu/work/uftrace
+```
 The output would be a series of library calls which look like a very simple version of ltrace.  You can use `replay` subcommand to see the recorded program execution.
-
-    $ uftrace replay
-    # DURATION    TID     FUNCTION
-       1.716 us [26891] | getenv();
-       0.994 us [26891] | strrchr();
-      60.438 us [26891] | setlocale();
-       2.244 us [26891] | bindtextdomain();
-       1.152 us [26891] | textdomain();
-       0.792 us [26891] | __cxa_atexit();
-       1.449 us [26891] | getopt_long();
-       4.977 us [26891] | getcwd();
-      15.407 us [26891] | puts();
-       1.249 us [26891] | free();
-       0.985 us [26891] | __fpending();
-       0.786 us [26891] | fileno();
-       0.800 us [26891] | __freading();
-       0.223 us [26891] | __freading();
-       3.897 us [26891] | fflush();
-       2.635 us [26891] | fclose();
-       0.180 us [26891] | __fpending();
-       0.166 us [26891] | fileno();
-       0.166 us [26891] | __freading();
-       0.137 us [26891] | __freading();
-       0.283 us [26891] | fflush();
-       0.617 us [26891] | fclose();
-
+```
+$ uftrace replay
+# DURATION     TID     FUNCTION
+   1.580 us [ 10536] | getenv();
+   0.907 us [ 10536] | strrchr();
+  80.071 us [ 10536] | setlocale();
+   2.207 us [ 10536] | bindtextdomain();
+   1.480 us [ 10536] | textdomain();
+   0.894 us [ 10536] | __cxa_atexit();
+   8.097 us [ 10536] | getopt_long();
+   7.600 us [ 10536] | getcwd();
+  15.993 us [ 10536] | puts();
+   1.170 us [ 10536] | free();
+   1.243 us [ 10536] | __fpending();
+   0.890 us [ 10536] | fileno();
+   0.920 us [ 10536] | __freading();
+   0.154 us [ 10536] | __freading();
+   0.984 us [ 10536] | fflush();
+   2.417 us [ 10536] | fclose();
+   0.180 us [ 10536] | __fpending();
+   0.144 us [ 10536] | fileno();
+   0.147 us [ 10536] | __freading();
+   0.126 us [ 10536] | __freading();
+   0.270 us [ 10536] | fflush();
+   1.094 us [ 10536] | fclose();
+```
+You can also record function arguments and return values with `--auto-args`/`-a` option.
+```
+$ uftrace record --force -a pwd
+/home/honggyu/work/uftrace
+```
+The replay output displays the recorded functions with arguments and return values.
+```
+$ uftrace replay
+# DURATION     TID     FUNCTION
+ 314.286 us [ 10562] | getenv("POSIXLY_CORRECT") = "NULL";
+   1.590 us [ 10562] | strrchr("pwd", '/') = "NULL";
+  96.312 us [ 10562] | setlocale(LC_ALL, "") = "en_US.UTF-8";
+   2.743 us [ 10562] | bindtextdomain("coreutils", "/usr/share/locale");
+   1.670 us [ 10562] | textdomain("coreutils");
+   1.010 us [ 10562] | __cxa_atexit();
+   2.770 us [ 10562] | getopt_long(1, 0x7fff78bb8568, "LP") = -1;
+   7.624 us [ 10562] | getcwd(0, 0) = "/home/honggyu/work/uftrace";
+  15.960 us [ 10562] | puts("/home/honggyu/work/uftrace") = 27;
+   1.283 us [ 10562] | free(0x19ea200);
+   1.470 us [ 10562] | __fpending();
+   1.203 us [ 10562] | fileno(&_IO_2_1_stdout_) = 1;
+  11.760 us [ 10562] | __freading();
+   0.177 us [ 10562] | __freading();
+   1.040 us [ 10562] | fflush(&_IO_2_1_stdout_) = 0;
+   2.663 us [ 10562] | fclose(&_IO_2_1_stdout_) = 0;
+   0.210 us [ 10562] | __fpending();
+   0.306 us [ 10562] | fileno(&_IO_2_1_stderr_) = 2;
+   0.187 us [ 10562] | __freading();
+   0.137 us [ 10562] | __freading();
+   0.364 us [ 10562] | fflush(&_IO_2_1_stderr_) = 0;
+   1.150 us [ 10562] | fclose(&_IO_2_1_stderr_) = 0;
+```
 Basically uftrace will save trace of every single function call (and return).  But it's huge and sometimes impossible to do it for long-running and/or heavy-weight programs.  So uftrace provides a couple of filtering options to control the trace data.  Although some of the filtering can work at later processing (like replay), it'd be better to reduce the amount of data at record time.
 
 One is function-level filters and works on the name of functions.  You can use `-F` or `--filter` option to specify a function to trace.  With this option, all functions called during the function will be recorded and *NO* functions called outside of the function will be recorded.  Also there're `-N` or `--notrace` option to do it in an opposite way.  All functions called during the function will *NOT* be recorded, and all functions called outside of the function will be recorded.  You can also use these options together and more than once.  In the hello world example, you can use it to see function called under "main" only.
