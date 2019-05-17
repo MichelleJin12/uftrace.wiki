@@ -83,7 +83,7 @@ $ uftrace replay
    0.270 us [ 10536] | fflush();
    1.094 us [ 10536] | fclose();
 ```
-You can also record function arguments and return values with `--auto-args`/`-a` option.
+You can also record function arguments and return values with `-a` or `--auto-args` option.
 ```
 $ uftrace record --force -a pwd
 /home/honggyu/work/uftrace
