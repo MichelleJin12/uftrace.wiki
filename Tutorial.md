@@ -46,26 +46,14 @@ Note that you should give uftrace options before the (path of) your program.  Th
 As you already know, you can give the program name on the command line.
 
     $ uftrace record pwd
-
-However it'll show the following error message and exit.
-
-    uftrace: /home/namhyung/project/uftrace/cmd-record.c:1271:check_binary
-     ERROR: Cannot trace 'pwd': No such file
-            Note that ftrace doesn't search $PATH for you.
-            If you really want to trace executables in the $PATH,
-            please give it the absolute pathname (like /usr/bin/pwd).
-
-This is because it doesn't search directories in the PATH environment variable for you.  In order to run with uftrace, the program needs to be built with the compiler instrumentation.  But programs in the PATH are usually not.  So you need to give the full path to run if you really want to run it with the uftrace.  Let's do this:
-
-    $ uftrace record `which pwd`
     uftrace: /home/namhyung/project/uftrace/cmd-record.c:1307:check_binary
      ERROR: Can't find 'mcount' symbol in the '/usr/bin/pwd'.
             It seems not to be compiled with -pg or -finstrument-functions flag
             which generates traceable code.  Please check your binary file.
 
-It still shows the error message and exits.  This is because the program (pwd) was not built with the compiler instrumentation so there's nothing uftrace can trace.  However you might remember that it can also trace library functions.  If you want to trace calls to library functions even though the program itself was not built to be traced, you can use `--force` option:
+It shows the error message and exits.  This is because the program (pwd) was not built with the compiler instrumentation so there's nothing uftrace can trace.  However you might remember that it can also trace library functions.  If you want to trace calls to library functions even though the program itself was not built to be traced, you can use `--force` option:
 
-    $ uftrace record --force `which pwd`
+    $ uftrace record --force pwd
     /home/namhyung/project/uftrace
 
 The output would be a series of library calls which look like a very simple version of ltrace.  You can use `replay` subcommand to see the recorded program execution.
