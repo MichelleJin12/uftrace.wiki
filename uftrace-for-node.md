@@ -14,6 +14,14 @@ $ make -j8
 $ nm node | grep mcount
                  U mcount@@GLIBC_2.2.5
 ```
+If cross compilation is needed, more options are needed.
+```
+$ export CC=aarch64-linux-gnu-gcc
+$ export CXX=aarch64-linux-gnu-g++
+$ export CC_host=gcc
+$ export CXX_host=g++
+$ ./configure --enable-pg --dest-cpu=arm64 --cross-compiling
+```
 
 **3. Test the generated node image**
 ```
