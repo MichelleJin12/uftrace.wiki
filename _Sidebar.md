@@ -5,7 +5,7 @@
 - Development
   - [Data Format](Data-Format)
   - [TODO Items](TODO)
-  - [How To Use uftrace test](How-To-Use-uftrace-test)
+  - [Testing](Testing)
 - Use Cases
   - [uftrace for gcc compiler](uftrace-for-gcc-compiler)
   - [uftrace for node](uftrace-for-node)
