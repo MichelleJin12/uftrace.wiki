@@ -3,20 +3,16 @@
 * report field sorting
 * move focus to center
 
-## 2. full dynamic tracing
-* compiler support free tracing without recompilation.
-* It requires to decode each instruction and emulate.
-
-## 3. integration of externally recorded uftrace data
+## 2. integration of externally recorded uftrace data
 * We can record uftrace data from other programs such as JITed trace from V8.
 * We need a way to integrate this kind of record into uftrace data format.
 
-## 4. call graph diff
+## 3. call graph diff
 * We can record twice and compare the summary using `report --diff` as of now.
 * We can also compare the call graph diff to identify the specific difference in details.
 * We may provide another GUI output for showing the diff efficiently.
 
-## 5. remaining (python) script enhancement
+## 4. remaining (python) script enhancement
 * drawing various charts using `matplotlib`.<br>
 \- drawing malloc and free to see memory allocation graph<br>
 \- drawing RSS charts by using read trigger<br>
@@ -25,41 +21,23 @@
 * collecting useful scripts<br>
 \- such as tools in https://github.com/brendangregg/perf-tools
 
-## 6. return-time trigger
+## 5. return-time trigger
 * current trigger action is called only at function entry
 * reuse `-R` option to allow it called at function exit
 
-## 7. builtin chrome trace viewer
-* Currently, showing chrome trace output requires many steps.<br>
-\- `uftrace record` -> `uftrace dump --chrome` -> goto `chrome://tracing` -> press `Load` to open file
-* I would like to make it as the following steps<br>
-\- `uftrace record` -> `uftrace chrome` -> it shows a URL link -> goto the link in any other remote machine.
-* It requires integrating chrome trace viewer inside uftrace repo.
-* It's mainly to make it simple to use for general users.
-
-## 8. handling daemon programs
-* We need to implement a way to trigger tracing on and off using signal or socket.
-* I prefer implementing in socket so that it can be used in embedded system.
-* It can be used with `recv` command.
-* We can trace multiple processes with data file merge feature.
-
-## 9. more C++ std::* support
-* understanding STL containers
-* std::string (done!)
-* std::vector, std::list, std::shared_ptr, std::unique_ptr, etc...
-
-## 10. attaching to already running process
+## 6. attaching to already running process
 * dl-library linked or not?
+* work-in-progress : [#360](https://github.com/namhyung/uftrace/pull/360)
 
-## 11. other language support
+## 7. other language support
 * Rust : [#594](https://github.com/namhyung/uftrace/issues/594), [rust-lang/rust#57220](https://github.com/rust-lang/rust/pull/57220)
 * Go : [#557](https://github.com/namhyung/uftrace/issues/557)
 * Python (interpreter + script) : [#436](https://github.com/namhyung/uftrace/issues/436)
 * JavaScript (need to modify engine itself)
 
-## 12. filter improvement
+## 8. filter improvement
 * value filter
-* size filter
+* size filter : [#780] (https://github.com/namhyung/uftrace/issues/780)
 * caller filter : [#166](https://github.com/namhyung/uftrace/issues/166)
 * (source) location filter
 
@@ -108,3 +86,33 @@
 * it provides source location info (file:line)
 * it might be used as a new filter option - (e.g. filter all functions in this file)
 * done: [#174](https://github.com/namhyung/uftrace/issues/174)
+
+## 7. full dynamic tracing
+* compiler support free tracing without recompilation.
+* It requires to decode each instruction and emulate.
+* done: [#281](https://github.com/namhyung/uftrace/issues/281)
+* merged: [ee32dbb](https://github.com/namhyung/uftrace/commit/ee32dbb)
+
+## 8. handling daemon programs
+* We need to implement a way to trigger tracing on and off using signal or socket.
+* I prefer implementing in socket so that it can be used in embedded system.
+* It can be used with `recv` command.
+* We can trace multiple processes with data file merge feature.
+* done: [#340](https://github.com/namhyung/uftrace/issues/340)
+* merged: [fa2abec](https://github.com/namhyung/uftrace/commit/fa2abec)
+
+# Misc Items
+
+## 1. more C++ std::* support
+* understanding STL containers
+* std::string (done!)
+* std::vector, std::list, std::shared_ptr, std::unique_ptr, etc...
+
+## 2. builtin chrome trace viewer
+* Currently, showing chrome trace output requires many steps.<br>
+\- `uftrace record` -> `uftrace dump --chrome` -> goto `chrome://tracing` -> press `Load` to open file
+* I would like to make it as the following steps<br>
+\- `uftrace record` -> `uftrace chrome` -> it shows a URL link -> goto the link in any other remote machine.
+* It requires integrating chrome trace viewer inside uftrace repo.
+* It's mainly to make it simple to use for general users.
+
