@@ -1,6 +1,6 @@
-# uftrace-test
+# Testing
 
-There are various test cases in uftrace, and the script `uftrace/tests/runtest.py` helps test these test cases easily. 
+There are various test cases in `tests` directory, and `tests/runtest.py` script runs these test cases.
 
 You can simply use `./runtest.py [case] [option]`. In the [case], enter the name or number of the test case.
 If [case] is not entered, testing is supported for the entire test case. 
