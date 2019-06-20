@@ -37,7 +37,7 @@
 
 ## 8. filter improvement
 * value filter
-* size filter : [#780] (https://github.com/namhyung/uftrace/issues/780)
+* size filter : [#780](https://github.com/namhyung/uftrace/issues/780)
 * caller filter : [#166](https://github.com/namhyung/uftrace/issues/166)
 * (source) location filter
 
