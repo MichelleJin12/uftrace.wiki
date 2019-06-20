@@ -25,6 +25,9 @@ The uftrace has some optional dependencies but it can be built without any of th
 
     $ git clone https://github.com/namhyung/uftrace.git
     $ cd uftrace
+
+    $ sudo misc/install-deps.sh    # optional for advanced features
+    $ ./configure                  # --prefix can be used to change install dir
     $ make
     $ sudo make install
 
