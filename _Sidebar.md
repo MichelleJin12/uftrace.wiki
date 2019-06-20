@@ -6,6 +6,6 @@
   - [Data Format](Data-Format)
   - [TODO Items](TODO)
   - [Testing](Testing)
-- Use Cases
-  - [uftrace for gcc compiler](uftrace-for-gcc-compiler)
-  - [uftrace for node](uftrace-for-node)
+- Practical Use Cases
+  - [GCC](uftrace-for-gcc-compiler)
+  - [node.js](uftrace-for-node)
