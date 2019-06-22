@@ -41,6 +41,11 @@
 * caller filter : [#166](https://github.com/namhyung/uftrace/issues/166)
 * (source) location filter
 
+## 9. option system change
+* replace argp to new option system
+* support "on"/"off" pair by providing a single option: [#743](https://github.com/namhyung/uftrace/issues/743)
+* this is a first step for android support
+
 ## etc.
 * automatic color for each context (kernel, library, event)
 * `--help` with pager
