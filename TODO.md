@@ -44,7 +44,7 @@
 ## 9. option system change
 * replace argp to new option system
 * support "on"/"off" pair by providing a single option: [#743](https://github.com/namhyung/uftrace/issues/743)
-* this is a first step for android support
+* this is a first step for Android support: [#433](https://github.com/namhyung/uftrace/issues/433)
 
 ## etc.
 * automatic color for each context (kernel, library, event)
