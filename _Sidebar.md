@@ -9,3 +9,4 @@
 - Practical Use Cases
   - [GCC](uftrace-for-gcc-compiler)
   - [node.js](uftrace-for-node)
+  - [MySQL/InnoDB](uftrace-for-MySQL-InnoDB)
