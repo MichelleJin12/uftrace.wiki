@@ -1,3 +1,5 @@
+This document is written by [Kyungmin Kim](https://github.com/lufovic77).
+
 **1. Download the MySQL server source code and extract (5.7.24 stable for my case)**
 ```
 $ wget https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.24.tar.gz
