@@ -53,11 +53,12 @@ $ cd /your/workspace/bin
 ```
 $ ./mysqld --initialize
 ```
+_Before going to step 8, please back up your data. Database crash sometimes happenes when using uftrace._ <br/>
 **8. Run MySQL server**
 ```
 $ uftrace record ./mysqld --defaults-file=/path/to/your/my.cnf --skip-grant-tables
 ```
-Give any options here you want.   <br/>  <br/>
+Give any options here you want.   <br/>  
 **9. Enter MySQL and do something with MySQL. UDATE, INSERT ...etc**
 ```
 $ ./mysql -u root
