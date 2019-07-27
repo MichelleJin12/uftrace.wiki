@@ -1,18 +1,23 @@
-## 1. user interface improvement
+## 1. option system change
+* replace argp to new option system
+* support "on"/"off" pair by providing a single option: [#743](https://github.com/namhyung/uftrace/issues/743)
+* this is a first step for Android support: [#433](https://github.com/namhyung/uftrace/issues/433)
+
+## 2. user interface improvement
 * field customization (runtime) : report and graph
 * report field sorting
 * move focus to center
 
-## 2. integration of externally recorded uftrace data
+## 3. integration of externally recorded uftrace data
 * We can record uftrace data from other programs such as JITed trace from V8.
 * We need a way to integrate this kind of record into uftrace data format.
 
-## 3. call graph diff
+## 4. call graph diff
 * We can record twice and compare the summary using `report --diff` as of now.
 * We can also compare the call graph diff to identify the specific difference in details.
 * We may provide another GUI output for showing the diff efficiently.
 
-## 4. remaining (python) script enhancement
+## 5. remaining (python) script enhancement
 * drawing various charts using `matplotlib`.<br>
 \- drawing malloc and free to see memory allocation graph<br>
 \- drawing RSS charts by using read trigger<br>
@@ -21,30 +26,25 @@
 * collecting useful scripts<br>
 \- such as tools in https://github.com/brendangregg/perf-tools
 
-## 5. return-time trigger
+## 6. return-time trigger
 * current trigger action is called only at function entry
 * reuse `-R` option to allow it called at function exit
 
-## 6. attaching to already running process
+## 7. attaching to already running process
 * dl-library linked or not?
 * work-in-progress : [#360](https://github.com/namhyung/uftrace/pull/360)
 
-## 7. other language support
+## 8. other language support
 * Rust : [#594](https://github.com/namhyung/uftrace/issues/594), [rust-lang/rust#57220](https://github.com/rust-lang/rust/pull/57220)
 * Go : [#557](https://github.com/namhyung/uftrace/issues/557)
 * Python (interpreter + script) : [#436](https://github.com/namhyung/uftrace/issues/436), [#680](https://github.com/namhyung/uftrace/issues/680)
 * JavaScript (need to modify engine itself)
 
-## 8. filter improvement
+## 9. filter improvement
 * value filter
 * size filter : [#780](https://github.com/namhyung/uftrace/issues/780)
 * caller filter : [#166](https://github.com/namhyung/uftrace/issues/166)
 * (source) location filter
-
-## 9. option system change
-* replace argp to new option system
-* support "on"/"off" pair by providing a single option: [#743](https://github.com/namhyung/uftrace/issues/743)
-* this is a first step for Android support: [#433](https://github.com/namhyung/uftrace/issues/433)
 
 ## etc.
 * automatic color for each context (kernel, library, event)
