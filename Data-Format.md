@@ -178,7 +178,7 @@ F: 1224 main
 The line started with `E:` is an enum definition.  The `F:` line defines a function with an (in-file) offset and its symbol name.  Lines below the `F:` (and up-to next `F:`) describe the function.  The `L:` line is for source code location - line number and file name.  The line started with `A:` and `R:` defines function arguments and return value respectively.
 
 # perf event data files
-The `perf-cpuX.dat` files are used for perf event data using `perf_event_open` system call.  But it doesn't actually open real perf events but just use a dummy event to collect task-related context info like `PERF_RECORD_FORK`, `PERF_RECORD_EXIT`, `PERF_RECORD_COMM` and `PERF_RECORD_SWITCH` (if supported).  Please refer the man page of perf event syscall.
+The `perf-cpuX.dat` files are used to read event data generated from the Linux kernel using `perf_event_open` system call.  But it doesn't actually open real perf events but just use a dummy event to collect task-related context info like `PERF_RECORD_FORK`, `PERF_RECORD_EXIT`, `PERF_RECORD_COMM` and `PERF_RECORD_SWITCH` (if supported).  Please refer 'MMAP Layout' in the [man page of perf event syscall](http://man7.org/linux/man-pages/man2/perf_event_open.2.html).
 
 # kernel trace files
 The `kernel_header`, `kallsyms` and `kernel-cpuX.dat` files are used for kernel function/event tracing by libtraceevent.
