@@ -14,7 +14,8 @@ The uftrace data is saved under a directory (`uftrace.data` by default) and it c
 * kallsyms : kernel symbol information (ditto)
 * kernel-cpuX.dat : per-cpu kernel tracing data (ditto)
 * perf-cpuX.dat : per-cpu perf event data (only if perf event is supported)
-* events.txt : user event definition (only if user-event is used)
+* events.txt : user event mapping (only if user-event is used)
+* extern.dat : external event data not recorded by uftrace (users can add)
 
 The actual trace data is saved in the .dat file.  It needs to resolve the addresses (in .dat file) to a symbol which was saved in the .sym file.  But the .sym file only has the relative offsets so it also needs to find a base address from a (per-session) .map file.  The task.txt file provides information that which (session) map should be used to resolve an address of a task at a given timestamp.
 
@@ -184,10 +185,18 @@ The `perf-cpuX.dat` files are used to read event data generated from the Linux k
 The `kernel_header`, `kallsyms` and `kernel-cpuX.dat` files are used for kernel function/event tracing by libtraceevent.
 
 # (user) event file (events.txt)
-This file contains userspace event information which is defined dynamically.  Currently only USDT events use this and the format might change later (for argument support).
+This file contains mapping between event ID and userspace event information which is defined dynamically.  Currently only USDT events use this and the format might change later (for argument support).
 
 ```
 $ cat events.txt
 EVENT: 1000000 uftrace:test
 ```
 The number identifies the event (in the data file) and uftrace will use the symbol (in the form of "provider:event") for that event.
+
+# External event file
+This file contains messages displayed with uftrace output.  Each line will be displayed as a comment in current function.  So it needs a timestamp (with `CLOCK_MONOTONIC`) where it'd be printed and the format is same as uftrace dump or (`uftrace replay -f time`).
+
+```
+$ cat extern.dat
+1234567.987654321  This is the message that will be printed
+```
