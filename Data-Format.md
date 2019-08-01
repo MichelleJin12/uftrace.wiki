@@ -193,7 +193,7 @@ EVENT: 1000000 uftrace:test
 ```
 The number identifies the event (in the data file) and uftrace will use the symbol (in the form of "provider:event") for that event.
 
-# External event file
+# External event file (extern.dat)
 This file contains messages displayed with uftrace output.  Each line will be displayed as a comment in current function.  So it needs a timestamp (with `CLOCK_MONOTONIC`) where it'd be printed and the format is same as uftrace dump or (`uftrace replay -f time`).
 
 ```
