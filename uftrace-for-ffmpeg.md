@@ -19,7 +19,7 @@ $ make fate-rsync SAMPLES=fate-suite/
 
 **4. Record ffmpeg with uftrace**
 
-uftrace can now record the target program `ffmpeg_g`, which is not compiled with `-pg` or `-finstrument-functions`. It can be possible with [full-dynamic tracing](https://uftrace.github.io/slide/#full-dynamic-tracing) feature. Please note that the following command uses `-P.` option.
+uftrace can now record the target program `ffmpeg_g`, which is not compiled with `-pg` or `-finstrument-functions`, but it can be possible with [full-dynamic tracing](https://uftrace.github.io/slide/#full-dynamic-tracing) feature. Please note that the following command uses `-P.` option.
 ```
 $ uftrace record -P. -a ./ffmpeg_g -i ./fate-suite/qpeg/Clock.avi out.mp4
 ```
