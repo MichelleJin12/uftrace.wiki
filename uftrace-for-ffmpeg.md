@@ -10,9 +10,9 @@ $ ./configure
 $ make -j8
 ```
 
-**3. Get Samples** (https://ffmpeg.org/fate.html#toc-Using-FATE-from-your-FFmpeg-source-directory)
+**3. Get Samples**
 
-Some media files can be downloaded in `fate-suite` directory with the following command.
+Some media files can be downloaded in `fate-suite` directory with the following command. [fate](https://ffmpeg.org/fate.html) document explains the details.
 ```
 $ make fate-rsync SAMPLES=fate-suite/
 ```
