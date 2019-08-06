@@ -21,6 +21,7 @@ $ export CXX=aarch64-linux-gnu-g++
 $ export CC_host=gcc
 $ export CXX_host=g++
 $ ./configure --enable-pg --dest-cpu=arm64 --cross-compiling
+$ make -j8
 ```
 
 **3. Test the generated node image**
