@@ -35,7 +35,7 @@ $ cd src
 ```
 Then, download third party modules.
 ```
-$ gclient sync -j 8
+$ gclient sync --shallow -j 8
 ```
 
 **3. Add -pg option with a build flag**
