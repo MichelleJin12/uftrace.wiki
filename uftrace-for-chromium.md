@@ -14,8 +14,7 @@ $ export PATH=`pwd`/depot_tools:$PATH
 
 First, create a directory `chromium`.
 ```
-$ mkdir chromium
-$ cd chromium
+$ mkdir chromium && cd chromium
 ```
 Then, create a `.gclient` file as follows:
 ```
@@ -31,7 +30,7 @@ solutions = [
 ```
 Do (shallow) git clone for chromium source code.
 ```
-$ git clone --depth=1 https://chromium.googlesource.com/chromium/src.git
+$ git clone --depth=1 https://chromium.googlesource.com/chromium/src.git -b 73.0.3676.0
 $ cd src
 ```
 Then, download third party modules.
