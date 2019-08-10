@@ -39,41 +39,37 @@ $ gclient sync --shallow
 ```
 
 **3. Add -pg option with a build flag**
+The following `use_uftrace.diff` file contains the changes to apply `-pg` build for uftrace.
 ```diff
-$ git diff
 diff --git a/build/config/compiler/compiler.gni b/build/config/compiler/compiler.gni
-index befd9d78b3fc..4ce4b6f60935 100644
+index 18a7f08..ca00a68 100644
 --- a/build/config/compiler/compiler.gni
 +++ b/build/config/compiler/compiler.gni
-@@ -79,6 +79,9 @@ declare_args() {
-   # is_component_build=false. Very large debug symbols can have unwanted side
-   # effects so this is enforced by default for chromium.
-   forbid_non_component_debug_builds = build_with_chromium
+@@ -74,6 +74,9 @@ declare_args() {
+   # It's currently not possible to collect AFDO profiles on anything but
+   # x86{,_64}.
+   using_mismatched_sample_profile = current_cpu != "x64" && current_cpu != "x86"
 +
 +  # Enables -g -pg -fno-omit-frame-pointer for uftrace
 +  use_uftrace = false
  }
- 
+
  assert(!is_cfi || use_thin_lto, "CFI requires ThinLTO")
-```
-```diff
-$ cd third_party/ffmpeg
-$ git diff
-diff --git a/BUILD.gn b/BUILD.gn
-index 85a5338e55..e54bb56bec 100755
---- a/BUILD.gn
-+++ b/BUILD.gn
-@@ -8,6 +8,7 @@ import("ffmpeg_options.gni")
+diff --git a/third_party/ffmpeg/BUILD.gn b/third_party/ffmpeg/BUILD.gn
+index fd79bc4..4a3eaae 100755
+--- a/third_party/ffmpeg/BUILD.gn
++++ b/third_party/ffmpeg/BUILD.gn
+@@ -7,6 +7,7 @@ import("ffmpeg_generated.gni")
+
  import("//build/buildflag_header.gni")
- import("//build/config/compiler/compiler.gni")
  import("//build/config/sanitizers/sanitizers.gni")
 +import("//build/config/compiler/compiler.gni")
 
  # Path to platform configuration files.
  platform_config_root =
-@@ -295,6 +296,10 @@ target(link_target_type, "ffmpeg_internal") {
-       ]
-     }
+@@ -265,6 +266,10 @@ target(link_target_type, "ffmpeg_internal") {
+       "-Wno-deprecated-declarations",
+     ]
 
 +    if (use_uftrace) {
 +      cflags -= [ "-fomit-frame-pointer" ]
@@ -82,18 +78,14 @@ index 85a5338e55..e54bb56bec 100755
      if (!is_clang) {
        # gcc doesn't have flags for specific warnings, so disable them
        # all.
-```
-```diff
-$ cd third_party/swiftshader
-$ git diff
-diff --git a/BUILD.gn b/BUILD.gn
-index 56c78ce9c..54933c0a5 100644
---- a/BUILD.gn
-+++ b/BUILD.gn
+diff --git a/third_party/swiftshader/BUILD.gn b/third_party/swiftshader/BUILD.gn
+index 56c78ce..54933c0 100644
+--- a/third_party/swiftshader/BUILD.gn
++++ b/third_party/swiftshader/BUILD.gn
 @@ -76,6 +76,10 @@ config("swiftshader_config") {
          "-Os",
        ]
- 
+
 +      if (use_uftrace) {
 +        cflags -= [ "-fomit-frame-pointer" ]
 +      }
@@ -101,6 +93,13 @@ index 56c78ce9c..54933c0a5 100644
        defines += [
          "ANGLE_DISABLE_TRACE",
          "NDEBUG",
+```
+Since those changes have to be made across multiple different repositories, it has to be applied as follows:
+```
+$ patch -p1 < use_uftrace.diff
+patching file build/config/compiler/compiler.gni
+patching file third_party/ffmpeg/BUILD.gn
+patching file third_party/swiftshader/BUILD.gn
 ```
 
 **4. Build for chrome**
@@ -112,8 +111,9 @@ $ cd out/Release.pg.g
 ```
 
 **5. Tracing chrome with uftrace**
+The following command records a simple chrome execution in headless mode.
 ```
-$ uftrace record -t 10ms ./chrome --no-sandbox --headless https://www.google.com
+$ uftrace record -t 5ms ./chrome --no-sandbox --headless https://www.google.com
 ```
 
 **6. Visualized trace output of chrome**
