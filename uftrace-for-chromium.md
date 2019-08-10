@@ -16,7 +16,7 @@ First, create a directory `chromium`.
 ```
 $ mkdir chromium && cd chromium
 ```
-Then, create a `.gclient` file as follows:
+Then, create `.gclient` file as follows:
 ```
 $ cat .gclient
 solutions = [
