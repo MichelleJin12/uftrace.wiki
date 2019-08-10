@@ -108,4 +108,16 @@ index 56c78ce9c..54933c0a5 100644
 $ gn gen out/Release.pg.g "--args=enable_nacl=false is_component_build=false is_debug=false use_jumbo_build=true symbol_level=2 use_uftrace=true"
 
 $ ninja -C out/Release.pg.g chrome
+$ cd out/Release.pg.g
 ```
+
+**5. Tracing chrome with uftrace**
+```
+$ uftrace record -t 10ms ./chrome --no-sandbox --headless https://www.google.com
+```
+
+**6. Visualized trace output of chrome**
+- chrome: https://uftrace.github.io/dump/chrome.html
+- flame-graph: https://uftrace.github.io/dump/chrome.svg
+
+[![chrome.svg](https://uftrace.github.io/dump/chrome.svg)](https://uftrace.github.io/dump/chrome.svg)
