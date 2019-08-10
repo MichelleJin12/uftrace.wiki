@@ -9,5 +9,6 @@
 - Practical Use Cases
   - [GCC](uftrace-for-gcc-compiler)
   - [node.js](uftrace-for-node)
+  - [chrome](uftrace-for-chromium)
   - [MySQL/InnoDB](uftrace-for-MySQL-InnoDB)
   - [FFmpeg](uftrace-for-ffmpeg)
