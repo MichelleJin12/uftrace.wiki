@@ -38,3 +38,10 @@ Then, download third party modules.
 ```
 $ gclient sync -j 8
 ```
+
+**3. Build for chrome**
+```
+$ gn gen out/Release.pg.g "--args=enable_nacl=false is_component_build=false is_debug=false use_jumbo_build=true symbol_level=2 use_uftrace=true"
+
+$ ninja -C out/Release.pg.g chrome
+```
