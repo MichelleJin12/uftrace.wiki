@@ -37,8 +37,9 @@ Then, download third party modules.
 $ gclient sync --shallow
 ```
 
-**3. Add -pg option with a build flag**
-The following `use_uftrace.diff` file contains the changes to apply `-pg` build for uftrace.
+**3. Change build scripts for -pg build support**
+
+The following `use_uftrace.diff` file contains some changes to apply `-pg` build for uftrace.
 ```diff
 diff --git a/build/config/compiler/compiler.gni b/build/config/compiler/compiler.gni
 index 18a7f08..ca00a68 100644
