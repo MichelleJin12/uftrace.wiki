@@ -16,9 +16,8 @@ First, create a directory `chromium`.
 ```
 $ mkdir chromium && cd chromium
 ```
-Then, create `.gclient` file as follows:
-```
-$ cat .gclient
+Then, create `.gclient` file in the current directory as follows:
+```py
 solutions = [
   {
     "url": "https://chromium.googlesource.com/chromium/src.git",
