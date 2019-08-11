@@ -41,6 +41,21 @@ $ gclient sync --shallow
 
 The following `use_uftrace.diff` file contains some changes to apply `-pg` build for uftrace.
 ```diff
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index 54ce77b..204e721 100644
+--- a/build/config/compiler/BUILD.gn
++++ b/build/config/compiler/BUILD.gn
+@@ -762,6 +762,10 @@ config("compiler") {
+     asmflags += cflags
+     asmflags += cflags_c
+   }
++
++  if (use_uftrace) {
++    cflags += [ "-g", "-pg", "-fno-omit-frame-pointer" ]
++  }
+ }
+ 
+ # This provides the basic options to select the target CPU and ABI.
 diff --git a/build/config/compiler/compiler.gni b/build/config/compiler/compiler.gni
 index 18a7f08..ca00a68 100644
 --- a/build/config/compiler/compiler.gni
