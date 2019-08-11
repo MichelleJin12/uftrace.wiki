@@ -122,7 +122,10 @@ patching file third_party/swiftshader/BUILD.gn
 $ gn gen out/Release.pg.g "--args=enable_nacl=false is_component_build=false is_debug=false use_jumbo_build=true symbol_level=2 use_uftrace=true"
 
 $ ninja -C out/Release.pg.g chrome
+
 $ cd out/Release.pg.g
+$ nm ./chrome | grep mcount
+                 U mcount
 ```
 
 **5. Tracing chrome with uftrace**
