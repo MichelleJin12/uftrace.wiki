@@ -13,8 +13,8 @@ $ mv cfe-8.0.1.src llvm-8.0.1.src/tools/clang
 
 **3. Configuration**
 ```
-$ mkdir build.release.pg.g
-$ cd build.release.pg.g
+$ mkdir build.release.pg.g && cd build.release.pg.g
+
 $ cmake -G Ninja ../llvm-8.0.1.src -DLLVM_TARGETS_TO_BUILD="host;ARM;AArch64" \
       -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-pg -g"
 ```
