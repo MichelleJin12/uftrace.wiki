@@ -86,3 +86,7 @@ clang-8: error: no input files
  146.974 us [ 98244] |   llvm::InitLLVM::~InitLLVM();
    4.217 ms [ 98244] | } /* main */
 ```
+
+**7. Visualized trace output of clang**
+
+[![uftrace-chrome-dump](https://github.com/namhyung/doc/uftrace-chrome.png)](https://uftrace.github.io/dump/clang.tmp.fib.html)
