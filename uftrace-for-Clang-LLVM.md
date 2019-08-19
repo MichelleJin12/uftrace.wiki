@@ -89,4 +89,4 @@ clang-8: error: no input files
 
 **7. Visualized trace output of clang**
 
-[![uftrace-chrome-dump](https://github.com/namhyung/doc/uftrace-chrome.png)](https://uftrace.github.io/dump/clang.tmp.fib.html)
+[![uftrace-chrome-dump](https://github.com/namhyung/uftrace/blob/master/doc/uftrace-chrome.png)](https://uftrace.github.io/dump/clang.tmp.fib.html)
