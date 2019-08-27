@@ -129,6 +129,7 @@ $ nm ./chrome | grep mcount
 ```
 
 **5. Tracing chrome with uftrace**
+
 The following command records a simple chrome execution in headless mode.
 ```
 $ uftrace record -t 5ms ./chrome --no-sandbox --headless https://www.google.com
