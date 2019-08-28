@@ -39,6 +39,7 @@
 * Go : [#557](https://github.com/namhyung/uftrace/issues/557)
 * Python (interpreter + script) : [#436](https://github.com/namhyung/uftrace/issues/436), [#680](https://github.com/namhyung/uftrace/issues/680)
 * JavaScript (need to modify engine itself)
+* D : [ldc-developers/ldc#1839](https://github.com/ldc-developers/ldc/issues/1839), [ldc-developers/ldc#1845](https://github.com/ldc-developers/ldc/issues/1845)
 
 ## 9. filter improvement
 * value filter
