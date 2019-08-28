@@ -35,7 +35,7 @@
 * work-in-progress : [#360](https://github.com/namhyung/uftrace/pull/360)
 
 ## 8. other language support
-* Rust : [#594](https://github.com/namhyung/uftrace/issues/594), [rust-lang/rust#57220](https://github.com/rust-lang/rust/pull/57220)
+* Rust : [#594](https://github.com/namhyung/uftrace/issues/594), [rust-lang/rust#57220](https://github.com/rust-lang/rust/pull/57220), [xiph/rav1e/doc/PROFILING.md](https://github.com/xiph/rav1e/blob/master/doc/PROFILING.md#uftrace)
 * Go : [#557](https://github.com/namhyung/uftrace/issues/557)
 * Python (interpreter + script) : [#436](https://github.com/namhyung/uftrace/issues/436), [#680](https://github.com/namhyung/uftrace/issues/680)
 * JavaScript (need to modify engine itself)
