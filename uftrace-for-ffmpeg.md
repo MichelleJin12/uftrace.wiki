@@ -6,7 +6,7 @@ $ cd FFmpeg
 
 **2. Configure and Build**
 ```
-$ ./configure
+$ ./configure --disable-x86asm
 $ make -j8
 ```
 
