@@ -104,6 +104,22 @@ $ uftrace replay
  158.093 ms [  1082] | } = 0; /* main */
 ```
 
-**7. Visualized trace output of gcc**
+**6. Generate chrome dump output**
+```
+# record
+$ uftrace record -t 4ms ./python -c 'print("Hello")'
+Hello
 
-TBD
+# dump in json format
+$ uftrace dump --chrome > cpython.json
+
+# convert json to html
+$ trace2html cpython.json
+cpython.html
+```
+
+**7. Visualized trace output of cpython**
+- chrome: https://uftrace.github.io/dump/cpython.html
+- flame-graph: https://uftrace.github.io/dump/cpython.svg
+
+[![cpython.svg](https://uftrace.github.io/dump/cpython.svg)](https://uftrace.github.io/dump/cpython.svg)
