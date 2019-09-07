@@ -1,6 +1,6 @@
 **1. Download ffmpeg**
 ```
-$ git clone https://github.com/FFmpeg/FFmpeg.git
+$ git clone --depth=1 https://github.com/FFmpeg/FFmpeg.git
 $ cd FFmpeg
 ```
 
