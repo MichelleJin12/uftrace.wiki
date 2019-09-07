@@ -15,7 +15,7 @@ $ make -j4
 
 **4. Check the generated binary**
 ```
-$ ./python -c "print('Hello')"
+$ ./python -c 'print("Hello")'
 Hello
 
 $ nm python | grep mcount
