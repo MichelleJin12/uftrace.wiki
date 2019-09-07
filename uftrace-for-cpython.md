@@ -1,6 +1,6 @@
 **1. Download cpython**
 ```
-$ git clone https://github.com/python/cpython.git
+$ git clone --depth=1 https://github.com/python/cpython.git
 ```
 
 **2. Configuration**
