@@ -13,3 +13,4 @@
   - [Chromium](uftrace-for-chromium)
   - [MySQL/InnoDB](uftrace-for-MySQL-InnoDB)
   - [FFmpeg](uftrace-for-ffmpeg)
+  - [CPython](uftrace-for-cpython)
