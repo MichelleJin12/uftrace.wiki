@@ -67,7 +67,7 @@ Hello
 ```
 $ uftrace record -D 4 -a ./python -c "print('Hello')"
 Hello
-intel20 [honggyu ~/work/python/git/cpython ]
+
 $ uftrace replay
 # DURATION     TID     FUNCTION
             [  1082] | main(3, 0x7ffe8fceb688) {
