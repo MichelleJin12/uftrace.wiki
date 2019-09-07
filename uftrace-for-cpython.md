@@ -24,7 +24,7 @@ $ nm python | grep mcount
 
 **5. Run python interpreter with uftrace**
 ```
-$ uftrace -D 4 ./python -c "print('Hello')"
+$ uftrace -D 4 ./python -c 'print("Hello")'
 Hello
 # DURATION     TID     FUNCTION
             [  1015] | main() {
@@ -65,7 +65,7 @@ Hello
 
 **6. Trace python with arguments and return values**
 ```
-$ uftrace record -D 4 -a ./python -c "print('Hello')"
+$ uftrace record -D 4 -a ./python -c 'print("Hello")'
 Hello
 
 $ uftrace replay
