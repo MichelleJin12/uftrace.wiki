@@ -14,4 +14,5 @@
   - [MySQL/InnoDB](uftrace-for-MySQL-InnoDB)
   - [FFmpeg](uftrace-for-ffmpeg)
   - [CPython](uftrace-for-cpython)
+  - [POCO](uftrace-for-POCO)
   - [yara](uftrace-for-yara)
