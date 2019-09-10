@@ -9,7 +9,7 @@
 - Practical Use Cases
   - [GCC](uftrace-for-gcc-compiler)
   - [Clang/LLVM](uftrace-for-Clang-LLVM)
-  - [node.js](uftrace-for-node)
+  - [Node.js](uftrace-for-node)
   - [Chromium](uftrace-for-chromium)
   - [MySQL/InnoDB](uftrace-for-MySQL-InnoDB)
   - [FFmpeg](uftrace-for-ffmpeg)
