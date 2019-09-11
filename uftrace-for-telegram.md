@@ -150,3 +150,60 @@ task: 134883
 [1] inner_main
 [0] main
 ```
+**8. TUI output**
+```
+$ uftrace tui -t 300us
+  TOTAL TIME : FUNCTION
+    1.012  s : (1) telegram-cli
+    1.012  s : (1) main
+  530.726 us :  ├▶(1) args_parse
+             :  │
+    1.011  s :  └─(1) inner_main
+    1.011  s :    (1) loop
+  610.787 us :     ├▶(1) set_interface_callbacks
+             :     │
+  545.207 us :     ├▶(1) tgl_login
+             :     │
+    1.009  s :     └─(1) net_loop
+  994.845 ms :        ├─(14) event_base_loop
+  907.891 ms :        │  ├─(12) linux:schedule
+             :        │  │
+    2.480 ms :        │  ├▶(2) conn_try_write
+             :        │  │
+   83.204 ms :        │  └─(6) conn_try_read
+   83.190 ms :        │    (6) try_read
+   82.990 ms :        │    (6) try_rpc_read
+   82.944 ms :        │    (6) rpc_execute
+  943.647 us :        │     ├▶(1) tgln_read_in
+             :        │     │
+   80.981 ms :        │     └─(4) process_rpc_message
+   79.790 ms :        │        ├─(4) rpc_execute_answer
+   79.781 ms :        │        │ (4) work_rpc_result
+   79.765 ms :        │        │ (4) tglq_query_result
+   27.157 ms :        │        │  ├─(3) fetch_ds_type_any
+    1.223 ms :        │        │  │  ├▶(2) fetch_ds_type_config
+             :        │        │  │  │
+   25.918 ms :        │        │  │  └─(1) fetch_ds_type_messages_dialogs
+   25.914 ms :        │        │  │    (1) fetch_ds_constructor_messages_dialogs_slice
+   25.895 ms :        │        │  │    (4) fetch_ds_type_vector
+   25.886 ms :        │        │  │    (4) fetch_ds_constructor_vector
+    3.087 ms :        │        │  │    (8) fetch_ds_type_any
+    3.082 ms :        │        │  │    (8) fetch_ds_type_message
+    3.067 ms :        │        │  │    (8) fetch_ds_constructor_message
+    1.369 ms :        │        │  │    (4) fetch_ds_type_message_media
+    1.361 ms :        │        │  │    (4) fetch_ds_constructor_message_media_web_page
+    1.345 ms :        │        │  │    (4) fetch_ds_type_web_page
+    1.038 ms :        │        │  │    (3) fetch_ds_constructor_web_page
+             :        │        │  │
+   14.734 ms :        │        │  ├▶(3) free_ds_type_any
+             :        │        │  │
+  571.949 us :        │        │  ├▶(1) tgl_inflate
+             :        │        │  │
+   10.046 ms :        │        │  ├▶(1) skip_type_any
+             :        │        │  │
+   26.074 ms :        │        │  └▶(1) get_dialogs_on_answer
+             :        │        │
+  888.590 us :        │        └▶(1) tgl_pad_aes_decrypt
+             :        │
+   12.526 ms :        └▶(1) do_halt
+```
