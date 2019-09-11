@@ -15,4 +15,5 @@
   - [FFmpeg](uftrace-for-ffmpeg)
   - [CPython](uftrace-for-cpython)
   - [POCO](uftrace-for-POCO)
+  - [Telegram](uftrace-for-telegram)
   - [yara](uftrace-for-yara)
