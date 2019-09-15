@@ -1,0 +1,56 @@
+#### 1. Download RustPython
+```
+$ git clone --depth=1 https://github.com/RustPython/RustPython
+```
+#### 2. Install Rust
+```
+$ curl https://sh.rustup.rs/ -sSf | sh
+$ source $HOME/.cargo/env
+```
+#### 3. Install & set nightly compiler
+```
+$ rustup install nightly
+$ rustup default nightly
+```
+use nightly compiler for using -Z options.
+#### 4. Configure and build RustPython with uftrace
+```
+$ export RUSTFLAGS="-Z instrument-mcount"
+$ cargo build
+```
+#### 5. Check the generated binary
+```
+$ nm ./target/debug/rustpython | grep mcount
+                 U mcount@@GLIBC_2.2.5
+```
+#### 6. Get demangled symbol of RustPython
+```
+$ cargo install rustfilt
+$ nm ./target/debug/rustpython | rustfilt
+```
+#### 7. Run RustPython interpreter with uftrace 
+```
+$ uftrace -F rustpython_vm::obj::objrange::PyRange::getitem -D 2 ./target/debug/rustpython -c 'range(10)[0:5]'
+# DURATION     TID     FUNCTION
+            [ 10285] | rustpython_vm::obj::objrange::PyRange::getitem() {
+   5.697 us [ 10285] |   rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpyth
+   0.127 us [ 10285] |   _<core..result..Result<T,E> as core..ops..try..Try>::into_result();
+  20.885 us [ 10285] |   rustpython_vm::obj::objrange::PyRange::get();
+   0.139 us [ 10285] |   rustpython_vm::obj::objint::PyInt::new();
+   1.971 us [ 10285] |   rustpython_vm::pyobject::PyValue::into_ref();
+   0.332 us [ 10285] |   core::ptr::real_drop_in_place();
+   2.709 us [ 10285] |   rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpyth
+   0.094 us [ 10285] |   _<core..result..Result<T,E> as core..ops..try..Try>::into_result();
+  18.016 us [ 10285] |   rustpython_vm::obj::objrange::PyRange::get();
+   0.114 us [ 10285] |   rustpython_vm::obj::objint::PyInt::new();
+   3.267 us [ 10285] |   rustpython_vm::pyobject::PyValue::into_ref();
+   0.659 us [ 10285] |   core::ptr::real_drop_in_place();
+   0.672 us [ 10285] |   rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpyth
+   0.094 us [ 10285] |   _<core..result..Result<T,E> as core..ops..try..Try>::into_result();
+   0.494 us [ 10285] |   _<rustpython_vm..pyobject..PyRef<T> as core..clone..Clone>::clone();
+   0.038 us [ 10285] |   core::ptr::real_drop_in_place();
+   1.695 us [ 10285] |   rustpython_vm::pyobject::PyValue::into_ref();
+   0.041 us [ 10285] |   rustpython_vm::pyobject::PyRef<T>::into_object();
+   0.533 us [ 10285] |   core::ptr::real_drop_in_place();
+  62.415 us [ 10285] | } /* rustpython_vm::obj::objrange::PyRange::getitem */
+```
