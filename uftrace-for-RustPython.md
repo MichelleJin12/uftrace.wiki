@@ -54,3 +54,40 @@ $ uftrace -F rustpython_vm::obj::objrange::PyRange::getitem -D 2 ./target/debug/
    0.533 us [ 10285] |   core::ptr::real_drop_in_place();
   62.415 us [ 10285] | } /* rustpython_vm::obj::objrange::PyRange::getitem */
 ```
+#### 8. Generate dump output
+```
+$ uftrace record -F rustpython_vm::obj::objrange::PyRange::getitem -D 2 ./target/debug/rustpython -c 'range(10)[0:5]'
+$ uftrace replay
+# DURATION     TID     FUNCTION
+            [ 10304] | rustpython_vm::obj::objrange::PyRange::getitem() {
+...
+```
+#### 9. Visualized trace output
+Graph : 
+```
+$ uftrace graph
+# Function Call Graph for 'rustpython' (session: 20cd9b6b768a352d)
+========== FUNCTION CALL GRAPH ==========
+# TOTAL TIME   FUNCTION
+   58.425 us : (1) rustpython
+   58.425 us : (1) rustpython_vm::obj::objrange::PyRange::getitem
+    4.933 us :  +-(1) rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpython_vm..obj
+             :  | 
+    0.298 us :  +-(3) _<core..result..Result<T,E> as core..ops..try..Try>::into_result
+             :  | 
+   37.394 us :  +-(2) rustpython_vm::obj::objrange::PyRange::get
+             :  | 
+    0.258 us :  +-(2) rustpython_vm::obj::objint::PyInt::new
+             :  | 
+    5.669 us :  +-(3) rustpython_vm::pyobject::PyValue::into_ref
+             :  | 
+    1.637 us :  +-(4) core::ptr::real_drop_in_place
+             :  | 
+    2.708 us :  +-(1) rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpython_vm..obj
+             :  | 
+    0.624 us :  +-(1) rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpython_vm..obj
+             :  | 
+    0.501 us :  +-(1) _<rustpython_vm..pyobject..PyRef<T> as core..clone..Clone>::clone
+             :  | 
+    0.041 us :  +-(1) rustpython_vm::pyobject::PyRef<T>::into_object
+```
