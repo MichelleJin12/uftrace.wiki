@@ -91,3 +91,14 @@ $ uftrace graph
              :  | 
     0.041 us :  +-(1) rustpython_vm::pyobject::PyRef<T>::into_object
 ```
+Chrome : 
+```
+$ uftrace record -t 5ms ./target/debug/rustpython -c 'range(10)[0:5]'
+$ uftrace dump --chrome > uftrace-dump-rustpython.json
+$ trace2html uftrace-dump-rustpython.json
+```
+Flame-Graph : 
+```
+$ uftrace record -t 5ms ./target/debug/rustpython -c 'range(10)[0:5]'
+$ uftrace dump --flame-graph | ./flamegraph.pl > uftrace-dump-rustpython.svg
+```
