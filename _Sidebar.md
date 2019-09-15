@@ -17,3 +17,4 @@
   - [POCO](uftrace-for-POCO)
   - [Telegram](uftrace-for-telegram)
   - [yara](uftrace-for-yara)
+  - [RustPython](uftrace-for-RustPython)
