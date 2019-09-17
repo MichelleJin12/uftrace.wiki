@@ -1,6 +1,7 @@
 #### 1. Download RustPython
 ```
 $ git clone --depth=1 https://github.com/RustPython/RustPython
+$ cd RustPython
 ```
 #### 2. Install Rust
 ```
