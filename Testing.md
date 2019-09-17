@@ -1,3 +1,5 @@
+NOTE: This page is a draft version, so needs more update.
+
 # Testing
 
 There are various test cases in `tests` directory, and `tests/runtest.py` script runs these test cases.
