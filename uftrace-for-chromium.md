@@ -288,29 +288,37 @@ Key uftrace command
   282.122 ms :  │ (1) headless::_GLOBAL__N_1::RunContentMain
   282.103 ms :  │ (1) content::ContentMain
   282.098 ms :  │ (1) service_manager::Main
-  261.199 ms :  │ (1) content::ContentServiceManagerMainDelegate::RunEmbedderProcess
-  261.199 ms :  │ (1) content::ContentMainRunnerImpl::Run
-  261.064 ms :  │ (1) content::RunOtherNamedProcessTypeMain
-  261.059 ms :  │ (1) content::GpuMain
-   54.474 ms :  │  ├─(1) gpu::GpuInit::InitializeAndStartSandbox
+   20.642 ms :  │  ├▶(1) content::ContentServiceManagerMainDelegate::Initialize
              :  │  │
-  200.349 ms :  │  └─(1) base::RunLoop::Run
-  200.346 ms :  │    (1) base::MessageLoopImpl::Run
-  200.346 ms :  │    (1) base::MessagePumpDefault::Run
+  261.199 ms :  │  └─(1) content::ContentServiceManagerMainDelegate::RunEmbedderProcess
+  261.199 ms :  │    (1) content::ContentMainRunnerImpl::Run
+  261.064 ms :  │    (1) content::RunOtherNamedProcessTypeMain
+  261.059 ms :  │    (1) content::GpuMain
+   54.474 ms :  │     ├─(1) gpu::GpuInit::InitializeAndStartSandbox
+   28.751 ms :  │     │  ├─(1) gl::init::InitializeGLNoExtensionsOneOff
+   28.700 ms :  │     │  │ (1) gl::init::_GLOBAL__N_1::InitializeGLOneOffHelper
+   28.691 ms :  │     │  │ (1) gl::init::InitializeGLOneOffImplementation
+   13.796 ms :  │     │  │  ├▶(1) gl::init::InitializeStaticGLBindings
+             :  │     │  │  │
+   14.894 ms :  │     │  │  └─(1) gl::init::InitializeGLOneOffPlatform
+   14.875 ms :  │     │  │    (1) gl::GLSurfaceEGL::InitializeOneOff
+   14.209 ms :  │     │  │    (1) gl::GLSurfaceEGL::InitializeOneOffCommon
+   10.358 ms :  │     │  │    (1) gl::InitializeGLContext
+   10.357 ms :  │     │  │   ▶(1) gl::GLContextEGL::Initialize
+             :  │     │  │
+   24.909 ms :  │     │  └▶(2) gpu::_GLOBAL__N_1::CollectGraphicsInfo
+             :  │     │
+  200.349 ms :  │     └─(1) base::RunLoop::Run
+  200.346 ms :  │       (1) base::MessageLoopImpl::Run
+  200.346 ms :  │       (1) base::MessagePumpDefault::Run
+    5.398 ms :  │        ├▶(1) base::WaitableEvent::TimedWaitUntil
+             :  │        │
+   28.873 ms :  │        └─(2) base::WaitableEvent::Wait
+   28.872 ms :  │          (2) base::WaitableEvent::TimedWaitUntil
+   28.835 ms :  │          (2) pthread_cond_wait
+   28.812 ms :  │          (2) linux:schedule
              :  │
-  156.181 ms :  └─(3) base::_GLOBAL__N_1::ThreadFunc
-   53.000 ms :     ├─(1) base::internal::SchedulerWorker::ThreadMain
-   52.999 ms :     │ (1) base::internal::SchedulerWorker::RunPooledWorker
-   52.999 ms :     │ (1) base::internal::SchedulerWorker::RunWorker
-   32.870 ms :     │ (1) linux:schedule
-             :     │
-  102.827 ms :     └─(2) base::Thread::ThreadMain
-  102.550 ms :       (2) base::Thread::Run
-  102.549 ms :       (2) base::RunLoop::Run
-  102.542 ms :       (2) base::MessageLoopImpl::Run
-   52.710 ms :        ├─(1) base::MessagePumpLibevent::Run
-             :        │
-   49.830 ms :        └─(1) base::MessagePumpDefault::Run
+  156.181 ms :  └▶(3) base::_GLOBAL__N_1::ThreadFunc
 ```
 
 **7. Visualized trace output of chrome**
