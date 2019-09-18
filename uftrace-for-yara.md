@@ -1,3 +1,5 @@
+This document is written by [GwanYeong Kim](https://github.com/gy741).
+
 **1. Download yara**
 ```
 $ git clone https://github.com/VirusTotal/yara.git
