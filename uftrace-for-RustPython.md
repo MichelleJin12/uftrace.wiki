@@ -1,3 +1,5 @@
+This document is written by [MinJeong Kim](https://github.com/rls1004).
+
 #### 1. Download RustPython
 ```
 $ git clone --depth=1 https://github.com/RustPython/RustPython
