@@ -137,7 +137,7 @@ $ uftrace record -t 5ms ./chrome --no-sandbox --headless https://www.google.com
 
 **6. TUI output**
 
-6.1. Session List
+**6.1. Session List**
 
 Chrome launches many processes and their memory maps are different. To distinguish those, uftrace provides session window when it has multiple sessions as follows:
 ```
@@ -151,7 +151,7 @@ Key uftrace command
  h  Help message
  q  quit
 ```
-6.2. Browser Process
+**6.2. Browser Process**
 ```
   TOTAL TIME : FUNCTION
    13.048  m : (1) chrome
@@ -195,7 +195,7 @@ Key uftrace command
    40.151  s :  │     │       (1) headless::HeadlessShell::OnPageReady
    40.151  s :  │     │      ▶(1) headless::HeadlessShell::Shutdown
 ```
-6.3. Renderer Process
+**6.3. Renderer Process**
 ```
   TOTAL TIME : FUNCTION
     1.030  m : (1) chrome
@@ -276,7 +276,7 @@ Key uftrace command
              :  │
    37.208  s :  └▶(6) base::_GLOBAL__N_1::ThreadFunc
 ```
-6.4. GPU Process
+**6.4. GPU Process**
 ```
   TOTAL TIME : FUNCTION
   439.557 ms : (1) chrome
