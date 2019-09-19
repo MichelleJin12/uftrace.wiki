@@ -1,21 +1,21 @@
-**1. Download gcc-8.2.0 and uncompress**
+**1. Download gcc source and decompress**
 ```
-$ wget https://ftp.gnu.org/gnu/gcc/gcc-8.2.0/gcc-8.2.0.tar.gz
-$ tar xfz gcc-8.2.0.tar.gz
+$ wget https://ftp.gnu.org/gnu/gcc/gcc-9.1.0/gcc-9.1.0.tar.gz
+$ tar xfz gcc-9.1.0.tar.gz
 ```
 
-**2. Prepare external prerequisite projects**
+**2. Check and download the support libraries**
 ```
-$ cd gcc-8.2.0
+$ cd gcc-9.1.0
 $ ./contrib/download_prerequisites
 $ cd ..
 ```
 
-**3. Configuration**
+**3. Build configuration**
 ```
-$ mkdir -p gcc-8.2.0-build sysroot.pg
-$ cd gcc-8.2.0-build
-$ ../gcc-8.2.0/configure --prefix=`realpath ../sysroot.pg` \
+$ mkdir -p gcc-9.1.0-build sysroot.pg
+$ cd gcc-9.1.0-build
+$ ../gcc-9.1.0/configure --prefix=`realpath ../sysroot.pg` \
                          --enable-languages=c,c++ \
                          --disable-multilib \
                          --disable-bootstrap \
@@ -23,13 +23,13 @@ $ ../gcc-8.2.0/configure --prefix=`realpath ../sysroot.pg` \
                          CXXFLAGS="-pg -g -fno-omit-frame-pointer"
 ```
 
-**4. Compilation and install**
+**4. Compile and build**
 ```
 $ make -j8 CFLAGS="-pg -g -fno-omit-frame-pointer" CXXFLAGS="-pg -g -fno-omit-frame-pointer"
 $ make install
 ```
 
-**5. Test the generated gcc image**
+**5. Test and check the generated gcc binary**
 ```
 $ cd ../sysroot.pg/bin
 
@@ -41,67 +41,84 @@ $ nm gcc | grep mcount
                  U mcount@@GLIBC_2.2.5
 ```
 
-**6. Run gcc execution with uftrace**
+**6. Run gcc compiler with uftrace**
 ```
 $ uftrace -F main -D 3 -- ./gcc
 gcc: fatal error: no input files
 compilation terminated.
 # DURATION     TID     FUNCTION
-            [ 14960] | main() {
-   0.553 us [ 14960] |   driver::driver();
-            [ 14960] |   driver::main() {
-   5.544 us [ 14960] |     driver::set_progname();
-  55.517 us [ 14960] |     driver::decode_argv();
- 308.033 us [ 14960] |     driver::global_initializations();
-   4.450 us [ 14960] |     driver::build_multilib_strings();
- 956.142 us [ 14960] |     driver::set_up_specs();
-   4.497 us [ 14960] |     driver::putenv_COLLECT_GCC();
-  26.267 us [ 14960] |     driver::maybe_putenv_COLLECT_LTO_WRAPPER();
-   0.487 us [ 14960] |     driver::maybe_putenv_OFFLOAD_TARGETS();
-   0.233 us [ 14960] |     driver::handle_unrecognized_options();
-   0.527 us [ 14960] |     driver::maybe_print_and_exit();
-            [ 14960] |     driver::prepare_infiles() {
-            [ 14960] |       /* linux:task-exit */
+            [139913] | main() {
+            [139913] |   driver::driver() {
+   0.166 us [139913] |     option_proposer::option_proposer();
+   0.161 us [139913] |     env_manager::init();
+   1.637 us [139913] |   } /* driver::driver */
+            [139913] |   driver::main() {
+   4.529 us [139913] |     driver::set_progname();
+   5.651 us [139913] |     driver::expand_at_files();
+ 104.448 us [139913] |     driver::decode_argv();
+ 214.672 us [139913] |     driver::global_initializations();
+   9.213 us [139913] |     driver::build_multilib_strings();
+ 827.357 us [139913] |     driver::set_up_specs();
+   6.835 us [139913] |     driver::putenv_COLLECT_GCC();
+  16.127 us [139913] |     driver::maybe_putenv_COLLECT_LTO_WRAPPER();
+   0.597 us [139913] |     driver::maybe_putenv_OFFLOAD_TARGETS();
+   0.203 us [139913] |     driver::handle_unrecognized_options();
+   0.382 us [139913] |     driver::maybe_print_and_exit();
+            [139913] |     driver::prepare_infiles() {
+            [139913] |       /* linux:task-exit */
 
 uftrace stopped tracing with remaining functions
 ================================================
-task: 14960
+task: 139913
 [2] driver::prepare_infiles
 [1] driver::main
 [0] main
 ```
 
-**7. Run gcc with uftrace --auto-args**
+**7. Run gcc compiler with uftrace --auto-args**
 ```
 $ uftrace -F main -D 3 --auto-args -- ./gcc
 gcc: fatal error: no input files
 compilation terminated.
 # DURATION     TID     FUNCTION
-            [ 18041] | main(1, 0x7ffd6ea69388) {
-   0.633 us [ 18041] |   driver::driver(0x7ffd6ea69270, 0, 0);
-            [ 18041] |   driver::main(0x7ffd6ea69270, 1, 0x7ffd6ea69388) {
- 333.397 us [ 18041] |     driver::set_progname(0x7ffd6ea69270, "./gcc");
-  62.744 us [ 18041] |     driver::decode_argv(0x7ffd6ea69270, 1, 0x7ffd6ea69388);
- 368.757 us [ 18041] |     driver::global_initializations(0x7ffd6ea69270);
-  10.634 us [ 18041] |     driver::build_multilib_strings(0x7ffd6ea69270);
- 864.179 us [ 18041] |     driver::set_up_specs(0x7ffd6ea69270);
-  11.881 us [ 18041] |     driver::putenv_COLLECT_GCC(0x7ffd6ea69270, "./gcc");
-  30.307 us [ 18041] |     driver::maybe_putenv_COLLECT_LTO_WRAPPER(0x7ffd6ea69270);
-   0.837 us [ 18041] |     driver::maybe_putenv_OFFLOAD_TARGETS(0x7ffd6ea69270);
-   0.337 us [ 18041] |     driver::handle_unrecognized_options(0x7ffd6ea69270);
-   0.653 us [ 18041] |     driver::maybe_print_and_exit(0x7ffd6ea69270) = 1;
-            [ 18041] |     driver::prepare_infiles(0x7ffd6ea69270) {
-            [ 18041] |       /* linux:task-exit */
+            [139945] | main(1, 0x7fff78a5e428) {
+            [139945] |   driver::driver(0x7fff78a5e300, 0, 0) {
+   0.267 us [139945] |     option_proposer::option_proposer(0x7fff78a5e318);
+   0.381 us [139945] |     env_manager::init(&env, 0, 0);
+   2.609 us [139945] |   } /* driver::driver */
+            [139945] |   driver::main(0x7fff78a5e300, 1, 0x7fff78a5e428) {
+ 244.683 us [139945] |     driver::set_progname(0x7fff78a5e300, "./gcc");
+   6.402 us [139945] |     driver::expand_at_files(0x7fff78a5e300, 0x7fff78a5e2c4, 0x7fff78a5e2b8);
+ 160.592 us [139945] |     driver::decode_argv(0x7fff78a5e300, 1, 0x7fff78a5e428);
+ 260.046 us [139945] |     driver::global_initializations(0x7fff78a5e300);
+   8.955 us [139945] |     driver::build_multilib_strings(0x7fff78a5e300);
+            [139945] |     driver::set_up_specs(0x7fff78a5e300);
+  10.164 us [139945] |     driver::putenv_COLLECT_GCC(0x7fff78a5e300, "./gcc");
+  19.760 us [139945] |     driver::maybe_putenv_COLLECT_LTO_WRAPPER(0x7fff78a5e300);
+   0.794 us [139945] |     driver::maybe_putenv_OFFLOAD_TARGETS(0x7fff78a5e300);
+   0.292 us [139945] |     driver::handle_unrecognized_options(0x7fff78a5e300);
+   0.536 us [139945] |     driver::maybe_print_and_exit(0x7fff78a5e300) = 1;
+            [139945] |     driver::prepare_infiles(0x7fff78a5e300) {
+            [139945] |       /* linux:task-exit */
 
 uftrace stopped tracing with remaining functions
 ================================================
-task: 18041
+task: 139945
 [2] driver::prepare_infiles
 [1] driver::main
 [0] main
 ```
 
-**8. Visualized trace output of gcc**
+**8. Generate dump output**
+```
+$ uftrace record -F main -D 3 -- ./gcc
+$ uftrace replay
+# DURATION     TID     FUNCTION
+            [139968] | main() {
+...
+```
+
+**9. Visualized trace output of gcc**
 - chrome: https://uftrace.github.io/dump/gcc.html
 - flame-graph: https://uftrace.github.io/dump/gcc.svg
 
