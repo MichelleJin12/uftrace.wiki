@@ -6,16 +6,17 @@ $ git clone --depth=1 https://github.com/RustPython/RustPython
 $ cd RustPython
 ```
 #### 2. Install Rust
+Make sure `export PATH="$HOME/.cargo/bin:$PATH"` is added to your environment variables.
 ```
 $ curl https://sh.rustup.rs/ -sSf | sh
 $ source $HOME/.cargo/env
 ```
-#### 3. Install & set nightly compiler
+#### 3. Install & set nightly as default compiler
+Nightly compiler is required for using -Z flag options.
 ```
 $ rustup install nightly
 $ rustup default nightly
 ```
-use nightly compiler for using -Z options.
 #### 4. Configure and build RustPython with uftrace
 ```
 $ export RUSTFLAGS="-Z instrument-mcount"
@@ -26,12 +27,13 @@ $ cargo build
 $ nm ./target/debug/rustpython | grep mcount
                  U mcount@@GLIBC_2.2.5
 ```
-#### 6. Get demangled symbol of RustPython
+#### 6. Get demangled version of Rust symbol names
+More readable calling convention is needed to trace a specific function. `rustfilt` could pipe to stdout using `grep` or `less`.
 ```
 $ cargo install rustfilt
 $ nm ./target/debug/rustpython | rustfilt
 ```
-#### 7. Run RustPython interpreter with uftrace 
+#### 7. Run RustPython interpreter with uftrace
 ```
 $ uftrace -F rustpython_vm::obj::objrange::PyRange::getitem -D 2 ./target/debug/rustpython -c 'range(10)[0:5]'
 # DURATION     TID     FUNCTION
@@ -65,7 +67,7 @@ $ uftrace replay
             [ 10304] | rustpython_vm::obj::objrange::PyRange::getitem() {
 ...
 ```
-#### 9. Visualized trace output
+#### 9. Visualized trace output of RustPython
 Graph : 
 ```
 $ uftrace graph
