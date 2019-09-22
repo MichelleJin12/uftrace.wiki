@@ -19,3 +19,4 @@
   - [yara](uftrace-for-yara)
   - [RustPython](uftrace-for-RustPython)
   - [cURL](uftrace-for-cURL)
+  - [bpftrace](uftrace-for-bpftrace)
