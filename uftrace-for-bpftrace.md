@@ -37,35 +37,35 @@ $ nm src/bpftrace | grep mcount
 
 **5. Run `bpftrace` with uftrace**
 ```
-$ sudo uftrace record --no-libcall -K 10 bpftrace --include linux/blk_types.h -e 'kprobe:submit_bio { printf("%s BIO struct, cnt: %p, %u\n", comm, arg1, ((bio *)arg1)->bi_vcnt); }'
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 30336
-vim BIO struct, cnt: 0xffff9640b246c950, 47808
+$ sudo uftrace record --no-libcall -K 10 bpftrace --include linux/blk_types.h -e 'kprobe:submit_bio { printf("[%s]BIO struct, cnt: %p, %u\n", comm, arg1, ((bio *)arg1)->bi_vcnt); }'
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 30336
+[vim]BIO struct, cnt: 0xffff9640b246c950, 47808
 ...
 ```
 
