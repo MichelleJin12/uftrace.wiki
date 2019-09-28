@@ -20,3 +20,4 @@
   - [RustPython](uftrace-for-RustPython)
   - [cURL](uftrace-for-cURL)
   - [bpftrace](uftrace-for-bpftrace)
+  - [SpiderMonkey](uftrace-for-spidermonkey)
