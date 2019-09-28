@@ -32,8 +32,8 @@ SpiderMonkey doesn't support building in the source directory. Configure and bui
 ```
 $ cd js/src
 
-$ autoconf-2.13
 # If it doesn't work, use autoconf2.13
+$ autoconf-2.13
 
 $ mkdir build_DBG.OBJ
 $ cd build_DBG.OBJ
