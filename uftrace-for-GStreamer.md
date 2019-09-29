@@ -1,4 +1,4 @@
-This page is partially copied from https://gstreamer.freedesktop.org/documentation/tutorials/index.html?gi-language=c
+This page is partially copied from https://gstreamer.freedesktop.org/documentation/tutorials/index.html?gi-language<br/>
 For more detail reference the page.
 
 Make sure you have superuser(root) access rights to install GStreamer
