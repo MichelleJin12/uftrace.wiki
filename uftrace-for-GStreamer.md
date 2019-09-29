@@ -1,5 +1,5 @@
 This page is partially copied from https://gstreamer.freedesktop.org/documentation/tutorials/index.html?gi-language<br/>
-you might need require libraries for other tutorials which is not in this page.<br/>
+you might need required libraries for other tutorials which is not in this page.<br/>
 For more detail reference the page.<br/>
 
 Make sure you have superuser(root) access rights to install GStreamer
