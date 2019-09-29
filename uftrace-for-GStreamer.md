@@ -6,21 +6,62 @@ Make sure you have superuser(root) access rights to install GStreamer
 
 **1. Download prerequisites**
 ```
-apt-get install libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio
+$ apt-get install libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio
 ```
 **2. Download GStreamer**
 ```
-git clone https://gitlab.freedesktop.org/gstreamer/gst-docs
+$ git clone https://gitlab.freedesktop.org/gstreamer/gst-docs
 ```
-**3. Build the tutorials**
+**3. Example source code**
+`basic-tutorial-1.c` is from the link below.
+- https://gstreamer.freedesktop.org/documentation/tutorials/basic/hello-world.html?gi-language=c
+```c
+$ cat basic-tutorial-1.c
+#include <gst/gst.h>
+
+int
+main (int argc, char *argv[])
+{
+  GstElement *pipeline;
+  GstBus *bus;
+  GstMessage *msg;
+
+  /* Initialize GStreamer */
+  gst_init (&argc, &argv);
+
+  /* Build the pipeline */
+  pipeline =
+      gst_parse_launch
+      ("playbin uri=https://www.freedesktop.org/software/gstreamer-sdk/data/media/sintel_trailer-480p.webm",
+      NULL);
+
+  /* Start playing */
+  gst_element_set_state (pipeline, GST_STATE_PLAYING);
+
+  /* Wait until error or EOS */
+  bus = gst_element_get_bus (pipeline);
+  msg =
+      gst_bus_timed_pop_filtered (bus, GST_CLOCK_TIME_NONE,
+      GST_MESSAGE_ERROR | GST_MESSAGE_EOS);
+
+  /* Free resources */
+  if (msg != NULL)
+    gst_message_unref (msg);
+  gst_object_unref (bus);
+  gst_element_set_state (pipeline, GST_STATE_NULL);
+  gst_object_unref (pipeline);
+  return 0;
+}
+```
+**4. Build the tutorials**
 ```
 $ gcc -pg basic-tutorial-1.c -o basic-tutorial-1 `pkg-config --cflags --libs gstreamer-1.0`
 ```
-**3. Record basic-tutorial-1.c**
+**5. Record basic-tutorial-1.c**
 ```
 $ uftrace record -P . basic-tutorial-1
 ```
-**4. Replay output**
+**6. Replay output**
 ```
 $ uftrace replay
 # DURATION     TID     FUNCTION
@@ -38,7 +79,7 @@ $ uftrace replay
  311.514 us [ 15661] |   gst_object_unref();
    3.183  s [ 15661] | } /* main */
 ```
-**5. uftrace tui**
+**7. uftrace tui**
 ```
 TOTAL TIME : FUNCTION
     3.183  s : (1) basic-tutorial-1                                                                                           
