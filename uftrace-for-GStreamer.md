@@ -13,6 +13,7 @@ $ apt-get install libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugi
 $ git clone https://gitlab.freedesktop.org/gstreamer/gst-docs
 ```
 **3. Example source code**
+
 `basic-tutorial-1.c` is from the link below.
 - https://gstreamer.freedesktop.org/documentation/tutorials/basic/hello-world.html?gi-language=c
 ```c
