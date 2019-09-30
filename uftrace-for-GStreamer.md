@@ -1,3 +1,5 @@
+This document is written by [Joon Ho Ryu](https://github.com/junhoryu).
+
 This page is partially copied from https://gstreamer.freedesktop.org/documentation/tutorials/index.html?gi-language<br/>
 you might need required libraries for other tutorials which is not in this page.<br/>
 For more detail reference the page.<br/>
@@ -82,6 +84,7 @@ $ uftrace replay
 ```
 **7. uftrace tui**
 ```
+$ uftrace tui
 TOTAL TIME : FUNCTION
     3.183  s : (1) basic-tutorial-1                                                                                           
     3.183  s : (1) main
