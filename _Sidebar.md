@@ -23,3 +23,4 @@
   - [SpiderMonkey](uftrace-for-spidermonkey)
   - [Apache HTTP Server](uftrace-for-Apache-HTTP-Server)
   - [GStreamer](uftrace-for-Gstreamer)
+  - [Squid](uftrace-for-Squid)
