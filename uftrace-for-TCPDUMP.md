@@ -97,7 +97,6 @@ $ uftrace tui
 
 ```
 $ uftrace graph
-
 # Function Call Graph for 'tcpdump' (session: 3f4fff6e390dee8c)
 ========== FUNCTION CALL GRAPH ==========
 # TOTAL TIME   FUNCTION
