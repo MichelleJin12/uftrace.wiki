@@ -61,7 +61,6 @@ $ uftrace replay
 
 ```
 $ uftrace tui
-W
   TOTAL TIME : FUNCTION
     5.621  s : (1) tcpdump
   219.616 us :  ├─(1) nd_init
