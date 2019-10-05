@@ -25,3 +25,4 @@
   - [GStreamer](uftrace-for-Gstreamer)
   - [Squid](uftrace-for-Squid)
   - [TCPDUMP](uftrace-for-TCPDUMP)
+  - [OpenCV](uftrace-for-opencv)
