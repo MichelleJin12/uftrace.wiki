@@ -1,4 +1,4 @@
-This document is written by @sangyun-han
+This document is written by [Sangyun Han](https://github.com/sangyun-han).
 
 ## What is LXC?
 LXC(LinuX Container) is well-known low level linux container runtime. It used to be a part of Docker runtime, but not now.
