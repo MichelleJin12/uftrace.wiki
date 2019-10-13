@@ -28,4 +28,4 @@
   - [OpenCV](uftrace-for-opencv)
   - [Libav](uftrace-for-Libav)
   - [Wireshark](uftrace-for-Wireshark)
-  - [Wireshark](uftrace-for-LXC)
+  - [LXC](uftrace-for-LXC)
