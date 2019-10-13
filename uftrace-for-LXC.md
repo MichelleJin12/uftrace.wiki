@@ -137,19 +137,3 @@ $ uftrace tui
     4.081 us :  │  │ (1) dir_exists
 .....
 ```
-
-
-**6. Start created, but stopped container**
-```
-$ sudo lxc-start -n my-container -d
-```
-
-```
-# If need, install bridge-utils
-$ sudo apt-get install bridge-utils
-$ brctl addbr lxcbr0
-
-# Or
-$ vi /usr/local/var/lib/lxc/my-container/config
-lxc.net.0.type = veth -> lxc.net.0.type = none
-```
