@@ -73,7 +73,7 @@ amd64
 ```
 Please enter the desired image information. 
 
-**Check a list of containers**
+**5. Check a list of containers**
 ```
 $ lxc-ls
 my-container
@@ -108,6 +108,42 @@ container1   my-container
 .....
 ```
 
+**5-1. Check a list of containers**
+```
+$ uftrace tui
+  TOTAL TIME : FUNCTION
+    2.913 ms : (1) lxc-ls
+    2.913 ms : (1) main
+   31.399 us :  ├─(1) lxc_arguments_parse
+    0.446 us :  │  ├─(1) build_shortopts
+             :  │  │
+    4.062 us :  │  ├─(1) getopt_long
+             :  │  │
+   24.466 us :  │  ├─(1) lxc_get_global_config_item
+   20.197 us :  │  │ (1) lxc_get_global_config_item
+   16.241 us :  │  │ (1) lxc_global_config_value
+    6.009 us :  │  │  ├─(1) fopen_cloexec
+             :  │  │  │
+    0.659 us :  │  │  └─(1) remove_trailing_slashes
+             :  │  │
+    0.666 us :  │  └─(1) lxc_arguments_lxcpath_add
+    0.214 us :  │    (1) realloc
+             :  │
+    2.010 ms :  ├─(1) ls_get
+    2.797 us :  │  ├─(1) lxc_append_paths
+    2.331 us :  │  │ (1) lxc_append_paths
+             :  │  │
+    4.496 us :  │  ├─(1) dir_exists
+    4.081 us :  │  │ (1) dir_exists
+.....
+```
+
+
+**6. Start created, but stopped container**
+```
+$ sudo lxc-start -n my-container -d
+```
+
 ```
 # If need, install bridge-utils
 $ sudo apt-get install bridge-utils
@@ -116,10 +152,4 @@ $ brctl addbr lxcbr0
 # Or
 $ vi /usr/local/var/lib/lxc/my-container/config
 lxc.net.0.type = veth -> lxc.net.0.type = none
-```
-
-
-**Start created, but stopped container**
-```
-$ sudo lxc-start -n my-container -d
 ```
