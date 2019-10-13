@@ -40,7 +40,7 @@ $ sudo make install
 
 sudo cp /usr/local/lib/liblxc* /usr/lib/x86_64-linux-gnu
 
-**Download container image(rootfs) and Create a container based on the image**
+**4. Download container image(rootfs) and Create a container based on the image**
 Need root permission for controlling LXC system.
 ```
 # If you need, please enter this.
