@@ -81,6 +81,31 @@ my-container
 Using uftrace
 ```
 $ uftrace lxc-ls
+container1   my-container
+# DURATION     TID     FUNCTION
+            [ 11605] | main() {
+            [ 11605] |   lxc_arguments_parse() {
+   0.389 us [ 11605] |     build_shortopts();
+   1.109 us [ 11605] |     getopt_long();
+            [ 11605] |     lxc_get_global_config_item() {
+ 448.864 us [ 11605] |       /* linux:schedule */
+            [ 11605] |       lxc_get_global_config_item() {
+            [ 11605] |         lxc_global_config_value() {
+            [ 11605] |           fopen_cloexec() {
+  15.393 us [ 11605] |             /* linux:schedule */
+ 240.392 us [ 11605] |             /* linux:schedule */
+ 278.504 us [ 11605] |           } /* fopen_cloexec */
+   1.160 us [ 11605] |           remove_trailing_slashes();
+ 289.914 us [ 11605] |         } /* lxc_global_config_value */
+ 292.817 us [ 11605] |       } /* lxc_get_global_config_item */
+ 778.150 us [ 11605] |     } /* lxc_get_global_config_item */
+            [ 11605] |     lxc_arguments_lxcpath_add() {
+   0.139 us [ 11605] |       realloc();
+   0.564 us [ 11605] |     } /* lxc_arguments_lxcpath_add */
+ 781.691 us [ 11605] |   } /* lxc_arguments_parse */
+            [ 11605] |   ls_get() {
+            [ 11605] |     lxc_append_paths() {
+.....
 ```
 
 ```
