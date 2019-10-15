@@ -29,3 +29,4 @@
   - [Libav](uftrace-for-Libav)
   - [Wireshark](uftrace-for-Wireshark)
   - [LXC](uftrace-for-LXC)
+  - [Git](uftrace-for-git)
