@@ -30,3 +30,4 @@
   - [Wireshark](uftrace-for-Wireshark)
   - [LXC](uftrace-for-LXC)
   - [Git](uftrace-for-git)
+  - [Radare2](uftrace-for-radare2)
