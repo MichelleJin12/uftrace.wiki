@@ -35,10 +35,9 @@ $ ./autogen.sh
 $ ./configure CFLAGS='-pg -g'
 $ make
 $ sudo make install
+$ sudo cp /usr/local/lib/liblxc* /usr/lib/x86_64-linux-gnu
 ```
 
-
-sudo cp /usr/local/lib/liblxc* /usr/lib/x86_64-linux-gnu
 
 **4. Download container image(rootfs) and Create a container based on the image**
 Need root permission for controlling LXC system.
