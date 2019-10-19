@@ -6,6 +6,7 @@
   - [Data Format](Data-Format)
   - [TODO Items](TODO)
   - [Testing](Testing)
+  - [Code Coverage](uftrace-code-coverage)
 - Practical Use Cases
   - [GCC](uftrace-for-gcc-compiler)
   - [Clang/LLVM](uftrace-for-Clang-LLVM)
