@@ -20,6 +20,8 @@ $ sudo apt-get install dh-autoreconf libcurl4-gnutls-dev libexpat1-dev \
 
 Run `configure` with `-g -pg` options. Also, you can add some optional parameters (e.g. `--prefix=/usr`) as well but it's not necessary for now.
 ```
+$ autoreconf
+
 $ CFLAGS='-pg -g' CXXFLAGS='-pg -g' ./configure
 ```
 
@@ -33,6 +35,7 @@ $ make -j4 all
 ```
 $ ./git --version
 git version 2.23.0
+
 $ nm ./git | grep mcount
                  U mcount@@GLIBC_2.2.5
 ```
@@ -92,6 +95,7 @@ task: 61743
 
 TUI:
 ```
+$ uftrace tui
   TOTAL TIME : FUNCTION
   203.549 us : (1) git
   203.549 us : (1) main
@@ -151,7 +155,9 @@ Chrome:
 ```
 $ uftrace record -t 1ms ./git --version
 git version 2.23.0
+
 $ uftrace dump --chrome > git.json
+
 $ trace2html git.json
 git.html
 ```
@@ -160,5 +166,6 @@ Flame graph:
 ```
 $ uftrace record -t 1ms ./git --version
 git version 2.23.0
+
 $ uftrace dump --flame-graph | ./flamegraph.pl >git.svg
 ```
