@@ -32,3 +32,4 @@
   - [LXC](uftrace-for-LXC)
   - [Git](uftrace-for-git)
   - [Radare2](uftrace-for-radare2)
+  - [uftrace on Android](uftrace-on-Android)
