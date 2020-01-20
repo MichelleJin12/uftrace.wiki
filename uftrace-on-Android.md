@@ -1,0 +1,150 @@
+# Uftrace on Android (WIP)
+
+**Currently uftrace is not running properly under Android.**
+
+This document provides a brief introduction to how uftrace can be built and run on Android.
+
+## Introduction
+Running uftrace on Android can be done in several ways (context).
+
+  - chroot'ed(?) env. (eg. inside termux app)
+    - install uftrace package on Termux
+    - compile uftrace from source on Termux
+
+  - system shell env. (ADB)
+    - run uftrace binary under chroot'ed env
+    - build uftace as NDK binary
+
+## Testing Environment
+  - AOSP 10 - Android Q
+
+  - Google Pixel (aarch64)
+    - Android: aosp_sailfish-eng 10 (android-10.0.0_r1)  
+    - Kernel: 3.18.137 (fixed to 3.18.x)
+  - Virtual Device [cuttlefish] (x86)
+    - Android: aosp_cf_x86_phone (aosp_master@eef9850)
+    - Kernel: 5.4.6 (stock kernel. custom kernel available)
+
+## General preperation
+### Get AOSP image
+
+To compile AOSP, follow instruction under [AOSP Document].
+For sudo permission in adb shell, build AOSP with `userdebug` or `eng` varients.
+
+If you're trying to test on cuttlefish Virtual Device, you don't have to compile it. Jump to [Setting up Cuttlefish](#with-cuttlefish-virtual-device).
+
+### Compile kernel with ftrace (function)
+
+The stock kernel included in Android doesn't support with ftrace function tracer. In order to use kernel tracing with uftrace, you should compile kernel with FUNCTION_TRACER option enabled.
+
+ - CONFIG_FUNCTION_TRACER=y
+ - CONFIG_DYNAMIC_FTRACE=y
+ 
+Follow instruction for compiling [AOSP kernel]  
+For more information: [AOSP Dynamic Ftrace]
+
+
+## Set up environment
+### With your phone
+
+For every Android phone in the world, there are different procedures for installing AOSP (unlock phone) and there might be even impossible phones. So in this section  will only briefly cover the concepts.
+
+1. Unlock your phone's bootloader : [Search Here][unlock bootloader]
+2. Get or build AOSP image
+3. Boot your device with fastboot : adb reboot fastboot
+4. Flash image to your phone with fastboot : fastboot flash <partition> <image>
+
+To find the proper way to prepare AOSP on your device, Google it.
+
+### With cuttlefish Virtual Device
+
+1. Build cuttlefish host tool (like emulator)
+```sh 
+git clone https://github.com/google/android-cuttlefish
+cd android-cuttlefish
+debuild -i -us -uc -b
+sudo dpkg -i ../cuttlefish-common_*_amd64.deb
+sudo apt-get install -f
+```
+2. Get cuttlefish AOSP image from [Android CI]
+    1. From `aosp-master` branch, click aosp_cf_x86_phone `userdebug` varient
+    2. At Artifacts tab, download below files
+        - `aosp_cf_x86_phone-img-xxxxxx.zip` 
+        - `cvd-host_package.tar.gz`
+3. Extract downloaded files
+```sh
+mkdir cf && cd cf
+tar xvf /path/to/cvd-host_package.tar.gz
+unzip /path/to/aosp_cf_x86_phone-img-xxxxxx.zip
+```
+4. Run cuttlefish virtual machine
+```sh
+HOME=$PWD ./bin/launch_cvd
+# To boot with custom compiled kernel, use -kernel-path option
+# HOME=$PWD ./bin/launch_cvd -kernel_path /path/to/kernel/../x86/boot/bzImage
+# If the graphic is slow, try below option
+# HOME=$PWD ./bin/launch_cvd -gpu_mode=drm_virgl
+```
+5. Connect cuttlefish with VNC   
+To view the screen, use VNC client to access localhost 6444 port. 
+```sh
+java -jar tightvnc-jviewer.jar -ScalingFactor=50 -Tunneling=no -host=localhost -port=6444
+```
+
+For more information: [cuttlefish git]
+
+## Install Uftrace on Android
+### Install Termux App
+
+1. Download Termux APK: [F-droid Store]
+2. Install APK with ADB
+```sh
+adb install com.termux*.apk
+```
+3. Open termux app
+
+### Install uftrace termux package
+
+There is already [Uftrace Package] in the Termux package repo.
+
+```sh
+pkg update
+pkg install uftrace
+uftrace --version
+# uftrace v0.9.3 ( python tui perf sched dynamic )
+```
+
+### Compile Termux App (WIP)
+
+For using latest feature of uftrace, compile inside termux. 
+Since termux doesn't have `gcc`, use `clang` instead. (gcc available with unofficial repo).
+
+To meet the dependency requirements, install below pacakges.
+- `pkg-config`
+- `libelf`
+- `python`
+- `capstone`
+- `libluajit`
+
+```sh
+pkg update
+pkg install git make clang
+pkg install pkg-config libelf python capstone libluajit
+./configure --prefix=$PREFIX
+make -j 8
+# WILL FAIL! Source code and LDFLAGS modification needed. 
+# libandroid-spawn, argp, shmem etc..
+```
+
+For custom compile, refer to Termux package build script: 
+https://github.com/termux/termux-packages/tree/master/packages/uftrace
+
+   [cuttlefish]: <https://drive.google.com/file/d/1DuSFffKSVwbX39m5wGGMnBTObqUOweV3/view/>
+   [AOSP Document]: <https://source.android.com/setup/build/downloading>
+   [AOSP Kernel]: <https://source.android.com/setup/build/building-kernels>
+   [AOSP Dynamic Ftrace]: <https://source.android.com/devices/tech/debug/ftrace#dftrace>
+   [unlock bootloader]: <https://www.getdroidtips.com/category/unlock-bootloader/>
+   [Android CI]: <https://ci.android.com/builds/branches/aosp-master/grid?>
+   [cuttlefish git]: <https://android.googlesource.com/device/google/cuttlefish/>
+   [F-droid Store]: <https://f-droid.org/en/packages/com.termux/>
+   [Uftrace Package]: <https://github.com/termux/termux-packages/tree/master/packages/uftrace>
