@@ -28,14 +28,15 @@ Running uftrace on Android can be done in several ways (context).
 ## General preperation
 ### Get AOSP image
 
-To compile AOSP, follow instruction under [AOSP Document].
+To compile AOSP, follow instruction under [AOSP Document].   
 For sudo permission in adb shell, build AOSP with `userdebug` or `eng` varients.
 
 If you're trying to test on cuttlefish Virtual Device, you don't have to compile it. Jump to [Setting up Cuttlefish](#with-cuttlefish-virtual-device).
 
 ### Compile kernel with ftrace (function)
 
-The stock kernel included in Android doesn't support with ftrace function tracer. In order to use kernel tracing with uftrace, you should compile kernel with FUNCTION_TRACER option enabled.
+The stock kernel included in Android doesn't support with ftrace function tracer.    
+In order to use kernel tracing with uftrace, you should compile kernel with FUNCTION_TRACER option enabled.
 
  - CONFIG_FUNCTION_TRACER=y
  - CONFIG_DYNAMIC_FTRACE=y
@@ -114,9 +115,9 @@ uftrace --version
 # uftrace v0.9.3 ( python tui perf sched dynamic )
 ```
 
-### Compile Termux App (WIP)
+### Compile Termux App (Not Working, WIP)
 
-For using latest feature of uftrace, compile inside termux. 
+For using latest feature of uftrace, compile inside termux.   
 Since termux doesn't have `gcc`, use `clang` instead. (gcc available with unofficial repo).
 
 To meet the dependency requirements, install below pacakges.
@@ -136,8 +137,41 @@ make -j 8
 # libandroid-spawn, argp, shmem etc..
 ```
 
-For custom compile, refer to Termux package build script: 
+Thanks to contributor @gonapps, there's a demo for compiling and running uftrace on Android.  
+(The demo below is different from the environment in this document)
+
+[![asciicast](https://asciinema.org/a/275617.svg)](https://asciinema.org/a/275617)
+
+For custom compile, refer to Termux package build script:    
 https://github.com/termux/termux-packages/tree/master/packages/uftrace
+
+## Running Uftrace on Android
+### Inside chroot'ed env (termux)
+
+From termux app, run uftrace.
+
+```sh
+uftrace --version
+# uftrace v0.9.3 ( python tui perf sched dynamic )
+```
+
+### Inside system shell (ADB)
+
+From the Host side, elevate to root permission and execute uftrace under termux directory.  
+(`su` is allowed only on AOSP `phonedebug`, `eng` varient.)
+
+```sh
+# From Host side, type:
+adb shell
+# Connect into android system shell
+# vsoc_x86:/ $ 
+whoami                      # shell
+su
+whoami                      # root
+export PREFIX=/data/data/com.termux/files/usr
+$PREFIX/bin/uftrace -L $PREFIX/lib --version
+# uftrace v0.9.3 ( python tui perf sched dynamic )
+```
 
    [cuttlefish]: <https://drive.google.com/file/d/1DuSFffKSVwbX39m5wGGMnBTObqUOweV3/view/>
    [AOSP Document]: <https://source.android.com/setup/build/downloading>
