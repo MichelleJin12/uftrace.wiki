@@ -87,7 +87,7 @@ HOME=$PWD ./bin/launch_cvd
 # HOME=$PWD ./bin/launch_cvd -gpu_mode=drm_virgl
 ```
 5. Connect cuttlefish with VNC   
-To view the screen, use VNC client to access localhost 6444 port. 
+To view the screen, use VNC client ([Tiger VNC]) to access localhost 6444 port. 
 ```sh
 java -jar tightvnc-jviewer.jar -ScalingFactor=50 -Tunneling=no -host=localhost -port=6444
 ```
@@ -205,6 +205,7 @@ uftrace replay
    [AOSP Dynamic Ftrace]: <https://source.android.com/devices/tech/debug/ftrace#dftrace>
    [unlock bootloader]: <https://www.getdroidtips.com/category/unlock-bootloader/>
    [Android CI]: <https://ci.android.com/builds/branches/aosp-master/grid?>
+   [Tiger VNC]: <https://www.tightvnc.com/download.php>
    [cuttlefish git]: <https://android.googlesource.com/device/google/cuttlefish/>
    [F-droid Store]: <https://f-droid.org/en/packages/com.termux/>
    [Uftrace Package]: <https://github.com/termux/termux-packages/tree/master/packages/uftrace>
