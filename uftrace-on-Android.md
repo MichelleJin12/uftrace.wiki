@@ -173,6 +173,32 @@ $PREFIX/bin/uftrace -L $PREFIX/lib --version
 # uftrace v0.9.3 ( python tui perf sched dynamic )
 ```
 
+### Tracing sample program with uftrace
+Since termux environment doesn't have symbols for `mcount`, compile with `-pg` option will fail.   
+When compiling sources inside termux, **compile with `-lmcount` option**.
+
+```sh
+# clang is binded to gcc
+gcc -pg $PREFIX/uftrace/tests/s-abc.c
+# ============= Result Truncated =============
+# $PREFIX/bin/aarch64-linux-android-ld: $PREFIX/tmp/s-abc-833b6b.o: in function `c':
+# s-abc.c:(.text+0xcc): undefined reference to `_mcount'
+# clang-9: error: linker command failed with exit code 1 (use -v to see invocation)
+
+gcc -pg -lmcount $PREFIX/uftrace/tests/s-abc.c
+uftrace record a.out
+uftrace replay
+## DURATION    TID     FUNCTION
+#            [ 2163] | main() {
+#            [ 2163] |   a() {
+#            [ 2163] |     b() {
+#   0.880 us [ 2163] |       c();
+#   3.475 us [ 2163] |     } /* b */
+#   4.448 us [ 2163] |   } /* a */
+#   5.631 us [ 2163] | } /* main */
+```
+
+
    [cuttlefish]: <https://drive.google.com/file/d/1DuSFffKSVwbX39m5wGGMnBTObqUOweV3/view/>
    [AOSP Document]: <https://source.android.com/setup/build/downloading>
    [AOSP Kernel]: <https://source.android.com/setup/build/building-kernels>
