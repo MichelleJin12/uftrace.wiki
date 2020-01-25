@@ -1,4 +1,4 @@
-# Uftrace on Android (WIP)
+# uftrace on Android (WIP)
 
 **Currently uftrace is not running properly under Android.**
 
