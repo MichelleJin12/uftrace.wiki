@@ -1,6 +1,9 @@
 # uftrace on Android (WIP)
 
-**Currently uftrace is not running properly under Android.**
+**Currently uftrace is not running properly under Android.**  
+Things that don't work -> Argument Tracing, Dynamic Tracing
+
+(Kernel tracing: It has `/proc/kallsyms`, but no symbol name shown)
 
 This document provides a brief introduction to how uftrace can be built and run on Android.
 
@@ -202,6 +205,53 @@ uftrace replay
 #   4.448 us [ 2163] |   } /* a */
 #   5.631 us [ 2163] | } /* main */
 ```
+
+
+### Kernel Tracing with uftrace
+**Custom kernel with ftrace - function graph support is required!**
+
+Termux environment doesn't support for root permission natively.  
+So in here, we'll running uftrace from system shell (ADB).
+
+If you can get elevated permission inside (e.g. rooted phone) just try with su instead of ADB.
+
+```sh
+# 0. Prepare environment with ftrace - function graph supported kernel
+# In here, I'll show how to boot custom kernel with Phone (Pixel 1, aarch64, sailfish, 3.18.xx)
+# For booting custom kernel with cuttlefish, look [4. Run cuttlefish virtual machine] section.
+adb reboot fastboot
+fastboot boot Image.gz-dtb             # Your own custom kernel image.
+
+# 1. Before start tracing, compile s-mmap.c inside termux
+gcc -pg -lmcount $PREFIX/uftrace/tests/s-mmap.c -o t-mmap
+
+# 2. From Host side, type and connect into android system shell
+adb shell                              # sailfish:/ $ 
+su
+whoami                                 # root
+
+# 3. Check current kernel supports ftrace - function graph.
+cat /sys/kernel/debug/tracing/available_tracers
+# blk function_graph function nop
+
+# 4. Start Kernel trace inside Android
+export PREFIX=/data/data/com.termux/files/usr
+cd $PREFIX/../home/uftrace/tests
+$PREFIX/bin/uftrace -L $PREFIX/lib record -K 10 t-mmap
+# DURATION     TID     FUNCTION
+#            [  4573] | main() {
+#            [  4573] |   foo() {
+#            [  4573] |     <ffc000204e08>() {
+#            [  4573] |       <ffc000204b3c>() {
+#            [  4573] |         <ffc000217500>() {
+#            [  4573] |           <ffc0002172bc>() {
+#   1.198 us [  4573] |             <ffc0001fb0a0>();
+#            [  4573] |             <ffc000201a34>() {
+#   1.146 us [  4573] |               <ffc0001eab24>();
+...
+
+```
+
 
 
    [cuttlefish]: <https://drive.google.com/file/d/1DuSFffKSVwbX39m5wGGMnBTObqUOweV3/view/>
