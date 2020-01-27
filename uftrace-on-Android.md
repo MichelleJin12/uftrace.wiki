@@ -137,6 +137,11 @@ make -j 8
 # libandroid-spawn, argp, shmem etc..
 ```
 
+Since there is no `libdw` package support from termux, separate compilation is required.   
+Unfortunately, `elfutils` doesn't support compiling with clang.  (It has to be done with some hacky way)
+
+Refer to the following link to find out how to do it: [libelf termux building]
+
 Thanks to contributor @gonapps, there's a demo for compiling and running uftrace on Android.  
 (The demo below is different from the environment in this document)
 
@@ -209,3 +214,4 @@ uftrace replay
    [cuttlefish git]: <https://android.googlesource.com/device/google/cuttlefish/>
    [F-droid Store]: <https://f-droid.org/en/packages/com.termux/>
    [Uftrace Package]: <https://github.com/termux/termux-packages/tree/master/packages/uftrace>
+   [libelf termux building]: <https://github.com/termux/termux-packages/blob/master/packages/libelf/build.sh#L12>
