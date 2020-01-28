@@ -3,8 +3,6 @@
 **Currently uftrace is not running properly under Android.**  
 Things that don't work -> Argument Tracing, Dynamic Tracing
 
-(Kernel tracing: It has `/proc/kallsyms`, but no symbol name shown)
-
 This document provides a brief introduction to how uftrace can be built and run on Android.
 
 ## Introduction
@@ -209,6 +207,7 @@ uftrace replay
 
 ### Kernel Tracing with uftrace
 **Custom kernel with ftrace - function graph support is required!**
+(Since it has `/proc/kallsyms` with all zero'ed address, no symbol name will be shown)
 
 Termux environment doesn't support for root permission natively.  
 So in here, we'll running uftrace from system shell (ADB).
@@ -251,7 +250,6 @@ $PREFIX/bin/uftrace -L $PREFIX/lib record -K 10 t-mmap
 ...
 
 ```
-
 
 
    [cuttlefish]: <https://drive.google.com/file/d/1DuSFffKSVwbX39m5wGGMnBTObqUOweV3/view/>
