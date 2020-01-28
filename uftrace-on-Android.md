@@ -206,7 +206,7 @@ uftrace replay
 
 
 ### Kernel Tracing with uftrace
-**Custom kernel with ftrace - function graph support is required!**
+**Custom kernel with ftrace - function graph support is required!**   
 (Since it has `/proc/kallsyms` with all zero'ed address, no symbol name will be shown)
 
 Termux environment doesn't support for root permission natively.  
