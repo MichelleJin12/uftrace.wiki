@@ -250,7 +250,7 @@ $PREFIX/bin/uftrace -L $PREFIX/lib record -K 10 t-mmap
 ...
 
 ```
-
+Example demo recorded file: [mmap-AOSP-kernel-aarch64.data.tar](https://cloud.d-tl.com/index.php/s/aG95zq4mwgQ8LpP)
 
    [cuttlefish]: <https://drive.google.com/file/d/1DuSFffKSVwbX39m5wGGMnBTObqUOweV3/view/>
    [AOSP Document]: <https://source.android.com/setup/build/downloading>
