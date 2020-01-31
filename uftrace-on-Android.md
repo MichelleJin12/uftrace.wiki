@@ -64,11 +64,11 @@ To find the proper way to prepare AOSP on your device, Google it.
 ```sh
 git clone https://github.com/google/android-cuttlefish
 cd android-cuttlefish
-apt install build-essential devscripts debhelper
-apt install cdbs config-package-dev
+sudo apt install build-essential devscripts debhelper
 debuild -i -us -uc -b
-sudo dpkg -i ../cuttlefish-common_*_amd64.deb
+sudo apt install cdbs config-package-dev
 sudo apt-get install -f
+sudo dpkg -i ../cuttlefish-common_*_amd64.deb
 ```
 2. Get cuttlefish AOSP image from [Android CI]
     1. From `aosp-master` branch, click aosp_cf_x86_phone `userdebug` varient
