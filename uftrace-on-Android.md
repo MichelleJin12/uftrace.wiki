@@ -64,7 +64,8 @@ To find the proper way to prepare AOSP on your device, Google it.
 ```sh
 git clone https://github.com/google/android-cuttlefish
 cd android-cuttlefish
-apt install config-package-dev
+apt install build-essential devscripts debhelper
+apt install cdbs config-package-dev
 debuild -i -us -uc -b
 sudo dpkg -i ../cuttlefish-common_*_amd64.deb
 sudo apt-get install -f
