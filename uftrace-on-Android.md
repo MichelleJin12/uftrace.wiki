@@ -209,7 +209,7 @@ uftrace replay
 
 ### Kernel Tracing with uftrace
 **Custom kernel with ftrace - function graph support is required!**   
-(Since it has `/proc/kallsyms` with all zero'ed address, no symbol name will be shown)
+(If no symbol name is shown, set `kptr_restrict` value to 0.)
 
 Termux environment doesn't support for root permission natively.  
 So in here, we'll running uftrace from system shell (ADB).
@@ -235,24 +235,26 @@ whoami                                 # root
 cat /sys/kernel/debug/tracing/available_tracers
 # blk function_graph function nop
 
+# (optional) check kernel pointer restrict is set to 0.
+cat /proc/sys/kernel/kptr_restrict
+echo 0 > /proc/sys/kernel/kptr_restrict
+
 # 4. Start Kernel trace inside Android
 export PREFIX=/data/data/com.termux/files/usr
 cd $PREFIX/../home/uftrace/tests
 $PREFIX/bin/uftrace -L $PREFIX/lib record -K 10 t-mmap
 # DURATION     TID     FUNCTION
-#            [  4573] | main() {
-#            [  4573] |   foo() {
-#            [  4573] |     <ffc000204e08>() {
-#            [  4573] |       <ffc000204b3c>() {
-#            [  4573] |         <ffc000217500>() {
-#            [  4573] |           <ffc0002172bc>() {
-#   1.198 us [  4573] |             <ffc0001fb0a0>();
-#            [  4573] |             <ffc000201a34>() {
-#   1.146 us [  4573] |               <ffc0001eab24>();
+#            [  3635] | main() {
+#            [  3635] |   foo() {
+#            [  3635] |     sys_openat() {
+#            [  3635] |       handle_IPI() {
+#            [  3635] |         irq_enter() {
+#   1.719 us [  3635] |           rcu_irq_enter();
+#   1.355 us [  3635] |           irqtime_account_irq();
 ...
 
 ```
-Example demo recorded file: [mmap-AOSP-kernel-aarch64.data.tar](https://cloud.d-tl.com/index.php/s/aG95zq4mwgQ8LpP)
+Example demo recorded file: [mmap_f-AOSP-kernel-aarch64.data.tar.xz](https://cloud.d-tl.com/index.php/s/dryomcHiifxEGcD)
 
    [cuttlefish]: <https://drive.google.com/file/d/1DuSFffKSVwbX39m5wGGMnBTObqUOweV3/view/>
    [AOSP Document]: <https://source.android.com/setup/build/downloading>
