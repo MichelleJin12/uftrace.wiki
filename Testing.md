@@ -13,7 +13,7 @@ You can test multiple test cases at once and apply different options for one tes
 
 If you do not have the test code you want, you can write the test code and conduct the test.
 
-- Example To add the desired test case:
+- Example To add the desired test case. You need to create your source files in `uftrace/tests` directory.
 
 **1. create s-[TEST CASE NAME].c or s-[TEST CASE NAME].cpp (In your preferred language)**
 
