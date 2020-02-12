@@ -5,6 +5,7 @@ $ git clone --depth=1 https://github.com/python/cpython.git
 
 **2. Configuration**
 ```
+$ cd cpython/
 $ ./configure CFLAGS='-pg -g'
 ```
 
