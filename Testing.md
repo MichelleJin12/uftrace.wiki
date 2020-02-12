@@ -13,7 +13,7 @@ You can test multiple test cases at once and apply different options for one tes
 
 If you do not have the test code you want, you can write the test code and conduct the test.
 
-- Example To add the desired test case. You need to create your source files in `uftrace/tests` directory.
+- Example To add the desired test case:
 
 **1. create s-[TEST CASE NAME].c or s-[TEST CASE NAME].cpp (In your preferred language)**
 
@@ -36,6 +36,8 @@ void TEST(void){
 ```
 
 **2. Apply the default gcc and uftrace options in runtest.py to get the following results:**
+
+- You have to run the following commands in `tests` directory.
 
 ```
 $ gcc -o t-USER_TEST -fno-inline -fno-builtin -fno-ipa-cp -fno-omit-frame-pointer -D_FORTIFY_SOURCE=0  -finstrument-functions -Os  s-USER_TEST.c
