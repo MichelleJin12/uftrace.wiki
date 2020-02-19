@@ -254,6 +254,129 @@ $PREFIX/bin/uftrace -L $PREFIX/lib record -K 10 t-mmap
 ...
 
 ```
+
+
+
+### DalvikVM Tracing with uftrace in host
+
+There is currently no way to tracing the Android subsystem via uftrace. Instead, it is possible to tracing how Dalvikvm, one of Android's subsystems, works. 
+
+Try the following steps to trace dalvikvm:
+
+1. Get the Android Source Code 
+2. Run the `lunch` and choose the host environment to compile.
+```
+$ lunch
+
+You're building on Linux
+
+Lunch menu... pick a combo:
+     1. aosp_arm-eng
+     2. aosp_arm64-eng
+     3. aosp_mips-eng
+     4. aosp_mips64-eng
+     5. aosp_x86-eng
+     6. aosp_x86_64-eng
+     7. full_fugu-userdebug
+     8. aosp_fugu-userdebug
+     ...
+```
+3. Run the `m` and wait until done compiling.
+4. Move `init.environ.rc` in the compiled output. It is located in the following path : `out/target/product/generic_x86_64/root/init.environ.rc`. Find the path that matches your environment.
+5. modify `init.environ.rc` like followed:
+
+[ Original ]
+```
+# set up the global environment
+on init
+    export ANDROID_BOOTLOGO 1
+    export ANDROID_ROOT /system
+    export ANDROID_ASSETS /system/app
+    export ANDROID_DATA /data
+    export ANDROID_STORAGE /storage
+    export EXTERNAL_STORAGE /sdcard
+    export ASEC_MOUNTPOINT /mnt/asec
+    export BOOTCLASSPATH /system/framework/core-oj.jar:/system/framework/core-libart.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/legacy-test.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/apache-xml.jar:/system/framework/org.apache.http.legacy.boot.jar:/system/framework/android.hidl.base-V1.0-java.jar:/system/framework/android.hidl.manager-V1.0-java.jar
+    export SYSTEMSERVERCLASSPATH /system/framework/services.jar:/system/framework/ethernet-service.jar:/system/framework/wifi-service.jar
+```
+
+[ Modified ]
+```
+# set up the global environment
+export ANDROID_BOOTLOGO=1
+export ANDROID_ROOT=/system
+export ANDROID_ASSETS=/system/app
+export ANDROID_DATA=/data
+export BOOTCLASSPATH=/system/framework/core-oj.jar:/system/framework/core-libart.jar:/system/framework/conscrypt.jar:/system/framework/okhttp.jar:/system/framework/legacy-test.jar:/system/framework/bouncycastle.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/telephony-common.jar:/s
+ystem/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/apache-xml.jar:/system/framework/org.apache.http.legacy.boot.jar:/system/framework/android.hidl.base-V1.0-java.jar:/system/framework/android.hidl.manager-V1.0-java.jar
+```
+
+6. apply it to your environment
+```
+$ source init.environ.rc
+```
+
+7. run dalvikvm to see followed message
+```
+$ dalvikvm
+dalvikvm F 02-18 20:47:17 11445 11445 utils.cc:761] Failed to find ANDROID_ROOT directory /system
+Runtime aborting...
+(Runtime does not yet exist!)
+```
+
+8. copy `/system` from compiled output
+```
+$ sudo cp -R out/target/product/generic_x86_64/system /
+```
+now you can see different error message from dalvikvm.
+```
+$ dalvikvm
+dalvikvm I 02-18 20:48:45 11477 11477 image_space.cc:270] RelocateImage: /system/bin/patchoat --input-image-location=/system/framework/boot.art --output-image-file= --instruction-set=x86_64 --base-offset-delta=-335872
+dalvikvm F 02-18 20:48:45 11477 11477 utils.cc:761] Failed to find ANDROID_DATA directory /data
+Runtime aborting...
+```
+
+9. make directory `/data`
+
+10. run uftrace with dalvikvm
+```
+$ uftrace record -P.@libart.so dalvikvm -cp classes.zip HellWorld
+```
+
+finished it. just taste results!
+
+```
+$ uftrace info
+# system information
+# ==================
+# program version     : v0.8.2-1319-g52f6 ( dwarf python luajit tui perf sched dynamic )
+# recorded on         : Tue Feb 18 00:19:55 2020
+# cmdline             : uftrace record -P.@libart.so dalvikvm -cp classes.zip HellWorld
+# cpu info            : AMD Ryzen 5 3600 6-Core Processor
+# number of cpus      : 12 / 12 (online / possible)
+# memory info         : 0.5 / 31.3 GB (free / total)
+# system load         : 0.10 / 0.11 / 0.09 (1 / 5 / 15 min)
+# kernel version      : Linux 5.0.0-23-generic
+# hostname            : ubuntu
+# distro              : "Ubuntu 18.04.3 LTS"
+#
+# process information
+# ===================
+# number of tasks     : 6
+# task list           : 99798(dalvikvm64), 99802(dalvikvm64), 99803(dalvikvm64), 99804(dalvikvm64), 99805(dalvikvm64), 99806(dalvikvm64)
+# exe image           : /home/m/AOSP8/out/host/linux-x86/bin/dalvikvm64
+# pattern             : regex
+# exit status         : exited with code: 0
+# elapsed time        : 0.558800594 sec
+# cpu time            : 0.166 / 0.392 sec (sys / user)
+# context switch      : 35 / 1 (voluntary / involuntary)
+# max rss             : 35268 KB
+# page fault          : 61 / 40106 (major / minor)
+# disk iops           : 1256 / 8 (read / write)
+```
+
+
+
 Example demo recorded file: [mmap_f-AOSP-kernel-aarch64.data.tar.xz](https://cloud.d-tl.com/index.php/s/b7mSidiZdaLJ5mC)
 
    [cuttlefish]: <https://drive.google.com/file/d/1DuSFffKSVwbX39m5wGGMnBTObqUOweV3/view/>
