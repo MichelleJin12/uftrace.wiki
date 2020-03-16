@@ -26,7 +26,7 @@ LC_MEASUREMENT="ko_KR.UTF-8"
 LC_IDENTIFICATION="ko_KR.UTF-8"
 LC_ALL=ko_KR.UTF-8
 ```
-Then uftrace has to be installed with `DOCLANG=ko` macro during installtion.
+Then uftrace has to be installed with `DOCLANG=ko` macro during installation.
 ```
 $ make DOCLANG=ko install
 ```
