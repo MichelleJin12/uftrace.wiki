@@ -7,7 +7,7 @@
   - [TODO Items](TODO)
   - [Testing](Testing)
   - [Code Coverage](uftrace-code-coverage)
-  - [Korean manual page](Korean-manual-page)
+  - [Korean man page](Korean-man-page)
 - Practical Use Cases
   - [GCC](uftrace-for-gcc-compiler)
   - [Clang/LLVM](uftrace-for-Clang-LLVM)
