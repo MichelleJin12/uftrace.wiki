@@ -118,7 +118,13 @@ patching file third_party/ffmpeg/BUILD.gn
 patching file third_party/swiftshader/BUILD.gn
 ```
 
-**4. Build for chrome**
+**4. Install build dependencies**
+The chrome requires many other external packages to be installed. So the following command installs them.
+```
+$ sudo ./build/install-build-deps.sh
+```
+
+**5. Build for chrome**
 ```
 $ gn gen out/Release.pg.g "--args=enable_nacl=false is_component_build=false is_debug=false use_jumbo_build=true symbol_level=2 use_uftrace=true"
 
@@ -129,16 +135,16 @@ $ nm ./chrome | grep mcount
                  U mcount
 ```
 
-**5. Tracing chrome with uftrace**
+**6. Tracing chrome with uftrace**
 
 The following command records a simple chrome execution in headless mode.
 ```
 $ uftrace record -t 5ms ./chrome --no-sandbox --headless https://www.google.com
 ```
 
-**6. TUI output**
+**7. TUI output**
 
-**6.1. Session List**
+**7.1. Session List**
 
 Chrome launches many processes and their memory maps are different. To distinguish those, uftrace provides session window when it has multiple sessions as follows:
 ```
@@ -152,7 +158,7 @@ Key uftrace command
  h  Help message
  q  quit
 ```
-**6.2. Browser Process**
+**7.2. Browser Process**
 ```
   TOTAL TIME : FUNCTION
    13.048  m : (1) chrome
@@ -196,7 +202,7 @@ Key uftrace command
    40.151  s :  │     │       (1) headless::HeadlessShell::OnPageReady
    40.151  s :  │     │      ▶(1) headless::HeadlessShell::Shutdown
 ```
-**6.3. Renderer Process**
+**7.3. Renderer Process**
 ```
   TOTAL TIME : FUNCTION
     1.030  m : (1) chrome
@@ -277,7 +283,7 @@ Key uftrace command
              :  │
    37.208  s :  └▶(6) base::_GLOBAL__N_1::ThreadFunc
 ```
-**6.4. GPU Process**
+**7.4. GPU Process**
 ```
   TOTAL TIME : FUNCTION
   439.557 ms : (1) chrome
@@ -322,7 +328,7 @@ Key uftrace command
   156.181 ms :  └▶(3) base::_GLOBAL__N_1::ThreadFunc
 ```
 
-**7. Visualized trace output of chrome**
+**8. Visualized trace output of chrome**
 - chrome: https://uftrace.github.io/dump/chrome.html
 - flame-graph: https://uftrace.github.io/dump/chrome.svg
 
