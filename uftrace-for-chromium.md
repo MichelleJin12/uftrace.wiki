@@ -112,6 +112,7 @@ index 56c78ce..54933c0 100644
 Since those changes have to be made across multiple different repositories, it has to be applied as follows:
 ```
 $ patch -p1 < use_uftrace.diff
+patching file build/config/compiler/BUILD.gn
 patching file build/config/compiler/compiler.gni
 patching file third_party/ffmpeg/BUILD.gn
 patching file third_party/swiftshader/BUILD.gn
