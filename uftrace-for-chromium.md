@@ -119,6 +119,7 @@ patching file third_party/swiftshader/BUILD.gn
 ```
 
 **4. Install build dependencies**
+
 The chrome requires many other external packages to be installed. So the following command installs them.
 ```
 $ sudo ./build/install-build-deps.sh
