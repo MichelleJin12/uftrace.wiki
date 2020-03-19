@@ -140,7 +140,7 @@ $ nm ./chrome | grep mcount
 
 The following command records a simple chrome execution in headless mode.
 ```
-$ uftrace record -t 5ms ./chrome --no-sandbox --headless https://www.google.com
+$ uftrace record -t 5ms --no-libcall ./chrome --no-sandbox --headless https://www.google.com
 ```
 
 **7. TUI output**
