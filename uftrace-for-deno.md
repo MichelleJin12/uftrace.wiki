@@ -1,6 +1,6 @@
-The [deno](https://github.com/denoland/deno) is a secure JavaScript and TypeScript runtime.
+The [deno](https://github.com/denoland/deno) is a secure JavaScript and TypeScript runtime written in Rust.
 
-#### 1. Download RustPython
+#### 1. Download deno
 ```
 $ git clone --recurse-submodules https://github.com/denoland/deno.git
 $ cd deno
