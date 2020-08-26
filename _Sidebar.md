@@ -34,3 +34,4 @@
   - [Git](uftrace-for-git)
   - [Radare2](uftrace-for-radare2)
   - [uftrace on Android](uftrace-on-Android)
+  - [deno](uftrace-for-deno)
