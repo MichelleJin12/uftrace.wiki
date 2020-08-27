@@ -32,14 +32,7 @@ $ nm ./target/debug/deno | grep mcount
                  U mcount@@GLIBC_2.2.5
 ```
 
-#### 6. Get demangled version of Rust symbol names
-More readable calling convention is needed to trace a specific function. `rustfilt` could pipe to stdout using `grep` or `less`.
-```
-$ cargo install rustfilt
-$ nm ./target/debug/rustpython | rustfilt
-```
-
-#### 7. Run deno interpreter with uftrace
+#### 6. Run deno interpreter with uftrace
 ```
 $ uftrace record ./target/debug/deno run cli/tests/002_hello.ts
 $ uftrace replay -t 100ms -F ^deno -F ^tokio
@@ -83,7 +76,7 @@ $ uftrace replay -t 100ms -F ^deno -F ^tokio
  225.965 ms [ 14101] | } /* deno::main */
 ```
 
-#### 8. Generate chrome dump output
+#### 7. Generate chrome dump output
 ```
 # record
 $ uftrace record -t 10us ./target/debug/deno run cli/tests/002_hello.ts
@@ -97,7 +90,7 @@ $ trace2html deno.json
 deno.html
 ```
 
-#### 9. Visualized trace output of deno
+#### 8. Visualized trace output of deno
 - chrome: https://uftrace.github.io/dump/deno.html
 - flame-graph: https://uftrace.github.io/dump/deno.svg
 
