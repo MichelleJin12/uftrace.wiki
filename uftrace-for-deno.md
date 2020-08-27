@@ -5,34 +5,40 @@ The [deno](https://github.com/denoland/deno) is a secure JavaScript and TypeScri
 $ git clone --recurse-submodules https://github.com/denoland/deno.git
 $ cd deno
 ```
+
 #### 2. Install Rust
 Make sure `export PATH="$HOME/.cargo/bin:$PATH"` is added to your environment variables.
 ```
 $ curl https://sh.rustup.rs/ -sSf | sh
 $ source $HOME/.cargo/env
 ```
+
 #### 3. Install & set nightly as default compiler
 Nightly compiler is required for using -Z flag options.
 ```
 $ rustup install nightly
 $ rustup default nightly
 ```
+
 #### 4. Configure and build deno with uftrace
 ```
 $ export RUSTFLAGS="-Z instrument-mcount"
 $ cargo build
 ```
+
 #### 5. Check the generated binary
 ```
 $ nm ./target/debug/deno | grep mcount
                  U mcount@@GLIBC_2.2.5
 ```
+
 #### 6. Get demangled version of Rust symbol names
 More readable calling convention is needed to trace a specific function. `rustfilt` could pipe to stdout using `grep` or `less`.
 ```
 $ cargo install rustfilt
 $ nm ./target/debug/rustpython | rustfilt
 ```
+
 #### 7. Run deno interpreter with uftrace
 ```
 $ uftrace record ./target/debug/deno run cli/tests/002_hello.ts
@@ -76,3 +82,23 @@ $ uftrace replay -t 100ms -F ^deno -F ^tokio
  192.079 ms [ 14101] |   } /* deno::tokio_util::run_basic */
  225.965 ms [ 14101] | } /* deno::main */
 ```
+
+#### 8. Generate chrome dump output
+```
+# record
+$ uftrace record -t 10us ./target/debug/deno run cli/tests/002_hello.ts
+Hello World
+
+# dump in json format
+$ uftrace dump --chrome > deno.json
+
+# convert json to html
+$ trace2html deno.json
+deno.html
+```
+
+#### 9. Visualized trace output of deno
+- chrome: https://uftrace.github.io/dump/deno.html
+- flame-graph: https://uftrace.github.io/dump/deno.svg
+
+[![deno.svg](https://uftrace.github.io/dump/deno.svg)](https://uftrace.github.io/dump/deno.svg)
