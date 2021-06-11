@@ -98,7 +98,7 @@ $ g++ -pg -o hello hello.cpp
 The inclusive filter is to filter execution of the given function.  Functions called out of the function will not be traced.  In the above example, normal ouput without a filter will look like below:
 
 ```
-$ uftrace record hello-cpp
+$ uftrace record hello
 Hello C++
 
 $ uftrace replay
