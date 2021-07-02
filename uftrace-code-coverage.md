@@ -1,7 +1,7 @@
 This document is written by [Minchul Kang](https://github.com/kangtegong)
 
 
-lcov is a coverage tool for linux.  
+lcov is a code coverage tool for linux.  
 
 
   
