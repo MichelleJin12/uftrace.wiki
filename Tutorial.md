@@ -1,11 +1,11 @@
 # Basic usage
-The uftrace tool consists of several subcommands.  We'll see how to use them with simple examples in this document. Note that this document is still work in progress and based on behavior of the latest version of uftrace.
+The uftrace tool consists of several subcommands.  We'll see how to use them with simple examples in this document. Note that this document is still a work in progress and is based on the behavior of the latest version of uftrace.
 
 ## Slide Tutorial
-It is recommended to read [slide tutorial](https://uftrace.github.io/slide) as a first step and it includes up-to-date features.
+It is recommended to read the [slide tutorial](https://uftrace.github.io/slide) as a first step as it includes up-to-date features.
 
 ## Getting started
-The first subcommand to look at is the `live`.  It's a default subcommand and will be used if you don't give other subcommand when running uftrace (So it's same to run "uftrace xxx" and "uftrace live xxx").  It's basically same as running `record` and then `replay` subcommands in a row.  That means it'd show the output after a program (given on the command line) finished.  Below is the familiar "hello world" program.
+The first subcommand to look at is `live`.  It's a default subcommand and will be used if you don't specify a different subcommand when running uftrace ("uftrace xxx" and "uftrace live xxx" are equivalent commands).  It's basically same as running `record` and then `replay` subcommands in a row.  That means it'd show the output after a program (given on the command line) finishes.  Below is the familiar "hello world" program.
 ```c
 $ cat hello.c
 #include <stdio.h>
@@ -15,11 +15,11 @@ int main(void) {
   return 0;
 }
 ```
-To analyze this program with uftrace, you need to enable the compiler instrumentation.  The gcc provides `-pg` and `-finstrument-functions` options for this.  We prefer to use `-pg` option as it's more light-weight in terms of compiler optimization, but there were some cases it didn't work well.  Currently function arguments are only accessible if it's compiled with the `-pg` option.
+To analyze this program with uftrace, you need to enable the compiler instrumentation.  The gcc provides `-pg` and `-finstrument-functions` options for this.  We prefer to use `-pg` option as it's more light-weight in terms of compiler optimization, but in some cases it has not worked well.  Currently function arguments are only accessible if compiled with the `-pg` option.
 ```
 $ gcc -o hello -pg hello.c
 ```
-Now you can run the hello program with uftrace like below:
+Now you can run the hello program with uftrace as shown:
 ```
 $ uftrace hello
 Hello world
@@ -30,23 +30,23 @@ Hello world
    6.696 us [26639] |   puts();
    7.582 us [26639] | } /* main */
 ```
-The first line is, as we expect, the output from the hello program.  The following lines are from the uftrace and shows function execution time, process/thread id and function names.  As with function graph tracer in the Linux kernel, the functions are shown as a source code of C programming language.  You can see that the "puts" functions was called during "main" instead of "printf".  It's an optimization of the compiler (gcc) to replace it when the format string has no conversion specifier (e.g. %d) and ends with a new line character.
+The first line is, as expected, the output from the hello program.  The following lines are from uftrace and show function execution time, process/thread id and function names.  As with the function graph tracer in the Linux kernel, the functions are shown as source code of the C programming language.  You can see that the "puts" function was called during "main" instead of during "printf".  This is an optimization by the compiler (gcc) to replace it when the format string has no conversion specifier (e.g. %d) and ends with a new line character.
 
-Note that it showed the "puts" which is a library function you didn't write (the same goes to "__monstartup" and "__cxa_atexit") as well as your own functions in the program.  Of course it doesn't show the internals of the "puts" but it's good to see how long does the "puts" take.  It uses a technique called "PLT hooking" which redirects functions called from a dynamically-linked program.  While it's very powerful (so it's enabled by default), it comes with its overhead too.  So if you don't want to see them and/or don't want to take the overhead, you can use `--no-libcall` option for `uftrace record` to disable it.  As `live` subcommand can take all options the `record` takes, you can run like this:
+Note that it showed "puts," which is a library function not written by the user (the same goes for "__monstartup" and "__cxa_atexit") as well as your own functions in the program.  Of course it doesn't show the internals of "puts" but it can be useful to see how long "puts" takes.  It uses a technique called "PLT hooking" which redirects functions called from a dynamically-linked program.  While it's very powerful (so it's enabled by default), it comes with overhead.  If you don't want to see them and/or don't want to take the overhead, you can use `--no-libcall` option for `uftrace record` to disable it.  As `live` subcommand can take all options the `record` takes, you can use the following command:
 ```
 $ uftrace --no-libcall hello
 Hello world
 # DURATION    TID     FUNCTION
    7.534 us [26714] | main();
 ```
-Now you can see only the "main" function - you wrote it only, right? :)   The "Hello world" in the output shows that it actually calls the "puts" function but it didn't show up in the output from uftrace.  Also, you might notice that the "main" function is shown on a single line now.  This is because uftrace shows leaf functions which don't call other functions (from the uftrace's perspective) in the compact format.
+Now you can only see the "main" function - the only one you wrote. The "Hello world" in the output shows that it actually calls the "puts" function but it didn't show up in the output from uftrace.  Also, you may notice that the "main" function is shown on a single line now.  This is because uftrace shows leaf functions which don't call other functions (from uftrace's perspective) in the compact format.
 
 ## Recording trace data
-The uftrace needs to collect trace data in order to analyze the program execution.  Many subcommand in uftrace requires the data to run.  The `record` subcommand saves the trace data in the "uftrace.data" directory by default, and other subcommands use it.  You can use `-d` or `--data` option to use different name.
+Uftrace needs to collect trace data in order to analyze the program execution.  Many subcommands in uftrace require this data.  The `record` subcommand saves the trace data in the "uftrace.data" directory by default, where other subcommands can use it.  You can use `-d` or `--data` option to use different a name.
 
-Note that you should give uftrace options before the (path of) your program.  The uftrace stops processing command line options when it sees a non-option argument and passes the rest to the program as is.
+Note that you should give uftrace options before the (path of) your program.  Uftrace stops processing command line options when it sees a non-option argument and passes the rest to the program as is.
 
-As you already know, you can give the program name on the command line.
+As you already know, you can give the program a name on the command line.
 ```
 $ uftrace record pwd
 uftrace: /home/honggyu/work/uftrace/cmds/record.c:1618:check_binary
@@ -54,12 +54,12 @@ uftrace: /home/honggyu/work/uftrace/cmds/record.c:1618:check_binary
         It seems not to be compiled with -pg or -finstrument-functions flag
         which generates traceable code.  Please check your binary file.
 ```
-It shows the error message and exits.  This is because the program (pwd) was not built with the compiler instrumentation so there's nothing uftrace can trace.  However you might remember that it can also trace library functions.  If you want to trace calls to library functions even though the program itself was not built to be traced, you can use `--force` option:
+This shows the error message and exits.  This is because the program (pwd) was not built with the compiler instrumentation so there's nothing uftrace can trace.  However you might remember that it can also trace library functions.  If you want to trace calls to library functions even though the program itself was not built to be traced, you can use `--force` option:
 ```
 $ uftrace record --force pwd
 /home/honggyu/work/uftrace
 ```
-The output would be a series of library calls which look like a very simple version of ltrace.  You can use `replay` subcommand to see the recorded program execution.
+The output would be a series of library calls which look like a very simple version of ltrace.  You can use the `replay` subcommand to see the recorded program execution.
 ```
 $ uftrace replay
 # DURATION     TID     FUNCTION
@@ -118,9 +118,9 @@ $ uftrace replay
    0.364 us [ 10562] | fflush(&_IO_2_1_stderr_) = 0;
    1.150 us [ 10562] | fclose(&_IO_2_1_stderr_) = 0;
 ```
-Basically uftrace will save trace of every single function call (and return).  But it's huge and sometimes impossible to do it for long-running and/or heavy-weight programs.  So uftrace provides a couple of filtering options to control the trace data.  Although some of the filtering can work at later processing (like replay), it'd be better to reduce the amount of data at record time.
+Basically uftrace will save the trace of every single function call (and return).  However, this can be impossible for long-running and/or heavy-weight programs.  So, uftrace provides a couple of filtering options to control the trace data.  Although some of the filtering can work at later processing (like replay), it'd be better to reduce the amount of data at record time.
 
-One is function-level filters and works on the name of functions.  You can use `-F` or `--filter` option to specify a function to trace.  With this option, all functions called during the function will be recorded and *NO* functions called outside of the function will be recorded.  Also there're `-N` or `--notrace` option to do it in an opposite way.  All functions called during the function will *NOT* be recorded, and all functions called outside of the function will be recorded.  You can also use these options together and more than once.  In the hello world example, you can use it to see function called under "main" only.
+One is function-level filters and works on the name of functions.  You can use `-F` or `--filter` option to specify a function to trace.  With this option, all functions called during the function will be recorded and *NO* functions called outside of the function will be recorded.  Also there are `-N` or `--notrace` option to do the opposite.  All functions called during the function will *not* be recorded, and all functions called outside of the function *will* be recorded.  You can also use these options together and more than once.  In the hello world example, you can use it to see the function called under "main" only.
 ```
 $ uftrace -F main hello
 Hello world
@@ -129,7 +129,7 @@ Hello world
    6.522 us [27132] |   puts();
    8.744 us [27132] | } /* main */
 ```
-The next is function-depth filter.  You can use `-D` or `--depth` to limit function call depth to be recorded (or replayed).  Below example applies depth-1 filter which shows functions only called in a top level:
+The next option is a function-depth filter.  You can use `-D` or `--depth` to limit function call depth to be recorded (or replayed).  The below example applies a depth-1 filter which shows functions only called in a top level:
 ```
 $ uftrace -D 1 hello
 # DURATION    TID     FUNCTION
@@ -137,7 +137,7 @@ $ uftrace -D 1 hello
    0.917 us [27091] | __cxa_atexit();
    7.493 us [27091] | main();
 ```
-The last type of filter is a time-based one.  It will show functions running longer than the specified time.  Usually short-running functions are out of interest when analyzing program execution so it's useful to remove those function at once.  You can use `-t` or `--time-filter` option like below:
+The last type of filter is time-based.  It will show functions running longer than the specified time.  Usually short-running functions are not the target of program execution analysis so it's useful to remove these function in one go.  You can use `-t` or the `--time-filter` option as shown:
 ```
 $ uftrace -t 5us hello
 # DURATION    TID     FUNCTION
@@ -145,9 +145,9 @@ $ uftrace -t 5us hello
    5.027 us [27154] |   puts();
    6.280 us [27154] | } /* main */
 ```
-Above shows functions run longer than 5 micro-second (us).  Note that the output when using time filter can be vary for each run due to the various timing issues.  You can also give other units like ns, ms, s or m for nano-second, milli-second, second and minute respectively.  If you omit the unit, it defaults to the "ns".  Please do not put a whitespace between number and unit.
+The above shows functions which run longer than 5 micro-second (us).  Note that the output when using time filter can vary for each run due to various timing issues.  You can also give other units like ns, ms, s or m for nano-second, milli-second, second and minute (respectively).  If you omit the unit, it defaults to "ns".  Please do not put a whitespace between the number and the unit.
 
-In addition, it can also access function arguments and return value.  You can use the `-A` or `--argument` option to access the arguments and likewise, `-R` or `--return` option for return value.  (Currently) it needs to pass function name and argument/return value specifier(s).
+In addition, it can also access function arguments and return value.  You can use the `-A` or `--argument` option to access the arguments and likewise, `-R` or the `--return` option for return value.  (Currently) it needs to pass the function name and argument/return value specifier(s).
 ```
 $ uftrace -A puts@arg1/s -R main@retval hello
 Hello world
@@ -158,10 +158,10 @@ Hello world
    8.256 us [27961] |   puts("Hello world");
    9.996 us [27961] | } = 0; /* main */
 ```
-The first argument of "puts" function is the string so it needs to add "/s" format specifier at the end.  By default integer type is assumed so retval has no format specifier.  For more information please refer the manual page.
+The first argument of "puts" function is the string so it needs to add the "/s" format specifier at the end.  By default integer type is assumed so retval has no format specifier.  For more information please refer to the manual page.
 
 ## Replaying the trace
-Once you recorded the trace data of your program, you can use it to see the execution of program.  As uftrace saved all the information to replay the trace, it's also easy to do it on a different machine by simply copying the data directory (uftrace.data) and running `uftrace replay` on it.  Most of filtering (except time filter) also works for replay.
+Once you recorded the trace data of your program, you can use it to see the execution of the program.  As uftrace saved all the information to replay the trace, it's also easy to do it on a different machine by simply copying the data directory (uftrace.data) and running `uftrace replay` on it.  Most of the filtering (except the time filter) also works for replay.
 
 Let's take a look at the following silly program.
 ```c
@@ -185,12 +185,12 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 ```
-It creates a thread and calls foo (and bar) function from the two thread each.  Compile and record the program like below:
+It creates a thread and calls foo (and bar) function from the two thread each.  We compile and record the program as shown:
 ```
 $ gcc -o foobar -pg -pthread foobar.c
 $ uftrace record foobar
 ```
-Now `replay` shows the execution of program.  Note that it uses a pager program (usually "less" - use can set "PAGER" environment variable to change) to control the terminal output easily.  If you don't want it for some reason, you might use `--no-pager` option or set the "PAGER" env. to "cat".
+Now `replay` shows the execution of program.  Note that it uses a pager program (usually "less" - use can set the "PAGER" environment variable to change) to control the terminal output easily.  If you don't want this to happen, you can use the `--no-pager` option or set the the "PAGER" env. to "cat".
 ```
 $ uftrace replay
 # DURATION    TID     FUNCTION
@@ -208,7 +208,7 @@ $ uftrace replay
  204.783 us [22071] |   } /* pthread_join */
  278.739 us [22071] | } /* main */
 ```
-You can see only specific thread(s) by using `--tid` option.
+You can see only specific thread(s) by using the `--tid` option.
 ```
 $ uftrace replay --tid 22073
 # DURATION    TID     FUNCTION
@@ -216,7 +216,7 @@ $ uftrace replay --tid 22073
    0.241 us [22073] |   bar();
    1.819 us [22073] | } /* foo */
 ```
-There's also `--column-view` option to make it easy to distinguish different threads/processes like below:
+There's also the `--column-view` option to make it easy to distinguish different threads/processes as shown:
 ```
 $ uftrace replay --column-view
 # DURATION    TID     FUNCTION
@@ -248,7 +248,7 @@ $ uftrace report
     2.217 us    2.217 us           1  __monstartup
     0.475 us    0.475 us           2  bar
 ```
-The total time is a duration of the function including (child) functions called in it.  The self time is a duration excluding the child functions.  If the function is called multiple times, it's a sum of duration.  You can use `-s` or `--sort` option to change the sorting behavior.  Available sort keys are: "total" (default), "self" and "call".  Below is the same trace but sorted by the self time.
+The total time is a duration of the function including (child) functions called in it.  The self time is a duration excluding the child functions.  If the function is called multiple times, it's a sum of the durations.  You can use `-s` or the `--sort` option to change the sorting behavior.  Available sort keys are: "total" (default), "self" and "call".  Below is the same trace but sorted by the self time.
 ```
 $ uftrace report -s self
   Total time   Self time       Calls  Function
@@ -261,7 +261,7 @@ $ uftrace report -s self
     2.217 us    2.217 us           1  __monstartup
     0.475 us    0.475 us           2  bar
 ```
-Sometimes functions are called more than once and you want to know the average execution time of the function.  In the above example, the "foo" and "bar" functions are called twice - once from the main thread another from the newly created thread.  For this, uftrace provides `--avg-total` and `--avg-self` option to see average of the total or self time.
+Sometimes functions are called more than once and you may want to know the average execution time of the function.  In the above example, the "foo" and "bar" functions are called twice - once from the main thread another from the newly created thread.  For this, uftrace provides `--avg-total` and `--avg-self` option to see the average of the total or self time.
 ```
 $ uftrace report --avg-total
    Avg total   Min total   Max total  Function
@@ -278,7 +278,7 @@ In this average mode, the available sort keys are different: "min", "max" and "a
 
 Note that the `live` subcommand also has a `--report` option to show this style of output before the replay.
 
-Sometimes you might want to focus on a single function, like how it was called (backtrace) and what functions it calls (children).  The `graph` command shows you such information.  For example, let's see function call graph of the "foo":
+Sometimes you might want to focus on a single function, like how it was called (backtrace) and what functions it calls (children).  The `graph` command shows you such information.  For example, let's see the function call graph of "foo":
 ```
 $ uftrace graph foo
 # Function Call Graph for 'foo' (session: 45427d15c74df0b8)
@@ -295,7 +295,7 @@ $ uftrace graph foo
     1.983 us : (2) foo
     0.344 us : (2) bar
 ```
-It first shows the backtrace of "foo", one is from "main" and the other is called directly (from the new thread).  Also it shows that the "foo" is called twice and then it also calls "bar" twice.  Below is a graph of "main" function:
+It first shows the backtrace of "foo", one is from "main" and the other is called directly (from the new thread).  Also it shows that "foo" is called twice and then it also calls "bar" twice.  Below is a graph of "main" function:
 ```
 $ uftrace graph
 # Function Call Graph for 'foobar' (session: 45427d15c74df0b8)
@@ -317,9 +317,9 @@ $ uftrace graph
     1.270 us :  +-(1) foo
     0.187 us :    (1) bar
 ```
-As you can see, if you omit the command line argument (function name), it'll show full graph mode by default.  It has no backtrace and shows function call graph.  The function "foo" and "bar" were shown twice, once is from "main" function and the other is from a new thread shown its parent as the process name "foobar".  In both cases, the "bar" was called from "foo".
+As you can see, if you omit the command line argument (function name), it'll show the full graph mode by default.  It has no backtrace and shows the function call graph.  The function "foo" and "bar" were shown twice, once is from the "main" function and the other is from a new thread shown its parent as the process name "foobar".  In both cases, the "bar" was called from "foo".
 
-Finally, uftrace can show various information about the system or the program during the execution which might helpful for developers.  The output of `info` subcommand will look like following:
+Finally, uftrace can show various information about the system or the program during the execution which might helpful for developers.  The output of the `info` subcommand will look like following:
 ```
 $ uftrace info
 # system information
