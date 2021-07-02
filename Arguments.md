@@ -1,12 +1,12 @@
 # Display function arguments
-The uftrace supports function arguments and return value to be recorded and displayed (during replay).  Note that binaries compiled with `-finstrument-functions` cannot access to arguments and return value (yet?).
+Uftrace supports function arguments and return values to be recorded and displayed during replay.  Note that binaries compiled with `-finstrument-functions` cannot access the arguments or the return value (yet?).
 
-If you are using uftrace v0.9 (or later) and the target program is built with (DWARF) debug info, specifying arguments and return value is much simpler - you just name the function (or a pattern to match) with `-A` and `-R` option.  Then uftrace will search the debug info and setup the arguments and return value for you automatically.  If not, you have to do it manually like this document describes.
+If you are using uftrace v0.9 (or later) and the target program is built with (DWARF) debug info, specifying arguments and return value is much simpler - you just name the function (or a pattern to match) with `-A` and `-R` option.  Then uftrace will search the debug info and setup the arguments and return value for you automatically.  Otherwise, you have to do it manually like this document describes.
 
-The `-a`/`--auto-args` option records all known function's argument and return value automatically.  So if DWARF info is available it saves all the information of the function traced.  Otherwise some well-known functions in stadard C library will be recorded.  But this also increases the tracing overhead so please use with care.
+The `-a`/`--auto-args` option records all known functions' arguments and return value automatically.  So if DWARF info is available it saves all the information of the function traced.  Otherwise some well-known functions in the standard C library will be recorded.  However, this also increases tracing overhead so please use with care.
 
 ## Basic usage
-Let's start with the following simple example.
+Let's start with the following simple example:
 
 ```
 $ cat add1.c
@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
 $ gcc -pg add1.c
 ```
 
-To see (first) argument of the add1 function, you can use `-A` option.  For now, uftrace doesn't know how to save and display arguments so user should give the information.  For simple cases, you can use "argN" (where N is a position of argument) specifier to select argument.  For instance:
+To see the first argument of the add1 function, you can use the `-A` option.  For now, uftrace doesn't know how to save and display arguments so the user should specify this information.  For simple cases, you can use the "argN" (where N is a position of argument) specifier to select arguments.  For instance:
 
 ```
 $ uftrace -A add1@arg1  a.out
@@ -47,7 +47,7 @@ $ uftrace -A add1@arg1  a.out
    3.033 us [13231] | } /* main */
 ```
 
-It has a similar syntax of function trigger.  A function name followed by "@" and then argument specifier.  The `arg1` means the first (and the only) argument of the given function ("add1").  The arguments are treated as an integral number (or a pointer) by default.  Argument specifier can have optional type modifier (after a "/") to change this behavior.  This is similar to "printf(3)" and will be used to print the value when replay.  For example, you can record and show them as an hexadecimal number using "x" modifier.
+This has a similar syntax to the function trigger.  A function name followed by "@" and then an argument specifier.  `arg1` means the first (and only) argument of the given function ("add1").  The arguments are treated as an integral number (or a pointer) by default.  The argument specifier can have an optional type modifier (after a "/") to change this behavior.  This is similar to "printf(3)" and will be used to print the value when replaying.  For example, you can record and show them as a hexadecimal number using the "x" modifier.
 
 ```
 $ uftrace -A add1@arg1/x  a.out
@@ -60,7 +60,7 @@ $ uftrace -A add1@arg1/x  a.out
    3.113 us [13283] | } /* main */
 ```
 
-Note that the arguments are now have '0x' prefix.  Actually uftrace tries to do its best to display arguments by default.  If no type modifier is given, small integer values (including negatives) will be displayed as decimal and big integers will be in hexadecimal.  Let's pass -1 as an argument instead of 1:
+Note that the arguments now have a '0x' prefix.  Uftrace does its best to display arguments by default.  If no type modifier is given, small integer values (including negatives) will be displayed as decimal and big integers will be in hexadecimal.  Let's pass -1 as an argument instead of 1:
 
 ```
 $ uftrace -A add1@arg1  a.out -1
@@ -74,7 +74,7 @@ $ uftrace -A add1@arg1  a.out -1
    4.809 us [13496] | } /* main */
 ```
 
-The atoi function was called to convert the string to integer.  So the first argument of the atoi is a pointer and will have a big number.  You can use the -A option more than once:
+The atoi function was called to convert the string to an integer.  So the first argument of the atoi function is a pointer and will have a big number.  You can use the -A option more than once:
 
 ```
 $ uftrace -A add1@arg1 -A atoi@arg1  a.out -1
@@ -88,7 +88,7 @@ $ uftrace -A add1@arg1 -A atoi@arg1  a.out -1
    4.636 us [13522] | } /* main */
 ```
 
-As you can see, it's printed as a hex number (without the 'x' modifier).  But it's actually a pointer to string so you can use 's' modifier to show it as a string instead:
+As you can see, it's printed as a hex number (without the 'x' modifier).  However, it's actually a pointer to a string so you can use the 's' modifier to show it as a string instead:
 
 ```
 $ uftrace -A atoi@arg1/s  a.out -1
@@ -102,9 +102,9 @@ $ uftrace -A atoi@arg1/s  a.out -1
    5.347 us [13572] | } /* main */
 ```
 
-Beware when using the 's' modifier since it can crash your program if the given address is not valid.
+Beware when using the the 's' modifier since it can crash your program if the given address is not valid.
 
-Also you can specify size (in bit) of arguments.  For example, "i32" means a 32-bit signed integer (int) and "f64" means a 64-bit floating-point number (double).  The string and character type modifiers ('s' and 'c' respectively) don't accept the size.  This can be used to the return value as well.  With `-R` option uftrace displays the return value:
+Also you can specify size (in bits) of arguments.  For example, "i32" means a 32-bit signed integer (int) and "f64" means a 64-bit floating-point number (double).  The string and character type modifiers ('s' and 'c' respectively) don't accept the size.  This can be used for the return value as well.  With the `-R` option uftrace displays the return value:
 
 ```
 $ uftrace -A atoi@arg1/s -R atoi@retval/x32  a.out -1
@@ -118,7 +118,7 @@ $ uftrace -A atoi@arg1/s -R atoi@retval/x32  a.out -1
    5.330 us [13672] | } /* main */
 ```
 
-Note that it needs "retval" specifier for return value rathen than "argN".
+Note that it needs the "retval" specifier for return values rather than "argN".
 
 It's also possible to give more than one argument specifier at once.
 
@@ -134,7 +134,7 @@ $ uftrace -A main@arg1,arg2  a.out
 ```
 
 ## Pattern matching and library calls
-Instead of giving full function name, you can use a regex pattern to match multiple functions.  When uftrace detects any letter used in regex special characters it treat the name as a regex pattern.  Following example will show arguments of functions which their name start with 'a':
+Instead of giving a full function name, you can use a regex pattern to match multiple functions.  When uftrace detects any letter which is also a regex special character it treat the name as a regex pattern.  The following example will show all arguments of functions if their names start with 'a':
 
 ```
 $ uftrace -A ^a@arg1  a.out
@@ -147,7 +147,7 @@ $ uftrace -A ^a@arg1  a.out
    2.766 us [ 8833] | } /* main */
 ```
 
-One way to set all functions to display the argument is to use '.' as a pattern.  As regex matches it to any character and it ok to match partially, it would show argument of all(?) functions.
+One way to set all functions to display the argument is to use '.' as a pattern.  As regex matches it to any character and partial matches are acceptable, this will show the arguments of all functions.
 
 ```
 $ uftrace -A .@arg1  a.out
@@ -162,9 +162,9 @@ $ uftrace -A .@arg1  a.out
 
 As you can see, main and add1 functions both showed the first argument.  But what about "__monstartup" and "__cxa_atexit"?
 
-The answer is that they are functions in a other library (module) not in the main executable (the a.out binary).  In fact, those library function are called through PLT (Procedure Linkage Table) and uftrace intercepts the calls at PLT.  When pattern matching is done, it first tries to match the pattern to functions in the main binary.  If it found no match, it then looks up the PLT function calls.  This was changed in the latest code (in git commit 06309be) to match PLT functions unless a specific module name was given like below.
+The answer is that they are functions in another library (module) not in the main executable (the a.out binary).  In fact, those library function are called through PLT (Procedure Linkage Table) and uftrace intercepts the calls at PLT.  When pattern matching is done, it first tries to match the pattern to functions in the main binary.  If it doesn't find a match, it then looks up the PLT function calls.  This was changed in git commit 06309be to match PLT functions unless a specific module name is given like below.
 
-If you want to specify functions only in the main binary or PLT, you can give the module name after the "@" sign.  The module name is a (base)name of the file or "PLT".  Below shows arguments of functions only in the a.out binary:
+If you want to specify functions only in the main binary or PLT, you can give the module name after the "@" sign.  The module name is a (base)name of the file or "PLT".  The command below shows arguments of functions only in the a.out binary:
 
 ```
 $ uftrace -A .@a.out,arg1  a.out 3
@@ -178,7 +178,7 @@ $ uftrace -A .@a.out,arg1  a.out 3
    3.446 us [22462] | } /* main */
 ```
 
-Similarly, below shows arguments of the PLT functions only:
+Similarly, the command below shows the arguments of the PLT functions only:
 
 ```
 $ uftrace -A .@PLT,arg1  a.out 3
@@ -193,9 +193,9 @@ $ uftrace -A .@PLT,arg1  a.out 3
 ```
 
 ## Floating-point arguments and more
-Some CPU architectures, notably x86_64, pass floating-pointer arguments differently and the above way of specifying arguments won't work for them.  Thus uftrace provides "fpargN" syntax for the floating-point numbers.
+Some CPU architectures, notably x86_64, pass floating-pointer arguments differently and the above way of specifying arguments won't work for these architectures.  Thus uftrace provides "fpargN" syntax for floating-point numbers.
 
-Note that the index is counted separately to the normal arguments.  Let's look at the example below:
+Note that the index is counted separately than the normal arguments.  Let's look at the example below:
 
 ```
 $ cat circle.c
@@ -228,7 +228,7 @@ int main(int argc, char *argv[])
 $ gcc -o circle -pg circle.c -lm
 ```
 
-The circumference() and area() of the circle passes an integer argument and a floating-point argument.  You can see them using following command.
+The circumference() and area() of the circle passes an integer argument and a floating-point argument.  You can see them using the following command.
 
 ```
 $ uftrace -A 'circumfence|area@arg1,fparg1' -R '^[ac]@retval/f64' circle
@@ -240,11 +240,11 @@ $ uftrace -A 'circumfence|area@arg1,fparg1' -R '^[ac]@retval/f64' circle
    3.552 us [28090] | } /* main */
 ```
 
-As you can see the second argument (pi) is the first floating-point argument, hence the "fparg1".  The return value specification is similar but it doesn't have a separate "fpretval" and uses the "f" modifier instead.
+As you can see the second argument (pi) is the first floating-point argument, hence "fparg1".  The return value specification is similar but it doesn't have a separate "fpretval" and uses the "f" modifier instead.
 
-Depending on the calling convention of an architecture, these mixture of integer and floating-point argument passing can be complex and hard to know from uftrace.  The above form of "argN" and "fpargN" is a syntax-sugar and works well for (most) simple cases.
+Depending on the calling convention of an architecture, this mixture of integer and floating-point argument passing can be complex and hard to grasp from uftrace.  The above form of "argN" and "fpargN" is a syntax-sugar and works well for (most) simple cases.
 
-Therefore, uftrace provides another way to specify arguments at a low-level.  According to the calling convention, arguments are passed using either of registers and stacks.  You can give names of the registers or offset to stack preceded by a '%' to specify how uftrace to know the arguments. Essentially using argN or fpargN is same as follows:
+Therefore, uftrace provides another way to specify arguments at a low-level.  According to the calling convention, arguments are passed using either registers or stacks.  You can give names to the registers or offsets to stacks preceded by a '%' to specify how uftrace processes the arguments. Essentially using argN or fpargN is as follows:
 
 ### x86_64
 * arg1: %rdi
@@ -269,4 +269,4 @@ Therefore, uftrace provides another way to specify arguments at a low-level.  Ac
 * arg6: %stack+2
 * ...
 
-Floating-point handling in ARM is much more complex and depends on which ABI the toolchain is used.  You can use `%s0` to `%s15` and/or `%d0` to `%d7` if hardfp ABI is used.
+Floating-point handling in ARM is much more complex and depends on which ABI the toolchain used.  You can use `%s0` to `%s15` and/or `%d0` to `%d7` if hardfp ABI is used.
