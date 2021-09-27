@@ -187,8 +187,11 @@ $ uftrace replay -C malloc
 $ uftrace tui -t 1ms
 ```
 
-**7. Visualized trace output of node**
+**7. Console replay output of node**
+- https://uftrace.github.io/html/node/replay.html
+
+**8. Visualized trace output of node**
 - chrome: https://uftrace.github.io/dump/node-marked.html
 - flame-graph: https://uftrace.github.io/dump/node-marked.svg
 
-[![gcc.svg](https://uftrace.github.io/dump/node-marked.svg)](https://uftrace.github.io/dump/node-marked.svg)
+[![node-marked.svg](https://uftrace.github.io/dump/node-marked.svg)](https://uftrace.github.io/dump/node-marked.svg)
