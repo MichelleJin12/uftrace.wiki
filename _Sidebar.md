@@ -35,3 +35,4 @@
   - [Radare2](uftrace-for-radare2)
   - [uftrace on Android](uftrace-on-Android)
   - [deno](uftrace-for-deno)
+  - [parallel sort algorithm](uftrace-for-parallel-sort-algorithm)
