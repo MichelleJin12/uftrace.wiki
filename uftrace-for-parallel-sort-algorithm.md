@@ -57,7 +57,17 @@ $ g++ -pg -g -std=c++17 parallel_sort.cc -ltbb
 
 **4. Run the example with uftrace**
 ```
-$ uftrace -t 10ms ./a.out
+$ uftrace record -t 10ms ./a.out
+
+$ uftrace report -C sequenced_sort -C parallel_sort -C parallel_unsequenced_sort
+  Total time   Self time       Calls  Function
+  ==========  ==========  ==========  ====================
+  172.376 ms   21.227 ms           1  main
+   83.393 ms   83.393 ms           1  sequenced_sort
+   36.961 ms   36.500 ms           1  parallel_sort
+   30.793 ms   30.793 ms           1  parallel_unsequenced_sort
+
+$ uftrace replay
 # DURATION     TID     FUNCTION
             [ 51962] | main() {
   18.818 ms [ 51962] |   fill_random();
