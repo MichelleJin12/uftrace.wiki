@@ -50,7 +50,7 @@ $ sudo apt update
 $ sudo apt install libtbb-dev
 ```
 
-**3. Build the example**
+**3. Build the example (g++-9 or higher required)**
 ```
 $ g++ -pg -g -std=c++17 parallel_sort.cc -ltbb
 ```
