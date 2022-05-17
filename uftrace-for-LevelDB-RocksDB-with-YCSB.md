@@ -1,4 +1,4 @@
-This document is written by [Min-guk Choi](https://github.com/korea-choi).
+This document is written by [Min-Guk Choi](https://github.com/korea-choi).
 
 ## [LevelDB](https://github.com/google/leveldb)
 **1. Download LevelDB**  
