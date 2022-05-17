@@ -108,7 +108,7 @@ $uftrace tui
   ```
 
 ## [RocksDB](https://github.com/facebook/rocksdb)
-**1. Download [RocksDB](https://github.com/facebook/rocksdb/blob/main/INSTALL.md) and Install dependencies**
+**1. Download RocksDB and Install dependencies**
 * Dependencies
   - Install gflags : `sudo apt-get install libgflags-dev`
   - Install snappy : `sudo apt-get install libsnappy-dev`
