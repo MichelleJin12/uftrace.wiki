@@ -133,13 +133,13 @@ $uftrace tui
 **3. Build**
   - Make db_bench only: `make db_bench`
   - Make all: `make all`
-  - Find RocksDB install details [here](https://github.com/facebook/rocksdb/wiki/Benchmarking-tools).  
+  - Find RocksDB install details [here](https://github.com/facebook/rocksdb/blob/main/INSTALL.md).  
   
 **4. Record RocksDB db_bench**
   ```
   uftrace record db_bench
   ```
-  - Find RocksDB db_bench options [here](https://github.com/facebook/rocksdb/blob/main/INSTALL.md).  
+  - Find RocksDB db_bench options [here](https://github.com/facebook/rocksdb/wiki/Benchmarking-tools).  
 
 **5. uftrace**  
   - *[uftrace filters](https://github.com/namhyung/uftrace/wiki/Filters)* are recommended to find important RocksDB functions.  
