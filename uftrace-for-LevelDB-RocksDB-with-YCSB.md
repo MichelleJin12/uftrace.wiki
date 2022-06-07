@@ -123,7 +123,7 @@ $uftrace tui
   CFLAGS += ${EXTRA_CFLAGS}
   -- CXXFLAGS += ${EXTRA_CXXFLAGS}
   ++ CXXFLAGS += ${EXTRA_CXXFLAGS} -pg
-  -- LDFLAGS += $(EXTRA_LDFLAGS) -pg
+  -- LDFLAGS += $(EXTRA_LDFLAGS)
   ++ LDFLAGS += $(EXTRA_LDFLAGS) -pg
   MACHINE ?= $(shell uname -m)
   ARFLAGS = ${EXTRA_ARFLAGS} rs
