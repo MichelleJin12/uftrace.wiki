@@ -9,6 +9,8 @@ If [case] is not entered, testing is supported for the entire test case.
 
 You can test multiple test cases at once and apply different options for one test case (e.g., simultaneously applying optimization steps 1, 2 and 3). Through the `-v` option, you can check how the test command of build compound and `-f` option is to give a compiler sealing plaque. The `-O` option also allows the optimization phase to be adjusted. These functions make it easier and more convenient to test, and in addition to the test case created, the user can create a test case and perform the test.
 
+When a test fails, `runtest.py` will create `failed-test.txt` and write the failed test, so you can see list of failed tests in the file after the `runtest.py` is executed.
+
 ## How to add test case
 
 If you do not have the test code you want, you can write the test code and conduct the test.
