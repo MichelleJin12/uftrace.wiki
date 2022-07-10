@@ -35,7 +35,7 @@ $ gcc -pg -o t-abc tests/s-abc.c
 record t-abc file with uftrace.
 
 ```
-$ ./uftrace record -L. t-abc
+$ ./uftrace record --libmcount-path=. t-abc
 ```
 Note that as we want to load necessary internal libraries from this path 
 for testing purpose, `-L` option is given.
