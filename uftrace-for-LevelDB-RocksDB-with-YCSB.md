@@ -131,7 +131,7 @@ $uftrace tui
   ```
 
 **3. Build**
-  - `make check`
+  - `make all`
   - Find RocksDB install details [here](https://github.com/facebook/rocksdb/blob/main/INSTALL.md).  
   
 **4. Record RocksDB db_bench**
