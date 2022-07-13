@@ -18,7 +18,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 **3. Build**
   ```
   mkdir -p build && cd build
-  cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build .
+  cmake -DCMAKE_BUILD_TYPE=Debug .. && cmake --build .
   ```
 
 **4. Record LevelDB db_bench**
@@ -131,8 +131,7 @@ $uftrace tui
   ```
 
 **3. Build**
-  - Make db_bench only: `make db_bench`
-  - Make all: `make all`
+  - `make check`
   - Find RocksDB install details [here](https://github.com/facebook/rocksdb/blob/main/INSTALL.md).  
   
 **4. Record RocksDB db_bench**
