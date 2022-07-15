@@ -6,7 +6,7 @@ This document is written by [Min-guk Choi](https://github.com/korea-choi).
 git clone --recurse-submodules https://github.com/google/leveldb.git
 ```
 
-**2. Add -pg option on [leveldb/CMakeList.txt](https://github.com/google/leveldb/blob/main/CMakeLists.txt) for uftrace**  
+**2. Add -pg option on [leveldb/CMakeLists.txt](https://github.com/google/leveldb/blob/main/CMakeLists.txt) for uftrace**  
 ```diff
 + # Add -pg option for uftrace
 + set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pg")
