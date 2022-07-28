@@ -21,7 +21,7 @@ using option "-a" to record arguments and return values of known functions
 
 **4. save and get data using redis-cli**
 ```console
-$ cd ./src
+$ cd ./redis/src
 $ ./redis-cli
 127.0.0.1:6379> ping
 PONG
