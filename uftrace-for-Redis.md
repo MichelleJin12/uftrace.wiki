@@ -1,16 +1,16 @@
 **1. clone redis repositories**
-```console
+```
 $ git clone https://github.com/redis/redis.git
 ```
 
 **2. build redis with option -pg -g**
-```console
+```
 $ cd ./redis
 $ make CFLAGS="-pg -g"
 ```
 
 **3. record redis-server with uftrace -a**
-```console
+```
 $ cd ./src
 $ uftrace record -a ./redis-server
 ...
@@ -20,7 +20,7 @@ using option "-a" to record arguments and return values of known functions
 (detailed description: please check -a, \--auto-args description in https://github.com/namhyung/uftrace/blob/master/doc/uftrace-record.md)
 
 **4. save and get data using redis-cli**
-```console
+```
 $ cd ./redis/src
 $ ./redis-cli
 127.0.0.1:6379> ping
@@ -35,7 +35,7 @@ not connected> exit
 open the another terminal to using redis-cli
 
 **5. uftrace replay result**
-```console
+```
 $ uftrace replay
 # DURATION     TID     FUNCTION
             [   313] | jemalloc_constructor() {
@@ -69,7 +69,7 @@ $ uftrace replay
 ```
 
 **6. uftrace report result**
-```console
+```
 $ uftrace report
   Total time   Self time       Calls  Function
   ==========  ==========  ==========  ====================
@@ -103,7 +103,7 @@ $ uftrace report
 ```
 
 **7. uftrace tui result**
-```console
+```
   TOTAL TIME : FUNCTION
     5.028  m : (1) redis-server                                                                                             
     9.118 ms :  ├─(1) jemalloc_constructor
@@ -136,7 +136,7 @@ $ uftrace report
 ```
 
 **8. uftrace graph result**
-```console
+```
 $ uftrace graph
 # Function Call Graph for 'redis-server' (session: 4f527f0760296c24)
 ========== FUNCTION CALL GRAPH ==========
