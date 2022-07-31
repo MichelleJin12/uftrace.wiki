@@ -19,7 +19,7 @@ If you do not have the test code you want, you can write the test code and condu
 
 **1. create s-[TEST CASE NAME].c or s-[TEST CASE NAME].cpp (In your preferred language)**
 
-```
+```c
 $ cat s-USER_TEST.c 
 #include<stdio.h>
 
@@ -75,7 +75,6 @@ class TestCase(TestBase):
  132.454 us [  6053] |   } /* TEST */
  132.658 us [  6053] | } /* main */
  """)
-
 ```
 
 **4. you can get the following results:**
