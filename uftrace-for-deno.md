@@ -22,7 +22,7 @@ $ rustup default nightly
 
 #### 4. Configure and build deno with uftrace
 ```
-$ export RUSTFLAGS="-Z instrument-mcount"
+$ export RUSTFLAGS="-Z instrument-mcount -C passes='ee-instrument<post-inline>'"
 $ cargo build
 ```
 
