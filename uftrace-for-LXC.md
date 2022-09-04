@@ -70,7 +70,7 @@ xenial
 Architecture:
 amd64
 ```
-Please enter the desired image information. 
+Please enter the desired image information.
 
 **5. Check a list of containers**
 ```

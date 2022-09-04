@@ -86,7 +86,7 @@ $ uftrace replay
 ```
 $ uftrace tui
 TOTAL TIME : FUNCTION
-    3.183  s : (1) basic-tutorial-1                                                                                           
+    3.183  s : (1) basic-tutorial-1
     3.183  s : (1) main
     5.788 ms :  ├─(1) gst_init
              :  │

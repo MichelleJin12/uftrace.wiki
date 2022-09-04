@@ -105,7 +105,7 @@ $ uftrace report
 **7. uftrace tui result**
 ```
   TOTAL TIME : FUNCTION
-    5.028  m : (1) redis-server                                                                                             
+    5.028  m : (1) redis-server
     9.118 ms :  ├─(1) jemalloc_constructor
     9.113 ms :  │ (1) malloc_init_hard
     7.400 us :  │  ├─(2) pthread_mutex_trylock

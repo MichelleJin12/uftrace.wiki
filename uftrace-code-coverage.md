@@ -1,15 +1,15 @@
 This document is written by [Minchul Kang](https://github.com/kangtegong)
 
 
-lcov is a code coverage tool for linux.  
+lcov is a code coverage tool for linux.
 
 
-  
+
 **1. Download lcov**
 ```
 $ sudo apt-get install lcov
 ```
-or 
+or
 ```
 $ git clone https://github.com/linux-test-project/lcov.git
 ```
@@ -37,7 +37,7 @@ record t-abc file with uftrace.
 ```
 $ ./uftrace record --libmcount-path=. t-abc
 ```
-Note that as we want to load necessary internal libraries from this path 
+Note that as we want to load necessary internal libraries from this path
 for testing purpose, `-L` option is given.
 
 **5. run script for lcov**
@@ -64,9 +64,7 @@ $ python -m SimpleHTTPServer 18080
 
 --------------------------------
 
-you can get some data sample in link down below:  
+you can get some data sample in link down below:
 open index.html in [coverage.html.zip](https://github.com/kosslab-kr/uftrace/files/3746699/coverage.html.zip)
 
 <img src="https://user-images.githubusercontent.com/47781146/67145686-41040000-f2be-11e9-9d6e-60c83453782f.png" alt = "lcov screenshot" width ="80%">
-
-

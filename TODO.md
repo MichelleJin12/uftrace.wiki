@@ -121,4 +121,3 @@
 \- `uftrace record` -> `uftrace chrome` -> it shows a URL link -> goto the link in any other remote machine.
 * It requires integrating chrome trace viewer inside uftrace repo.
 * It's mainly to make it simple to use for general users.
-

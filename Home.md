@@ -8,9 +8,9 @@ uftrace is a tool to trace and analyze execution of a program written in C/C++. 
     {
        return printf("%s world\n", "Hello");
     }
-    
+
     $ gcc -pg -o hello hello.c
-    
+
     $ uftrace ./hello
     Hello world
     # DURATION    TID     FUNCTION

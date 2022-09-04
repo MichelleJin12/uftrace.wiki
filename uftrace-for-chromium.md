@@ -1,6 +1,6 @@
 **1. Download depot_tools**
 
-Chromium uses a package of scripts called depot_tools to manage checkouts and code reviews.  
+Chromium uses a package of scripts called depot_tools to manage checkouts and code reviews.
 The depot_tools package includes `gclient`, `gcl`, `git-cl`, `repo`, and others.  Chromium uses a package of scripts called `depot_tools` to manage checkouts and code reviews.
 ```
 # download depot_tools
@@ -54,7 +54,7 @@ index 54ce77b..204e721 100644
 +    cflags += [ "-g", "-pg", "-fno-omit-frame-pointer" ]
 +  }
  }
- 
+
  # This provides the basic options to select the target CPU and ABI.
 diff --git a/build/config/compiler/compiler.gni b/build/config/compiler/compiler.gni
 index 18a7f08..ca00a68 100644

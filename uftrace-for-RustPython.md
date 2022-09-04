@@ -68,7 +68,7 @@ $ uftrace replay
 ...
 ```
 #### 9. Visualized trace output of RustPython
-Graph : 
+Graph :
 ```
 $ uftrace graph
 # Function Call Graph for 'rustpython' (session: 20cd9b6b768a352d)
@@ -77,32 +77,32 @@ $ uftrace graph
    58.425 us : (1) rustpython
    58.425 us : (1) rustpython_vm::obj::objrange::PyRange::getitem
     4.933 us :  +-(1) rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpython_vm..obj
-             :  | 
+             :  |
     0.298 us :  +-(3) _<core..result..Result<T,E> as core..ops..try..Try>::into_result
-             :  | 
+             :  |
    37.394 us :  +-(2) rustpython_vm::obj::objrange::PyRange::get
-             :  | 
+             :  |
     0.258 us :  +-(2) rustpython_vm::obj::objint::PyInt::new
-             :  | 
+             :  |
     5.669 us :  +-(3) rustpython_vm::pyobject::PyValue::into_ref
-             :  | 
+             :  |
     1.637 us :  +-(4) core::ptr::real_drop_in_place
-             :  | 
+             :  |
     2.708 us :  +-(1) rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpython_vm..obj
-             :  | 
+             :  |
     0.624 us :  +-(1) rustpython_vm::obj::objslice::_<impl rustpython_vm..pyobject..PyRef<rustpython_vm..obj
-             :  | 
+             :  |
     0.501 us :  +-(1) _<rustpython_vm..pyobject..PyRef<T> as core..clone..Clone>::clone
-             :  | 
+             :  |
     0.041 us :  +-(1) rustpython_vm::pyobject::PyRef<T>::into_object
 ```
-Chrome : 
+Chrome :
 ```
 $ uftrace record -t 5ms ./target/debug/rustpython -c 'range(10)[0:5]'
 $ uftrace dump --chrome > uftrace-dump-rustpython.json
 $ trace2html uftrace-dump-rustpython.json
 ```
-Flame-Graph : 
+Flame-Graph :
 ```
 $ uftrace record -t 5ms ./target/debug/rustpython -c 'range(10)[0:5]'
 $ uftrace dump --flame-graph | ./flamegraph.pl > uftrace-dump-rustpython.svg

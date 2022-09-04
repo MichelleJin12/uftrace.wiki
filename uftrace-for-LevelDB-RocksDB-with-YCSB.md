@@ -1,12 +1,12 @@
 This document is written by [Min-guk Choi](https://github.com/korea-choi).
 
 ## [LevelDB](https://github.com/google/leveldb)
-**1. Download LevelDB**  
+**1. Download LevelDB**
 ```
 git clone --recurse-submodules https://github.com/google/leveldb.git
 ```
 
-**2. Add -pg option on [leveldb/CMakeLists.txt](https://github.com/google/leveldb/blob/main/CMakeLists.txt) for uftrace**  
+**2. Add -pg option on [leveldb/CMakeLists.txt](https://github.com/google/leveldb/blob/main/CMakeLists.txt) for uftrace**
 ```diff
 + # Add -pg option for uftrace
 + set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pg")
@@ -28,10 +28,10 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
   ```
   - Find more LevelDB db_bench options [here](https://github.com/google/leveldb/blob/main/benchmarks/db_bench.cc).
 
-**5. uftrace**  
-  - *[uftrace filters](https://github.com/namhyung/uftrace/wiki/Filters)* are recommended to find important LevelDB functions.  
+**5. uftrace**
+  - *[uftrace filters](https://github.com/namhyung/uftrace/wiki/Filters)* are recommended to find important LevelDB functions.
 
-  **1) replay: function call tracing**  
+  **1) replay: function call tracing**
   ```
 $ uftrace replay
 # DURATION     TID     FUNCTION
@@ -58,7 +58,7 @@ $ uftrace replay
 
   ```
 
-**2) graph: function call graph**  
+**2) graph: function call graph**
   ```
 $ uftrace graph
 # Function Call Graph for 'db_bench' (session: 93042af10e4a32a8)
@@ -67,23 +67,23 @@ $ uftrace graph
   263.921 ms : (1) db_bench
    42.397 us :  +-(1) _GLOBAL__sub_I_leveldb::test::RandomString
    41.196 us :  |  +-(1) std::ios_base::Init::Init
-             :  |  | 
+             :  |  |
     0.100 us :  |  +-(1) __cxa_atexit
-             :  | 
+             :  |
     0.304 us :  +-(1) _GLOBAL__sub_I_main
     0.047 us :  |  +-(1) std::ios_base::Init::Init
-             :  |  | 
+             :  |  |
     0.035 us :  |  +-(1) __cxa_atexit
-             :  | 
+             :  |
   158.081 ms :  +-(1) main
     2.678 us :  |  +-(4) leveldb::Options::Options
     0.555 us :  |  |  +-(4) leveldb::BytewiseComparator
     0.055 us :  |  |  |  +-(1) __cxa_guard_acquire
-             :  |  |  |  | 
+             :  |  |  |  |
     0.046 us :  |  |  |  +-(1) __cxa_guard_release
   ```
 
-**3) tui: terminal UI**  
+**3) tui: terminal UI**
   ```
 $uftrace tui
     TOTAL TIME : FUNCTION
@@ -132,18 +132,18 @@ $uftrace tui
 
 **3. Build**
   - `make all`
-  - Find RocksDB install details [here](https://github.com/facebook/rocksdb/blob/main/INSTALL.md).  
-  
+  - Find RocksDB install details [here](https://github.com/facebook/rocksdb/blob/main/INSTALL.md).
+
 **4. Record RocksDB db_bench**
   ```
   uftrace record db_bench
   ```
-  - Find RocksDB db_bench options [here](https://github.com/facebook/rocksdb/wiki/Benchmarking-tools).  
+  - Find RocksDB db_bench options [here](https://github.com/facebook/rocksdb/wiki/Benchmarking-tools).
 
-**5. uftrace**  
-  - *[uftrace filters](https://github.com/namhyung/uftrace/wiki/Filters)* are recommended to find important RocksDB functions.  
+**5. uftrace**
+  - *[uftrace filters](https://github.com/namhyung/uftrace/wiki/Filters)* are recommended to find important RocksDB functions.
 
-  **1) replay : function call tracing**  
+  **1) replay : function call tracing**
 ```
 $ uftrace replay
 # DURATION     TID     FUNCTION
@@ -169,7 +169,7 @@ $ uftrace replay
    0.292 us [ 14076] |     google::FlagRegisterer::FlagRegisterer();
 ```
 
-**2) graph: function call graph**  
+**2) graph: function call graph**
 ```
 $ uftrace graph
 # Function Call Graph for 'db_bench' (session: d9c40b08019dd6c8)
@@ -179,22 +179,22 @@ $ uftrace graph
     2.001 ms :  +-(1) _GLOBAL__sub_I_fLS::FLAGS_benchmarks::cxx11
     1.998 ms :  | (1) __static_initialization_and_destruction_0
     0.185 us :  |  +-(1) std::ios_base::Init::Init
-             :  |  | 
+             :  |  |
     2.086 us :  |  +-(34) __cxa_atexit
-             :  |  | 
+             :  |  |
    25.533 us :  |  +-(38) std::__cxx11::basic_string::basic_string
     9.717 us :  |  |  +-(38) strlen
-             :  |  |  | 
+             :  |  |  |
     7.481 us :  |  |  +-(38) std::__cxx11::basic_string::_M_construct
     2.110 us :  |  |     +-(2) std::__cxx11::basic_string::_M_create
-             :  |  |     | 
+             :  |  |     |
     1.095 us :  |  |     +-(23) memcpy
-             :  |  | 
+             :  |  |
     4.000 us :  |  +-(37) std::__cxx11::basic_string::_M_construct
     0.114 us :  |  |  +-(2) std::__cxx11::basic_string::_M_create
 ```
 
-**3) tui: terminal UI**  
+**3) tui: terminal UI**
 ```
 $ uftrace tui
   TOTAL TIME : FUNCTION
@@ -223,7 +223,7 @@ $ uftrace tui
 ## LevelDB/RocksDB with [YCSB-cpp](https://github.com/ls4154/YCSB-cpp/)
 Yahoo! Cloud Serving Benchmark([YCSB](https://github.com/brianfrankcooper/YCSB/wiki)) written in C++.
 This is a fork of the [YCSB-C](https://github.com/basicthinker/YCSB-C) with the following changes.
- 
+
  * Easy to bind with LevelDB, RocksDB and LMDB
  * Make Zipf distribution and data value more similar to the original YCSB
  * Status and latency reports during benchmark
@@ -276,10 +276,10 @@ uftrace record ycsb -run -db leveldb -P workloads/workloada -P leveldb/leveldb.p
 uftrace record ycsb -load -run -db rocksdb -P workloads/workloadb -P rocksdb/rocksdb.properties -s
 ```
 
-**6. uftrace**  
+**6. uftrace**
   - *[uftrace filters](https://github.com/namhyung/uftrace/wiki/Filters)* are recommended to find important YCSB functions.
 
-  **1) replay: function call tracing**  
+  **1) replay: function call tracing**
   ```
 $ uftrace replay
 # DURATION     TID     FUNCTION
@@ -306,10 +306,10 @@ $ uftrace replay
    1.638 us [ 14801] |           } /* std::__cxx11::basic_string::_M_construct */
    1.781 us [ 14801] |         } /* std::__cxx11::basic_string::_M_construct_aux */
    1.911 us [ 14801] |       } /* std::__cxx11::basic_string::_M_construct */
-   5.763 us [ 14801] |     } /* std::__cxx11::basic_string::basic_string */  
+   5.763 us [ 14801] |     } /* std::__cxx11::basic_string::basic_string */
   ```
 
-**2) graph: function call graph**  
+**2) graph: function call graph**
 ```
 $ uftrace graph
 # Function Call Graph for 'ycsb' (session: 7357e48f43b1e2e0)
@@ -319,27 +319,27 @@ $ uftrace graph
    88.230 us :  +-(1) _GLOBAL__sub_I_ycsbc::LeveldbDB::db_
    87.991 us :  | (1) __static_initialization_and_destruction_0
    36.825 us :  |  +-(1) std::ios_base::Init::Init
-             :  |  | 
+             :  |  |
     0.828 us :  |  +-(19) __cxa_atexit
-             :  |  | 
+             :  |  |
     0.646 us :  |  +-(19) std::allocator::allocator
-             :  |  | 
+             :  |  |
    31.079 us :  |  +-(19) std::__cxx11::basic_string::basic_string
     1.893 us :  |  |  +-(19) std::__cxx11::basic_string::_M_local_data
-             :  |  |  | 
+             :  |  |  |
     0.698 us :  |  |  +-(19) std::__cxx11::basic_string::_Alloc_hider::_Alloc_hider
-             :  |  |  | 
+             :  |  |  |
     2.485 us :  |  |  +-(19) std::char_traits::length
-             :  |  |  | 
+             :  |  |  |
    17.844 us :  |  |  +-(19) std::__cxx11::basic_string::_M_construct
 ```
 
-**3) tui: terminal UI**  
+**3) tui: terminal UI**
   ```
   $ uftrace tui
     TOTAL TIME : FUNCTION
    30.960  s : (1) ycsb
-   88.230 us :  ├─(1) _GLOBAL__sub_I_ycsbc::LeveldbDB::db_ 
+   88.230 us :  ├─(1) _GLOBAL__sub_I_ycsbc::LeveldbDB::db_
    87.991 us :  │▶(1) __static_initialization_and_destruction_0
              :  │
    13.402 us :  ├▶(1) _GLOBAL__sub_I_ycsbc::BasicDB::mutex_

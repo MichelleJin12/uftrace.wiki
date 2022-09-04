@@ -13,7 +13,7 @@ $ cd ../
 $ wget http://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz
 $ tar -xvf boost_1_59_0.tar.gz
 ```
-You don't have to other stuffs with boost. Just extract it.  <br/> 
+You don't have to other stuffs with boost. Just extract it.  <br/>
 **3. Install cmake**
 ```
 $ sudo apt-get install cmake
@@ -38,7 +38,7 @@ $ sudo cmake \
 -DCFLAGS="-pg -g"\
 -DCXXFLAGS="-pg -g"
 ```
--pg option for uftrace and -g for debugging (arguments, return types)  <br/> 
+-pg option for uftrace and -g for debugging (arguments, return types)  <br/>
 **5. Make**
 ```
 $ make
@@ -58,7 +58,7 @@ _Before going to step 8, please back up your data. Database crash sometimes happ
 ```
 $ uftrace record ./mysqld --defaults-file=/path/to/your/my.cnf --skip-grant-tables
 ```
-Give any options here you want.   <br/>  
+Give any options here you want.   <br/>
 **9. Enter MySQL and do something with MySQL. UDATE, INSERT ...etc**
 ```
 $ ./mysql -u root
@@ -71,8 +71,6 @@ $ ./mysqladmin shutdown
 Shutdown before going further.  <br/>
 **11. Replay with uftrace**
 ```
-$ uftrace replay uftrace.data/ > record.txt 
+$ uftrace replay uftrace.data/ > record.txt
 ```
-You can also give options here. 
-
-
+You can also give options here.

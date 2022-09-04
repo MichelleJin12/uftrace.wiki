@@ -5,7 +5,7 @@ NOTE: This page is a draft version, so needs more update.
 There are various test cases in `tests` directory, and `tests/runtest.py` script runs these test cases.
 
 You can simply use `./runtest.py [case] [option]`. In the [case], enter the name or number of the test case.
-If [case] is not entered, testing is supported for the entire test case. 
+If [case] is not entered, testing is supported for the entire test case.
 
 You can test multiple test cases at once and apply different options for one test case (e.g., simultaneously applying optimization steps 1, 2 and 3). Through the `-v` option, you can check how the test command of build compound and `-f` option is to give a compiler sealing plaque. The `-O` option also allows the optimization phase to be adjusted. These functions make it easier and more convenient to test, and in addition to the test case created, the user can create a test case and perform the test.
 
@@ -20,7 +20,7 @@ If you do not have the test code you want, you can write the test code and condu
 **1. create s-[TEST CASE NAME].c or s-[TEST CASE NAME].cpp (In your preferred language)**
 
 ```c
-$ cat s-USER_TEST.c 
+$ cat s-USER_TEST.c
 #include<stdio.h>
 
 void TEST(void);
@@ -83,7 +83,7 @@ class TestCase(TestBase):
 $ ./runtest.py 212 -v -O1
 Test case                 pg fi
 ------------------------: O1 O1
-build command: gcc -o t-USER_TEST -fno-inline -fno-builtin -fno-ipa-cp -fno-omit-frame-pointer -D_FORTIFY_SOURCE=0  -pg -O1  s-USER_TEST.c   
+build command: gcc -o t-USER_TEST -fno-inline -fno-builtin -fno-ipa-cp -fno-omit-frame-pointer -D_FORTIFY_SOURCE=0  -pg -O1  s-USER_TEST.c
 test command: ../uftrace --no-pager --no-event -L.. t-USER_TEST
 =========== original ===========
 USER_TEST_CODE
@@ -108,7 +108,7 @@ main() {
      printf();
    } /* TEST */
  } /* main */
-build command: gcc -o t-USER_TEST -fno-inline -fno-builtin -fno-ipa-cp -fno-omit-frame-pointer -D_FORTIFY_SOURCE=0  -finstrument-functions -O1  s-USER_TEST.c   
+build command: gcc -o t-USER_TEST -fno-inline -fno-builtin -fno-ipa-cp -fno-omit-frame-pointer -D_FORTIFY_SOURCE=0  -finstrument-functions -O1  s-USER_TEST.c
 test command: ../uftrace --no-pager --no-event -L.. t-USER_TEST
 =========== original ===========
 USER_TEST_CODE

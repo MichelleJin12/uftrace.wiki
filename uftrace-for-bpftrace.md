@@ -6,7 +6,7 @@ sudo apt-get install libbpfcc-dev
 # if not, compile bcc first
 # https://github.com/iovisor/bcc/blob/master/INSTALL.md#install-and-compile-bcc
 # For other distros, or detailed info can be found at:
-# https://github.com/iovisor/bpftrace/blob/master/INSTALL.md#building-bpftrace 
+# https://github.com/iovisor/bpftrace/blob/master/INSTALL.md#building-bpftrace
 
 # install dependency
 sudo apt-get update
